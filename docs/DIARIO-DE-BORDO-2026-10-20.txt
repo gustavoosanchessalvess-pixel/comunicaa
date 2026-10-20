@@ -1,0 +1,151 @@
+DIÁRIO DE BORDO — PROJETO COMUNICA A
+Data: 20/10/2026
+Solicitante: Gustavo
+Ferramenta: Codex no aplicativo desktop
+Modelo: agente Codex baseado em GPT-6; a variante técnica exata não aparece no histórico da conversa.
+Estado: revisão local e capítulo técnico concluídos; envio ao GitHub e publicação na Vercel pendentes.
+
+ESCOPO DO REGISTRO
+Transcrição literal dos quatro prompts e de todas as mensagens visíveis enviadas pelo Codex nesta conversa, incluindo atualizações e respostas finais. A última resposta foi inserida antes do envio e reproduz exatamente o texto enviado. Os registros internos de ferramentas e o raciocínio privado não são mensagens da conversa.
+
+ATIVIDADES TÉCNICAS REALIZADAS EM 20/10/2026
+• Auditoria de código, banco Supabase, acessibilidade, voz, imagens, HTML, JavaScript, configuração pública e telas responsivas.
+• RLS confirmado nas sete tabelas públicas. Migrações de gravação confiável e ordenação aplicadas e testadas; seis frases existentes preservadas.
+• Rascunho e perfil com salvamento local, fila de reenvio após falha de rede e cache de recursos previamente abertos. O armazenamento local pode ser limpo pelo navegador; a gravação definitiva depende de confirmação do banco.
+• Script oficial do VLibras instalado nas 11 páginas. Contraste da paleta principal melhorado, filtro de visão de cores aplicado à página inteira e controles de voz por teclado refinados.
+• Layout de treino e modo criança ajustados para telas estreitas ou baixas. A validação visual em aparelho real e o ensaio autenticado permanecem pendentes por bloqueio do ambiente de navegação.
+• Checagens executadas: fila local, voz, HTML, sintaxe JavaScript, configuração pública e função de gravação em transação revertida. O relatório detalhado está em docs/RELATORIO-REVISAO-FINAL.md.
+• 1.103 imagens PNG locais validadas em 256 × 256 px. Não houve troca por imagens externas ou reconstituição em resolução maior.
+• README e documentação atualizados. O capítulo técnico em Word contém os 52 arquivos textuais versionados, código integral copiável e explicações; 181 páginas conferidas.
+• Commits locais desta revisão: de24eeb, 65177cd, 7d8b274, 52d19a5 e 7527069. O repositório estava cinco commits à frente de origin/main antes deste diário.
+• O envio ao GitHub falhou por problema de rede/resolução de host. A equipe Vercel disponível não continha o projeto necessário. Nenhum novo deploy foi confirmado.
+• Uma migração que alteraria perfis históricos foi preservada em supabase/pending após rejeição da revisão automática; não foi executada.
+• WCAG AAA não foi certificado. Restam ensaios manuais de todas as páginas, cinco modos de cor, teclado, zoom, leitor de tela e uso em dispositivos reais.
+
+TRANSCRIÇÃO INTEGRAL DAS MENSAGENS VISÍVEIS
+
+========================================================================
+ETAPA 1 — 20/10/2026
+========================================================================
+
+[01] Gustavo — PROMPT | 20/10/2026
+Chat, vamos lá. O que tá acontecendo? Vamos lá. Só tô explicando pra você entender. Quinta-feira eu vou ter que apresentar esse projeto, beleza? Então vou precisar que tu faça, refina. Essa daqui vai ser a última verificação, depois a gente não vai fazer mais. Então eu preciso que você faça uma verificação completa em todas as partes, pra verificar bugs, erros visuais, erros de código, erros de banco de dados, erros de domínio, erro hardcoded, senhas, perda de dados, travamentos, bugs. Eu preciso que você faça essa varredura completa e repleta em todo o app, em todas as páginas, em tudo. Eu preciso que você deixe bem harmônico, bem top tudo. Vamos lá, o que que eu quero que tu faça, cara? Eu quero que tu deixe o banco de dados mais parrudo, com RLS, né? RLS, né? Row Level Security. Cara, deixa completo, não quero perder dados, tipo assim, pô, a internet caiu, pô, mas mesmo caindo eu tô com os meus dados ali salvo. Quero tipo salvamentos automáticos, tipo mano, os dados não podem se perder. Dá uma refinada, vê se tá tudo certinho no app, vê se tudo funciona, as vozes. Vê também se as packs tu consegue aumentar de qualidade. Tu consegue? Vê se tu consegue, sei lá, pegar, gerar a mesma imagem, sei lá, de algumas packs, tipo assim tem packs que são em alta qualidade, tem outros que estão pixelados e outros que estão embaçados. Vê se você consegue, cara, pegar umas packs, packs, encontrar uma na internet que tá em alta qualidade, ou você mesmo pegar várias, aumentar a qualidade ali, você usando, sabe? É isso. Deixar mais acessível também, porque vamos lá, pensa na importância, me vê Libra, cara. Remove o emoji, remove tudo, cara, o Libras, como que funciona? É só você ir no site oficial do governo, pegar o código, que é duas linhas, literalmente, não tô brincando, é literalmente duas linhas. Pegar aquele código, copiar e jogar no site. E aí ele já vai colocar ali o ícone do Libras, tudo certinho, já vem tudo automático. Você só precisa pegar esse código e colocar ali e acabou. E eu quero uma acessibilidade que, se possível, cara, tenta mirar no AAA, três A, que a W3C recomenda. Eu quero isso. E também vê sobre ergonomia de acessibilidade, beleza? E, por exemplo, o daltonismo, legal, que eu clico ali e eu consigo mudar o daltonismo. Porém, cara, o daltonismo tá mudando apenas as cores ali, algumas cores. Eu queria que mudasse, modificasse todas as cores, tipo tudo, seja logo, seja imagem, modifica as cores de tudo, de tudo, principalmente das packs, mas de tudo, tudo, tudo, tudo, quando o daltonismo. Eu quero também tudo bem alinhado nessa parte de configurações, eu quero tudo bem alinhado, tudo bem diagramado, se inspira muito na diagramação que a Apple faz, a Apple faz em seus sites, ou seja, tudo bem diagramado, tudo bem certinho, tudo bem cinematográfico, tudo cinematográfico não, desculpa, tudo bem feito, bem diagramado. Outro ponto também, cara, depois eu vou querer que você me manda o link do GitHub com tudo pronto, faz o deploy pra Vercel desse site, né, pro comunica A ponto Vercel ponto app. E tipo assim, faz o deploy pra Vercel, faz ali um deploy ali pro GitHub e vê sobre, vê o Supabase, verifica o Supabase, vê ali a instrução, verifica, deixa, mano, tudo completo, tudo perfeito. E aí, cara, o que eu vou querer? Eu vou querer, cara, que você simplifica todos os códigos, todos os códigos que tu fez, depois no final você pega todos os códigos, simplifica entre aspas, deixa um código entre aspas simples, vamos falar assim, mas sem modificar nenhuma função, sem modificar nada, nada nada nada, sem modificar visual, nada, só deixar o código em si mais simples, pra que toda a minha equipe possa entender. Coloca comentários pra que possa estar, tipo nos comentários ali, possam estar explicando ali de forma fácil, prática e direta, simples, com parábolas até. Com parábolas até pra gente entender cada código, o que cada linha faz, o que cada código faz, o que isso vai fazer, nisso em cada arquivo. E eu vou querer também um README, cara, que tenha todas as informações de tudo. As informações explicando: pô, esse arquivo serve pra isso, esse arquivo serve pra isso, tá nessa linguagem por causa disso, tá nessa linguagem por causa disso. Coloca informações técnicas, tudo, tudo, tudo. literalmente tudo. Porque o professor ele pode perguntar sobre literalmente qualquer coisa, desde o por que você usou nessa linguagem, por que você usou esse app, por que você escreveu dessa forma e não dessa, por que o nome dessa variável é essa, pra que que essa variável serve, pra que que essa instância serve, por que a síntese tá desse jeito e aqui não tá. Ele pode perguntar de tudo e o pessoal da minha classe, do meu grupo, às vezes não vai saber. Então vou precisar que tu, cara, faça um refinamento completo, perfeito. Tipo assim, especial ali, entende? Deixar ali tudo bem top. Vou querer, cara, que você depois revisa tudo, deixa tudo bem redondinho, baita, pode dar uma polida, não erra função que você já acertou, é só pra você aprimorar, refinar, fine-tuning, deixar ali melhor, beleza? Deixar o app do jeito que já tá top, é só deixar ali melhor, mais prático, mais simples, algumas fontes. Você perceber que tem pontos que você, pô, tem que fazer X, Y, Z pra acessar aqui, pô, não, cara, deixa um pouquinho mais simples, sabe? É só fine-tuning, é só um refinamento, beleza? Em tudo, faz isso, tamo junto.
+
+
+[02] Codex — ATUALIZAÇÃO | 20/10/2026
+Vou começar pelo estado real do projeto: estrutura, telas, testes, banco, configuração de deploy e histórico de mudanças. Depois corrijo os problemas que encontrar, verifico o app em execução e documento as decisões para a apresentação. Vou usar a orientação de Supabase para revisar RLS e persistência dos dados.
+
+[03] Codex — ATUALIZAÇÃO | 20/10/2026
+Encontrei um app estático já ligado ao Supabase e à Vercel, com várias alterações locais ainda não publicadas. Vou preservar esse trabalho existente. A primeira revisão está focada nos caminhos que podem causar perda de dados ou acesso indevido; em seguida passo por acessibilidade, imagens, telas e deploy.
+
+[04] Codex — ATUALIZAÇÃO | 20/10/2026
+A revisão já apontou três pontos concretos: a frase em edição ficava apenas na sessão da aba, o salvamento precisava de uma fila para quedas de conexão, e o VLibras estava sendo representado por um carregador local com emoji. Também confirmei que as sete tabelas do Supabase já têm RLS; vou reforçar a gravação contra duplicações e ordenar as figuras no banco de forma estável, preservando os registros existentes.
+
+[05] Codex — ATUALIZAÇÃO | 20/10/2026
+A integração de Libras agora usa o script oficial do VLibras nas 11 páginas, sem o emoji e sem o botão improvisado. A gravação no banco já recebeu uma migração que mantém as frases existentes, guarda a ordem das figuras e aceita repetir um pedido sem criar cópias. Estou ligando essa proteção à fila local do app e verificando os modos visuais.
+
+[06] Codex — ATUALIZAÇÃO | 20/10/2026
+Vou usar inspeção visual do navegador para conferir as páginas em larguras de celular e computador. A revisão de dados também mostrou preferências antigas que eram compartilhadas entre contas no mesmo aparelho; agora foto, telefone e acesso às métricas ficam vinculados à conta correta.
+
+[07] Codex — ATUALIZAÇÃO | 20/10/2026
+A parte local está passando nas checagens de sintaxe e de referências HTML. Também achei a causa provável de parte da aparência pixelada: uma regra CSS forçava renderização de bordas duras nas figuras; removi essa regra. O GitHub não está autenticado no terminal e o acesso de rede do Git falhou, então vou verificar as conexões disponíveis antes de publicar.
+
+[08] Codex — ATUALIZAÇÃO | 20/10/2026
+A checagem de contraste mostrou que alguns botões com texto branco estavam abaixo até do nível AA. Ajustei as cores principais para chegar a pelo menos 7:1 na paleta padrão e melhorei os controles de teclado da escolha de voz. Também acrescentei cache das páginas e arquivos do app para reabertura sem rede após a primeira visita; frases pendentes continuam separadas no aparelho até o Supabase confirmar a gravação.
+
+[09] Codex — ATUALIZAÇÃO | 20/10/2026
+A migração do Supabase passou no teste transacional: o mesmo pedido foi enviado duas vezes com o mesmo UUID, retornou a mesma frase e o teste foi revertido; a contagem de dados reais continuou em seis frases. O teste local da fila também passou para rascunho, queda de rede, reenvio e falta de espaço no navegador. Estou fechando a revisão do diff e preparando a versão local para publicação.
+
+[10] Codex — ATUALIZAÇÃO | 20/10/2026
+O código e a documentação agora refletem o fluxo real de login, banco e salvamento; removi instruções antigas que descreviam um botão Google e uma ordem de figuras que o app já não usa. Estou verificando se há fontes melhores das figuras nos materiais locais antes de encerrar essa parte, pois ampliar PNGs de 256 px por si só não recupera detalhes.
+
+[11] Codex — ATUALIZAÇÃO | 20/10/2026
+A versão local está registrada em dois commits e o repositório de trabalho está limpo. A publicação ainda não ocorreu: o push não consegue alcançar o GitHub neste ambiente, o navegador está deslogado do GitHub, e a conta Vercel aberta não mostra o projeto `comunicaa`. Vou deixar isso explícito no fechamento para não confundir o site atual com esta revisão.
+
+[12] Codex — ATUALIZAÇÃO | 20/10/2026
+A revisão de código e banco já está aplicada localmente. Vou conferir o relatório final e o estado do Git para separar com precisão o que foi validado do que ainda depende de publicação e testes no navegador.
+
+[13] Codex — RESPOSTA FINAL | 20/10/2026
+Concluí a revisão que pude executar no código e no Supabase. As alterações estão em **três commits locais**, com a árvore de trabalho limpa e a branch `main` três commits à frente do GitHub. O resultado detalhado está no [relatório da revisão](/C:/Users/Felipe%20Alvez/Desktop/GS%20COMPANY/CLAUDE%20CODE/TCC%20CAA/comunicaa/docs/RELATORIO-REVISAO-FINAL.md); o [README](/C:/Users/Felipe%20Alvez/Desktop/GS%20COMPANY/CLAUDE%20CODE/TCC%20CAA/comunicaa/README.md) e a [documentação para a banca](/C:/Users/Felipe%20Alvez/Desktop/GS%20COMPANY/CLAUDE%20CODE/TCC%20CAA/comunicaa/docs/DOCUMENTACAO-DO-CODIGO.md) explicam a estrutura e as decisões técnicas.
+
+- **Dados:** confirmei RLS nas sete tabelas públicas. A nova gravação de frases é transacional, mantém a ordem das figuras e aceita reenvio sem duplicar a frase. O banco continuou com as mesmas seis frases após os testes. O app agora guarda rascunhos e pedidos pendentes no aparelho e tenta sincronizá-los quando a conexão volta.
+- **Acessibilidade:** as 11 páginas passaram a carregar o [VLibras oficial](https://www.vlibras.gov.br/doc/widget/installation/webpageintegration.html), sem o antigo botão com emoji. Ajustei contraste, navegação por teclado e os modos de visão de cores para afetarem também logo, fotos e figuras. **Não afirmo conformidade [WCAG AAA](https://www.w3.org/TR/WCAG22/)** sem testes manuais completos em todas as telas e fluxos.
+- **Voz e figuras:** corrigi a disputa entre toques rápidos na fala. Auditei os 1.103 PNG: são válidos, mas os originais têm apenas 256 × 256 pixels. Removi uma regra que podia acentuar o serrilhado; não substituí imagens por material de outra licença.
+- **Verificação:** passaram as checagens de sintaxe JavaScript, HTML, fila de sincronização e controle de voz. Ainda falta testar a versão nova visualmente e com login, VLibras e voz em navegadores e aparelhos reais.
+
+**A publicação está pendente.** O envio ao GitHub falhou por erro de rede, a sessão GitHub no navegador estava desconectada e a equipe Vercel acessível não continha o projeto vinculado. Portanto, o [repositório](https://github.com/gustavoosanchessalvess-pixel/comunicaa) e o [site público](https://comunicaa.vercel.app) **ainda não contêm esta revisão**. Para eu concluir o push, testar um preview e publicar, preciso de acesso à conta GitHub proprietária desse repositório e à equipe Vercel do projeto `comunicaa`.
+
+Há dois limites de segurança registrados no relatório: o Supabase ainda indica que a proteção contra senhas vazadas está desativada; e a revisão automática recusou uma migração que reescreveria os perfis de contas antigas. Preservei essa migração fora da pasta de execução automática, sem alterar os dados históricos.
+
+========================================================================
+ETAPA 2 — 20/10/2026
+========================================================================
+
+[14] Gustavo — PROMPT | 20/10/2026
+Chat, aí também depois eu vou precisar aqui que tu pega todos os códigos, assim. E, por exemplo, ah, e também faz também lembrando, só só um ponto aqui que eu lembrei: você quero também que você verifica o mobile, como que fica no mobile, se tá responsivo, se tem coisa saindo pra fora, coisa perto das bordas, coisa que tá errado, coisa que de design, coisa que tá corrotando, coisa que tá falhando, bugando, som tá saindo, vê tudo isso no mobile também. E aí, um ponto importante. Depois eu vou precisar aqui. Depois a gente vai ter que no relatório técnico pegar esses códigos, colocar ali no relatório técnico, tipo vai fazendo assim capítulo 3, app ou códigos, sei lá, site, forma, sei lá, vamos fazer assim. E aí vai pegar, colocar ali. E aí a gente vai ter que colocar ali o código, literalmente todo o código, todo, todo, todo, todo, todo o código do arquivo, explicar pra que que serve, o nome do arquivo, explicar pra que que serve, pá pá pá. Aí, por exemplo, pô, esse arquivo aí, sei lá, no começo ou no final, é melhor no final, coloca um CSS ali, tipo, pô, esse CSS ele conversa com esse, com esse, com esse arquivo, ah, esse CSS aqui conversa com o mobile, é só pra mobile isso daqui. E sabe? Bem top, sabe? Eu quero bem top mesmo. Bem profundo e bem 100% completo, beleza? Ali você faz isso num Word. Num Word você pega, joga tudo, coloca tudo sem formatação, tá? Claro, na verdade coloca com formatação sim, tá? Coloca com bold, negrito, essas coisas, só pra gente identificar ali. Ah, e os códigos pode colocar com as cores originais, né? Mas é só pra gente identificar o que que é pra poder colar. Mas tudo tem que ser texto, beleza? Aí faz um Word com isso, aí nesse Word você pega e manda pra mim, pra eu mandar depois pro grupo pro grupo organizar, beleza?0
+
+
+[15] Codex — ATUALIZAÇÃO | 20/10/2026
+Vou conferir as telas em larguras de celular e corrigir os problemas que encontrar. Também vou montar o Word com o conteúdo integral dos arquivos de código, identificado por arquivo e acompanhado de explicações sobre sua função e suas conexões com o restante do app. Vou usar o fluxo de documentos para conferir a paginação antes de entregar.
+
+[16] Codex — ATUALIZAÇÃO | 20/10/2026
+O ambiente continua bloqueando a abertura da versão local no navegador: o servidor inicia, mas a conexão local falha. Vou fazer uma auditoria estática dos layouts e das regras responsivas e registrar no Word que a validação visual e de áudio em um celular real ainda precisa ser feita após a publicação.
+
+[17] Codex — ATUALIZAÇÃO | 20/10/2026
+Corrigi dois pontos concretos no CSS responsivo: o treino passa a uma coluna quando a área útil fica estreita, e o modo criança permite rolagem em telas muito baixas para manter os controles acessíveis. Os testes de HTML, fila offline e controle de voz passaram; agora vou gerar o Word com os 52 arquivos de código versionados.
+
+[18] Codex — ATUALIZAÇÃO | 20/10/2026
+O Word está sendo montado com código copiável e explicação de função, linguagem e integração após cada arquivo. Ele inclui também as migrações SQL e as bibliotecas distribuídas com o app; estas últimas são extensas e minificadas, então o documento será grande.
+
+[19] Codex — ATUALIZAÇÃO | 20/10/2026
+A conferência estrutural do Word passou: os 52 blocos de código correspondem aos arquivos do repositório. A renderização automática do pacote falhou porque o LibreOffice não está disponível neste ambiente; vou tentar exportar uma cópia de verificação pelo Word instalado para conferir a paginação.
+
+[20] Codex — ATUALIZAÇÃO | 20/10/2026
+A exportação pelo Word funcionou. A versão corrigida tem 201 páginas, sem a linha azul indevida sob o título nem o cabeçalho isolado que encontrei na primeira renderização. Estou verificando agora todas as páginas exportadas para detectar páginas vazias ou conteúdo fora dos limites.
+
+[21] Codex — ATUALIZAÇÃO | 20/10/2026
+O Word final ficou com 181 páginas. Comparei o texto dos 52 arquivos com o repositório e conferi a exportação: não há páginas vazias nem texto detectado fora da folha. Vou registrar o capítulo no projeto e atualizar o README e o relatório com as correções mobile e o limite do teste em aparelho real.
+
+========================================================================
+ETAPA 3 — 20/10/2026
+========================================================================
+
+[22] Gustavo — PROMPT | 20/10/2026
+CONTINUE!
+
+
+[23] Codex — ATUALIZAÇÃO | 20/10/2026
+O capítulo em Word já está pronto e versionado. A última ação de limpeza dos arquivos temporários foi recusada porque a revisão automática atingiu o limite de uso; isso não afetou o documento nem o app. Vou conferir se ainda consigo fazer uma última leitura do estado do projeto e entregar o arquivo.
+
+[24] Codex — RESPOSTA FINAL | 20/10/2026
+O **Word editável está pronto**. Ele reúne o código integral dos 52 arquivos textuais versionados, com a função de cada arquivo, suas conexões com o app e notas sobre o layout mobile. Conferi o conteúdo com o repositório e a exportação das 181 páginas: não encontrei páginas vazias nem texto fora da folha.
+
+:codex-file-citation{path="C:\Users\Felipe Alvez\Desktop\GS COMPANY\CLAUDE CODE\TCC CAA\comunicaa\docs\CAPITULO-3-CODIGO-COMPLETO.docx" purpose="output"}
+
+Corrigi dois pontos responsivos no código: o treino passa a uma coluna quando falta largura, e o modo criança permite rolagem em telas muito baixas. **Ainda falta conferir a versão nova em um celular real**, inclusive som, login e VLibras; o ambiente não conseguiu abrir o servidor local no navegador.
+
+O projeto está limpo no Git, com cinco commits locais à frente do remoto. Tentei enviar novamente, mas a conexão com o GitHub falhou; o deploy na Vercel continua pendente. A revisão automática também recusou apenas a limpeza dos arquivos temporários de verificação por ter atingido o limite de uso. O Word e o projeto não foram afetados por essa recusa.
+
+========================================================================
+ETAPA 4 — 20/10/2026
+========================================================================
+
+[25] Gustavo — PROMPT | 20/10/2026
+Cara, aproveita então, só uma dúvida. Então ali você coloca, tipo assim, o código e a explicação do código. Gostei. Só um ponto: vou querer que você faça também um bloco de notas simples, ou um outro Word também, com todos os prompts e tudo o que tu fez, toda a tua resposta, literalmente. Tipo, você coloca assim a data de hoje, o status taskes, que sou eu, né? Usou o codex, utilizou o codex, pra gente colocar no diário de bordo, né? Que precisa estar documentado tudo o que a gente fez. Aí você coloca todo o prompt, incluindo esse e a sua resposta. Tipo, toda a sua resposta, literalmente, tá? Quando eu digo toda, não é faltando alguma coisinha, tipo: Ah não, mas aqui não é importante. Não, é toda a resposta. Toda a resposta você coloca o dia, beleza? E o horário, beleza? Não, só o dia. E aí, então aí você coloca todos os prompts que eu te mandei, todas as suas respostas, incluindo esse e a sua resposta, beleza? Aí você coloca tudo num bloco de notas bem separado, tipo, ah, gostavo, prompt, aí resposta, codex, ChatGPT, aí o modelo que tu utilizou, tudo. Deixa tudo perfeito, deixa tudo legal, beleza?
+
+
+[26] Codex — ATUALIZAÇÃO | 20/10/2026
+Vou montar um diário de bordo em `.txt`, separado por data, autor, prompt e resposta. Para preservar o texto integral, vou tentar recuperar o histórico desta conversa antes de escrever o arquivo.
+
+[27] Codex — ATUALIZAÇÃO | 20/10/2026
+Encontrei esta conversa no histórico do app. A leitura do registro ainda está em andamento; vou conferir se ele traz as mensagens completas, pois um resumo não atenderia ao diário literal que você pediu.
+
+[28] Codex — ATUALIZAÇÃO | 20/10/2026
+O histórico trouxe as quatro mensagens que você enviou nesta conversa e as respostas visíveis do Codex, incluindo as atualizações durante o trabalho. Vou transcrevê-las sem resumir e acrescentar uma seção separada com o registro técnico. A variante exata do modelo não aparece nesse histórico, então vou identificá-la sem inventar um nome.
+
+[29] Codex — RESPOSTA FINAL | 20/10/2026
+Criei o [diário de bordo](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/comunicaa/docs/DIARIO-DE-BORDO-2026-10-20.txt>) em texto simples. Ele registra integralmente os quatro prompts desta conversa e todas as respostas visíveis do Codex, inclusive esta, além da data, identificação da ferramenta e atividades técnicas. A variante exata do modelo não consta no histórico; isso está indicado no arquivo.
+
+O arquivo está versionado localmente. O envio ao GitHub e a publicação na Vercel continuam pendentes por limitações de acesso e rede.
+
+FIM DO REGISTRO
