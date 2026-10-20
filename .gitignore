@@ -13,6 +13,7 @@ node_modules/
 .vercel/
 supabase/.temp/
 supabase/.branches/
+backups/
 
 # Arquivos do sistema e de editores
 .DS_Store
