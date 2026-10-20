@@ -86,6 +86,7 @@ python scripts/verificar-html.py
 
 ## Materiais de apoio
 
+- [Relatório da revisão final](docs/RELATORIO-REVISAO-FINAL.md)
 - [Documentação do código e perguntas da banca](docs/DOCUMENTACAO-DO-CODIGO.md)
 - [Proposta pedagógica](docs/PROPOSTA-PEDAGOGICA-CAA.md)
 - [Auditoria das figuras](docs/AUDITORIA-FIGURAS-PECS.md)
