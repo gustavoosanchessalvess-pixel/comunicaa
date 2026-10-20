@@ -18,9 +18,9 @@
 (function () {
   // Nomes bonitos para mostrar na tela.
   const PERFIS = {
-    responsavel: 'Responsável',
-    profissional: 'Profissional',
-    autista: 'Pessoa autista',
+    responsavel: 'Conta da criança',
+    profissional: 'Conta da criança',
+    autista: 'Conta da criança',
   };
 
   // Uma promessa que nunca termina: usada quando mandamos a pessoa para
@@ -64,30 +64,50 @@
       }
 
       // O RLS garante que esta consulta devolve SÓ a linha da própria pessoa.
-      let { data: usuario, error } = await CAA.db
-        .from('usuario')
-        .select('id_usuario, perfil, email, data_nasc, nome_completo')
-        .maybeSingle();
-      if (error) throw error;
+      const chaveCache = 'caa-usuario-cache:' + sessao.user.id;
+      let usuario;
+      try {
+        const resposta = await CAA.db.from('usuario')
+          .select('id_usuario, perfil, email, data_nasc, nome_completo')
+          .maybeSingle();
+        if (resposta.error) throw resposta.error;
+        usuario = resposta.data;
+        if (usuario) {
+          try { localStorage.setItem(chaveCache, JSON.stringify(usuario)); } catch (_) { /* cache opcional */ }
+        }
+      } catch (erro) {
+        // A conta autenticada pode continuar usando a prancha já carregada
+        // quando a internet cai. O servidor continua aplicando RLS ao voltar.
+        const falhaDeRede = /fetch|network|offline|timeout|load failed/i.test(String(erro.message || erro));
+        if (navigator.onLine && !falhaDeRede) throw erro;
+        try { usuario = JSON.parse(localStorage.getItem(chaveCache)); } catch (_) { usuario = null; }
+        if (!usuario || usuario.email !== sessao.user.email.toLowerCase()) throw erro;
+      }
 
       if (!usuario) {
         // Quem se cadastrou com e-mail e senha já informou nome e perfil;
         // esses dados ficam guardados no "user_metadata" até o 1º acesso.
         const meta = sessao.user.user_metadata || {};
-        if (meta.nome_completo && PERFIS[meta.perfil]) {
+        if (meta.nome_completo) {
           usuario = await CAA.auth.criarUsuario({
             nome_completo: meta.nome_completo,
             data_nasc: meta.data_nasc || null,
-            perfil: meta.perfil,
+            perfil: 'autista',
           }, sessao);
         } else {
-          window.location.replace('cadastro.html?completar=1');
-          return esperarParaSempre();
+          // O Google sempre entrega algum nome; este fallback mantém o
+          // cadastro simples se um provedor não enviar o campo completo.
+          const nome = String(sessao.user.email || 'Criança').split('@')[0];
+          usuario = await CAA.auth.criarUsuario({ nome_completo: nome, data_nasc: null, perfil: 'autista' }, sessao);
         }
       }
 
+      // A interface atual atende uma conta infantil. Marcadores históricos
+      // de contas antigas são preservados no banco, sem reescrever dados.
+
       CAA.usuario = usuario;
       CAA.sessaoAtual = sessao;
+      try { localStorage.setItem(chaveCache, JSON.stringify(usuario)); } catch (_) { /* cache opcional */ }
       return usuario;
     },
 
@@ -102,7 +122,7 @@
           email,
           nome_completo: dados.nome_completo.trim().slice(0, 120),
           data_nasc: dados.data_nasc || null,
-          perfil: dados.perfil,
+          perfil: 'autista',
           // senha fica NULL de propósito: ela mora no Supabase Auth.
         })
         .select('id_usuario, perfil, email, data_nasc, nome_completo')
@@ -111,14 +131,13 @@
       return data;
     },
 
-    // Atualiza nome, nascimento e perfil do próprio usuário.
+    // Atualiza somente os campos que a pessoa editou no Perfil.
     async atualizarUsuario(dados) {
       const { data, error } = await CAA.db
         .from('usuario')
         .update({
           nome_completo: dados.nome_completo.trim().slice(0, 120),
           data_nasc: dados.data_nasc || null,
-          perfil: dados.perfil,
         })
         .eq('id_usuario', CAA.usuario.id_usuario)
         .select('id_usuario, perfil, email, data_nasc, nome_completo')
@@ -142,90 +161,39 @@
     },
 
     // -----------------------------------------------------------------
-    // BOTÃO OFICIAL DO GOOGLE (Google Identity Services)
-    // Por que existe: no login por redirecionamento, a tela do Google
-    // mostrava "Sign in to xpjiqtyumspnfkpqcrlh.supabase.co" (o endereço
-    // técnico do banco). Com o botão oficial, a janelinha do Google abre
-    // a partir do NOSSO site e mostra "comunicaa.vercel.app" / o nome do app.
-    //
-    // Parábola: antes, a pessoa ia até a portaria do prédio vizinho (o
-    // Supabase) buscar o crachá. Agora o Google entrega o crachá na nossa
-    // própria recepção, e nós só pedimos ao Supabase para validar.
-    //
-    // Passo a passo:
-    //  1. carrega o script oficial do Google;
-    //  2. cria um "nonce" (número usado uma única vez) contra reaproveitamento;
-    //  3. o Google devolve um "id_token" (prova de identidade assinada);
-    //  4. signInWithIdToken entrega a prova ao Supabase, que cria a sessão.
-    // Se o script do Google não carregar, o botão antigo (redirecionamento)
-    // continua aparecendo como reserva.
+    // BOTÃO DO GOOGLE
     // -----------------------------------------------------------------
-    async prepararBotaoGoogle(caixa, botaoReserva, aoErro) {
-      const idCliente = (window.CAA_CONFIG || {}).googleClientId;
-      // O botão reserva começa ESCONDIDO (evita o "pisca" do logo do Google)
-      // e só aparece se o botão oficial não puder ser usado.
-      const mostrarReserva = () => { if (botaoReserva) botaoReserva.hidden = false; if (caixa) caixa.hidden = true; };
-      if (!idCliente || !caixa || !CAA.db) { mostrarReserva(); return; }
-      try {
-        await carregarScriptGoogle();
-        const nonceBruto = crypto.randomUUID() + crypto.randomUUID();
-        const nonceHash = await sha256Hex(nonceBruto);
-        window.google.accounts.id.initialize({
-          client_id: idCliente,
-          nonce: nonceHash,             // o Google recebe o nonce "embaralhado"
-          ux_mode: 'popup',
-          context: 'signin',
-          itp_support: true,
-          use_fedcm_for_button: true,
-          callback: async (resposta) => {
-            const { error } = await CAA.db.auth.signInWithIdToken({
-              provider: 'google',
-              token: resposta.credential,
-              nonce: nonceBruto,        // o Supabase recebe o original e confere
-            });
-            if (error) { if (aoErro) aoErro(error); return; }
-            window.location.replace('index.html');
-          },
-        });
-        const largura = Math.min(400, Math.max(220, Math.round(caixa.getBoundingClientRect().width || 320)));
-        window.google.accounts.id.renderButton(caixa, {
-          type: 'standard', theme: 'outline', size: 'large', shape: 'pill',
-          text: 'continue_with', logo_alignment: 'center', width: largura, locale: 'pt-BR',
-        });
-        if (botaoReserva) botaoReserva.hidden = true;
-      } catch (erro) {
-        mostrarReserva();
-        console.warn('Botão oficial do Google indisponível; usando o login por redirecionamento.', erro);
+    // A versão anterior inseria um iframe fornecido pelo Google. Em algumas
+    // larguras ele era recortado no lado direito e ainda podia piscar durante
+    // o carregamento. Usamos um botão CAA estável e, ao tocar, o fluxo OAuth
+    // oficial abre a página segura do Google. Não há conta, logo ou iframe
+    // embutido na tela do CAA para cortar.
+    prepararBotaoGoogle(caixa, botaoReserva) {
+      if (caixa) {
+        caixa.replaceChildren();
+        caixa.hidden = true;
       }
+      if (botaoReserva) botaoReserva.hidden = false;
     },
 
-    // Sair: devolve o crachá e limpa o que ficou guardado nesta aba.
+    // Sair: confirma que o Auth encerrou a sessão antes de mostrar o login.
     async sair() {
-      try { await CAA.db.auth.signOut(); } catch (erro) { /* mesmo com erro de rede, seguimos para o login */ }
-      try { sessionStorage.clear(); } catch (erro) { /* ignorado */ }
+      try {
+        const { error } = await CAA.db.auth.signOut();
+        if (error) throw error;
+      } catch (erro) {
+        CAA.toast('Não foi possível sair agora. Confira a conexão e tente novamente.', 'erro');
+        return;
+      }
+      try {
+        if (CAA.sessaoAtual) sessionStorage.removeItem('caa-metricas-liberadas:' + CAA.sessaoAtual.user.id);
+        sessionStorage.removeItem('caa-metricas-liberadas');
+        sessionStorage.removeItem('caa-mensagem-atual');
+      } catch (erro) { /* a sessão principal já foi encerrada */ }
       window.location.replace('login.html?saiu=1');
     },
   };
 
-  // Carrega o script oficial do Google uma única vez (com limite de 6 s).
-  function carregarScriptGoogle() {
-    return new Promise((resolver, rejeitar) => {
-      if (window.google && window.google.accounts && window.google.accounts.id) { resolver(); return; }
-      const script = document.createElement('script');
-      script.src = 'https://accounts.google.com/gsi/client?hl=pt-BR'; // hl = idioma do botão
-      script.async = true;
-      script.onload = () => resolver();
-      script.onerror = () => rejeitar(new Error('script do Google não carregou'));
-      document.head.append(script);
-      setTimeout(() => rejeitar(new Error('tempo esgotado')), 6000);
-    });
-  }
-
-  // SHA-256 em hexadecimal (o "embaralhador" do nonce), feito pelo próprio navegador.
-  async function sha256Hex(texto) {
-    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
-    return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join('');
-  }
 
   // Aviso amigável quando o config.js ainda não foi preenchido.
   function mostrarErroConfiguracao() {

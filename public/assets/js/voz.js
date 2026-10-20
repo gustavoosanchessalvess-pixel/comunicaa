@@ -21,6 +21,8 @@
 (function () {
   const sintetizador = 'speechSynthesis' in window ? window.speechSynthesis : null;
   let vozes = [];
+  let geracao = 0;
+  let finalizarAnterior = null;
 
   // Velocidades oferecidas nos ajustes (1 = velocidade normal do aparelho).
   const VELOCIDADES = { devagar: 0.75, normal: 0.92, rapido: 1.1 };
@@ -96,8 +98,18 @@
 
     return new Promise((resolver) => {
       // cancel() = interrompe a fala anterior. Toques rápidos não acumulam falas.
+      const minhaGeracao = ++geracao;
+      if (finalizarAnterior) finalizarAnterior(false);
       sintetizador.cancel();
       const fala = new SpeechSynthesisUtterance(texto);
+      let terminou = false;
+      const finalizar = (resultado) => {
+        if (terminou) return;
+        terminou = true;
+        if (finalizarAnterior === finalizar) finalizarAnterior = null;
+        resolver(resultado);
+      };
+      finalizarAnterior = finalizar;
       const voz = vozAtual();
       if (voz) fala.voice = voz;
       fala.lang = voz ? voz.lang : 'pt-BR';
@@ -108,23 +120,29 @@
         // "boundary" avisa quando a voz chega em cada palavra (nem toda voz avisa).
         fala.onboundary = (evento) => { if (evento.name === 'word' || evento.name === undefined) opcoes.aoPassarPalavra(evento.charIndex); };
       }
-      fala.onend = () => resolver(true);
+      fala.onend = () => finalizar(true);
       fala.onerror = (evento) => {
         if (!['canceled', 'interrupted'].includes(evento.error)) {
           CAA.toast('Não consegui falar agora. Confira o volume e as vozes do aparelho.', 'erro');
         }
-        resolver(false);
+        finalizar(false);
       };
       // Pequena pausa após o cancel(): evita um defeito conhecido do Chrome
       // em que a fala nova é engolida pela anterior.
       setTimeout(() => {
+        if (minhaGeracao !== geracao) { finalizar(false); return; }
         if (sintetizador.paused) sintetizador.resume();
-        sintetizador.speak(fala);
+        try { sintetizador.speak(fala); }
+        catch (erro) { finalizar(false); CAA.toast('Não consegui falar agora.', 'erro'); }
       }, 60);
     });
   }
 
-  function parar() { if (sintetizador) sintetizador.cancel(); }
+  function parar() {
+    geracao++;
+    if (finalizarAnterior) finalizarAnterior(false);
+    if (sintetizador) sintetizador.cancel();
+  }
 
   // As vozes chegam "atrasadas" em alguns navegadores (Chrome).
   // Quando chegam, o evento voiceschanged avisa e recarregamos a lista.

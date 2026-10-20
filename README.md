@@ -1,107 +1,95 @@
-# CAA · Comunicação Aumentativa e Alternativa para Autistas
+# CAA · Comunicação Aumentativa e Alternativa
 
-Plataforma web gratuita de **Comunicação Aumentativa e Alternativa (CAA)** com figuras **PECS/PCS**, voz e construção progressiva de frases. Feita para pessoas autistas com fala reduzida, ecolalia ou ausência de fala, e para as famílias e profissionais que as acompanham.
+Aplicativo web de comunicação por figuras, frases e voz para pessoas autistas. TCC da Etec, 2026. A interface oferece uma conta infantil acompanhada pelo responsável; o banco preserva marcadores históricos de contas antigas.
 
-> Trabalho de Conclusão de Curso · Ensino Médio Integrado ao Técnico em Informática para Internet (MTec) · Etec · 2026
-> **Autores:** Giovanna Caroline Ferreira Vieira, Gustavo Henrique Zamparo Vieira, Gustavo Sanches Alves, Isadora Luana Fornarolli e Maria Clara Aquino
-> **Orientador:** Prof. Dr. Carlos Alberto Diniz
+**Equipe:** Giovanna Caroline Ferreira Vieira, Gustavo Henrique Zamparo Vieira, Gustavo Sanches Alves, Isadora Luana Fornarolli e Maria Clara Aquino. **Orientador:** Prof. Dr. Carlos Alberto Diniz.
 
-🌐 **Site no ar:** https://comunicaa.vercel.app
+Site existente: [comunicaa.vercel.app](https://comunicaa.vercel.app). Código remoto: [GitHub](https://github.com/gustavoosanchessalvess-pixel/comunicaa). O conteúdo desses links depende da última publicação; consulte o histórico de commits e deploys antes de afirmar que esta revisão está no ar.
 
----
+## Por que essas tecnologias?
 
-## O que o CAA faz
+| Tecnologia | Uso | Decisão |
+|---|---|---|
+| HTML semântico | Estrutura, formulários e navegação | O navegador oferece botões, rótulos e foco sem um framework. |
+| CSS | Layout responsivo, temas e contraste | Variáveis centralizam cores; regras por componente evitam alterações espalhadas. |
+| JavaScript | Interações, voz, cache e fila local | Módulos pequenos por assunto; sem compilação obrigatória. |
+| Web Speech API | Síntese de fala em português | Usa vozes disponíveis no navegador/aparelho. Qualidade e disponibilidade variam. |
+| Service Worker | Cache das páginas e arquivos estáticos | Permite reabrir o app após a primeira visita, mesmo sem rede. |
+| Supabase Auth + PostgreSQL | Login, catálogo e frases | Auth guarda credenciais; SQL permite transações e RLS por pessoa. |
+| Vercel | Entrega dos arquivos de `public/` | Hospedagem estática com cabeçalhos de segurança. |
 
-| Tela | Para que serve |
-|---|---|
-| **Entrar / Criar conta** | Login com **Google** (botão oficial do Google) ou com **e-mail e senha** (Supabase Auth). |
-| **Casa (Modo Adulto)** | Tocar nas figuras monta a frase; **Falar** lê em voz alta; **Salvar** guarda no banco. Tem atalhos "Preciso dizer" (Não, Me ajuda, Pausa, Banheiro), busca e categorias. Figuras sempre grandes. |
-| **Casa (Modo Criança)** | Estilo Matraquinha: tela inteira, pastas grandes com figura, figuras em páginas (sem rolar), nível de apoio escolhido pelo adulto, "Falar" já salva no histórico e cadeado dos pais (segurar 2 s para sair). Abre sempre para o perfil "Pessoa autista". |
-| **Tabelas** | Todas as categorias do banco (assuntos e cores das palavras) e a tabela pessoal **"Minhas figuras"** (as figuras mais usadas pela própria pessoa). Tocar abre a prancha filtrada. |
-| **Progresso / Relatórios** | Responsável: resumo, indicadores, gráfico de frases por dia, funções comunicativas, figuras mais usadas, dicas e histórico. Profissional: tudo isso + 90 dias, comparação com o período anterior, evolução semanal, vocabulário acumulado, classes de palavras, horários, exportar CSV e imprimir. |
+O cliente usa a **chave pública** do Supabase. Ela aparece no navegador por projeto; a segurança dos dados depende de Auth, permissões e RLS. Chaves secretas e `service_role` nunca devem entrar no frontend.
 
-## Tecnologias
+## Telas e arquivos
 
-- **HTML, CSS e JavaScript puros**: sem framework, para a equipe conseguir ler tudo.
-- **Supabase**: banco PostgreSQL, login (Google e e-mail/senha) e segurança por linha (RLS).
-- **Vercel**: hospedagem do site.
-- **Web Speech API**: voz do próprio navegador, escolhendo automaticamente a voz mais natural do aparelho.
-- Bootstrap Icons (ícones), fonte Nunito e supabase-js ficam **dentro do projeto** (`public/assets/vendor`).
+| Tela | HTML | JavaScript principal | Finalidade |
+|---|---|---|---|
+| Entrar | `public/login.html` | `login.js`, `auth.js` | Login Google ou e-mail, redefinição de senha. |
+| Criar conta | `public/cadastro.html` | `cadastro.js`, `auth.js` | Registro e primeiro perfil. |
+| Casa | `public/index.html` | `prancha.js`, `crianca.js`, `catalogo.js` | Montar, falar e guardar frases. |
+| Tabelas | `public/tabelas.html` | `tabelas.js` | Navegar por assuntos e classes. |
+| Treinos | `public/treinos.html` | `treinos.js` | Reconhecimento opcional de figuras. |
+| Perfil | `public/perfil.html` | `perfil.js` | Nome, nascimento, foto local e acesso às métricas. |
+| Métricas | `public/dicionario.html` | `dicionario.js`, `graficos.js` | Histórico e indicadores da própria conta. |
+| Ajustes | `public/ajustes.html` | `ajustes.js`, `acessibilidade.js`, `voz.js` | Temas, visão de cores, texto, movimento e fala. |
+| Informativas | `creditos.html`, `termos.html`, `privacidade.html` | `base.js` | Autoria, regras e privacidade. |
 
-## Banco de dados = exatamente o DER
+`base.js` inicializa Supabase e utilitários em `window.CAA`. `interface.js` monta a navegação compartilhada. `estilo.css` contém o visual. `service-worker.js` guarda apenas recursos estáticos. `scripts/gerar-config.mjs` gera `config.js` com URL e chave pública a partir do ambiente. `supabase/gerar-catalogo.mjs` gera a migração do catálogo a partir de `supabase/fonte/dados-catalogo.js`.
 
-As 7 tabelas do DER oficial do grupo (`docs/DER` no Drive):
+Explicação de funções, nomes e decisões: [Documentação do código](docs/DOCUMENTACAO-DO-CODIGO.md).
 
-```
-usuario ──< cria >── frase ──< contem >── palavras_pecs ──< tem >── categoria
-```
+## O que acontece quando uma frase é salva?
 
-| Tabela | Colunas |
-|---|---|
-| `usuario` | id_usuario (PK), perfil, email, senha*, data_nasc, nome_completo |
-| `frase` | id_frase (PK), data_criacao, tipo_frase |
-| `categoria` | id_categoria (PK), nome_categoria, desc_categoria |
-| `palavras_pecs` | id_palavra (PK), txt_palavra, imagem_pecs |
-| `cria` | id_usuario (FK), id_frase (FK), data_frase, qtd_palavras |
-| `contem` | id_frase (FK), id_palavra (FK) |
-| `tem` | id_categoria (FK), id_palavra (FK), data_criacao |
+1. Cada toque altera o rascunho e grava os IDs das figuras no `localStorage` da conta.
+2. Ao tocar **Salvar** (ou **Falar** no Modo Criança), o app cria um identificador UUID e grava o pedido pendente no aparelho **antes** de tentar a rede.
+3. Com conexão, `salvar_frase_confiavel` valida a pessoa, o tipo e de 1 a 40 figuras. Em uma transação, grava `frase`, `cria` e `contem`.
+4. A função associa a chave UUID à frase. Se a resposta se perder e o pedido for repetido, devolve o ID já gravado.
+5. Só depois da confirmação o app remove o pedido local. Sem conexão, mostra a quantidade pendente e tenta novamente ao voltar a rede, abrir a aba ou entrar na Casa.
 
-\* `senha` fica sempre vazia: a senha real é guardada **criptografada** pelo Supabase Auth.
+O cache local não é um backup externo: limpar os dados do navegador, desinstalar o app ou trocar de aparelho antes da sincronização pode apagar pedidos pendentes. O cache de figuras e páginas é preenchido após a primeira visita; uma figura ainda não aberta pode não aparecer offline.
 
-Os arquivos SQL estão em [`supabase/migrations`](supabase/migrations):
-1. `..._tabelas_do_der.sql`: cria as 7 tabelas.
-2. `..._seguranca_rls.sql`: regras de segurança (RLS) e as funções `salvar_frase` e `minhas_frases`.
-3. `..._catalogo_pecs.sql`: 64 categorias, 1.103 figuras e 2.230 ligações (gerado por `supabase/gerar-catalogo.mjs`).
-4. `..._ajuste_rotulos.sql`: "Ir no banheiro" passa a ser "Banheiro".
+## Banco e segurança
 
-## Estrutura de pastas
+O modelo mantém as sete tabelas do DER: `usuario`, `frase`, `categoria`, `palavras_pecs`, `cria`, `contem` e `tem`. As colunas operacionais `frase.chave_cliente` e `contem.ordem` protegem contra duplicação e preservam a sequência. `contem` usa `(id_frase, ordem)` como chave primária, permitindo repetir a mesma figura em posições diferentes.
 
-```
-comunicaa/
-├── public/                 ← o site (é isso que a Vercel publica)
-│   ├── index.html          ← Casa (prancha de comunicação)
-│   ├── tabelas.html        ← Tabelas (categorias)
-│   ├── dicionario.html     ← Dicionário (progresso e histórico)
-│   ├── login.html          ← Entrar
-│   ├── cadastro.html       ← Criar conta / completar cadastro
-│   ├── creditos.html       ← Créditos
-│   └── assets/
-│       ├── css/estilo.css  ← visual (Apple + Duolingo)
-│       ├── js/             ← comportamento (um arquivo por assunto)
-│       ├── pcs/            ← 1.103 figuras PCS
-│       └── vendor/         ← bibliotecas de terceiros
-├── supabase/               ← banco de dados (SQL + gerador do catálogo)
-├── scripts/gerar-config.mjs← cria o config.js a partir das variáveis de ambiente
-├── docs/                   ← documentação para a equipe
-├── vercel.json             ← configuração da hospedagem + cabeçalhos de segurança
-└── .gitignore              ← o que NUNCA vai para o GitHub
-```
+- RLS está ligado nas sete tabelas. Visitantes sem login não recebem acesso ao catálogo nem a dados pessoais.
+- Pessoas autenticadas leem o catálogo; cada pessoa lê e atualiza seu próprio `usuario` e vê somente frases ligadas a ela por `cria`.
+- O frontend não tem permissão direta para inserir frases: usa a função validada `salvar_frase_confiavel`. `minhas_frases` lê o histórico com RLS e ordem explícita.
+- A coluna `usuario.senha` do DER fica nula; a senha real pertence ao Supabase Auth.
+- Foto, telefone, frase-chave das métricas e preferências ficam no navegador e são isolados por conta. O rascunho do perfil também é local.
+- `supabase/pending/20261001000005_conta_infantil_unica.sql` é uma **proposta não aplicada** de reescrita dos marcadores de perfil. Ela está fora de `migrations/` para preservar os valores históricos.
 
-📘 **Explicação de cada arquivo, em linguagem simples:** [`docs/DOCUMENTACAO-DO-CODIGO.md`](docs/DOCUMENTACAO-DO-CODIGO.md)
-🔑 **Como ativar o login com Google:** [`docs/GUIA-LOGIN-GOOGLE.md`](docs/GUIA-LOGIN-GOOGLE.md)
+As migrações aplicadas no projeto Supabase `comunicaa` são 1 a 4 e as versões `20261020170447` e `20261020171051`. A pasta `supabase/migrations/` deve espelhar esse histórico.
 
-## Rodar no computador
+## Acessibilidade e imagens
 
-Precisa só do [Node.js](https://nodejs.org) 18 ou mais novo.
+Todas as páginas incluem o [script oficial do VLibras](https://www.vlibras.gov.br/doc/widget/installation/webpageintegration.html). Há foco visível, rótulos, link para pular ao conteúdo, suporte a teclado, texto maior, redução de movimento, alto contraste e voz opcional. Ajustes de visão de cores mudam a paleta e aplicam filtro à página inteira, inclusive logo, fotografias e figuras. Os nomes e contornos continuam visíveis sem depender apenas de cor.
+
+Os 1.103 PNG do catálogo têm 256 × 256 pixels. O CSS usa interpolação normal para evitar aparência serrilhada. Interpolação ou IA não recria os detalhes originais nem substitui arquivos licenciados de maior resolução. Veja [auditoria das figuras](docs/AUDITORIA-FIGURAS-PECS.md).
+
+**Não há certificação WCAG AAA.** Ela exige avaliação manual de cada página e fluxo, inclusive teclado, leitor de tela, áudio, zoom e contrastes em todos os modos. A referência é a [WCAG 2.2 do W3C](https://www.w3.org/TR/WCAG22/). O VLibras complementa a acessibilidade, sem substituir legendas, texto acessível ou interpretação humana.
+
+## Rodar e verificar
+
+Requer Node.js 18+ e Python 3 para o verificador HTML.
 
 ```bash
-# 1. Copie o modelo de variáveis e preencha com os dados do Supabase
-cp .env.example .env
-
-# 2. Gere o config.js e abra o site em http://localhost:5500
+# Copie .env.example para .env e defina SUPABASE_URL e SUPABASE_KEY (pública).
+npm run build
 npm run dev
+node scripts/testar-fila.mjs
+node scripts/testar-voz.mjs
+python scripts/verificar-html.py
 ```
 
-## Segurança (resumo)
+`npm run dev` abre `http://localhost:5500`. O arquivo `config.js` gerado, `.env`, `.env.local` e `.env.db` ficam fora do Git. Para publicar, use o repositório GitHub e o projeto Vercel associados à conta correta; confira as variáveis de ambiente e valide o deploy antes de anunciar a versão.
 
-- **RLS ligado nas 7 tabelas**: cada pessoa só vê e apaga as próprias frases; o catálogo é somente leitura; visitantes sem login não acessam nada.
-- **Senhas** ficam só no Supabase Auth (bcrypt). O código nunca guarda nem mostra senhas.
-- **Nenhuma chave no código**: o endereço e a chave **pública** do Supabase vêm de variáveis de ambiente (`.env` / Vercel). A chave secreta nunca é usada no site.
-- **Cabeçalhos de segurança** na Vercel: Content-Security-Policy, HSTS, X-Frame-Options, entre outros.
-- Textos digitados são mostrados com `textContent` (nunca `innerHTML`), o que evita injeção de código (XSS).
+## Materiais de apoio
 
-## Direitos das figuras
+- [Documentação do código e perguntas da banca](docs/DOCUMENTACAO-DO-CODIGO.md)
+- [Proposta pedagógica](docs/PROPOSTA-PEDAGOGICA-CAA.md)
+- [Auditoria das figuras](docs/AUDITORIA-FIGURAS-PECS.md)
+- [Login Google](docs/GUIA-LOGIN-GOOGLE.md)
+- [E-mail no Supabase](docs/GUIA-EMAIL-SUPABASE.md)
 
-Figuras PCS/Boardmaker © Tobii Dynavox, a partir do flipbook de Fabiani M. Eggers e Renata Bonotto (adaptação: Associação Comunicatea). Uso acadêmico e sem fins lucrativos. Veja a página **Créditos** no site.
-
-> Projeto acadêmico, sem validação clínica. A adaptação para cada pessoa deve ser orientada por profissionais.
+Projeto acadêmico. O uso em contextos de cuidado ou educação precisa de avaliação com usuários e profissionais.

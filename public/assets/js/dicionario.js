@@ -1,5 +1,5 @@
 // =====================================================================
-// dicionario.js · PROGRESSO (responsável) e RELATÓRIOS (profissional)
+// dicionario.js · MÉTRICAS PROTEGIDAS DO PERFIL
 // ---------------------------------------------------------------------
 // Tudo vem da função minhas_frases do banco (FRASE + CRIA + CONTEM +
 // PALAVRAS_PECS). Nenhuma tabela nova: os números são CALCULADOS aqui.
@@ -25,6 +25,8 @@
 'use strict';
 
 (function () {
+  // A chave não é autenticação de segurança: é uma barreira simples para
+  // evitar que a criança abra uma tela adulta por acidente.
   const TIPOS = [
     { id: 'pedido', nome: 'Pedidos', singular: 'Pedido' },
     { id: 'pergunta', nome: 'Perguntas', singular: 'Pergunta' },
@@ -42,14 +44,16 @@
   const $ = (id) => document.getElementById(id);
 
   CAA.iniciarPaginaInterna('dicionario', async (usuario) => {
-    profissional = usuario.perfil === 'profissional';
+    const chave = 'caa-metricas-liberadas:' + CAA.sessaoAtual.user.id;
+    if (sessionStorage.getItem(chave) !== '1') {
+      window.location.replace('perfil.html#metricas');
+      return;
+    }
+    profissional = false;
     document.body.classList.toggle('visao-profissional', profissional);
-    const nomes = CAA.nomesDoPerfil(usuario.perfil);
-    $('titulo-pagina').textContent = nomes.dicionario;
-    document.title = nomes.dicionario + ' · CAA';
-    $('subtitulo-pagina').textContent = profissional
-      ? 'Indicadores de uso da CAA para acompanhar o atendimento.'
-      : 'Acompanhe como a comunicação está acontecendo no dia a dia.';
+    $('titulo-pagina').textContent = 'Métricas';
+    document.title = 'Métricas · CAA';
+    $('subtitulo-pagina').textContent = 'Acompanhe como a comunicação está acontecendo no dia a dia.';
 
     const [cat, resposta] = await Promise.all([
       CAA.catalogo.carregar(),

@@ -6,7 +6,8 @@
 //   CONTA NOVA (cadastro.html)
 //     1. Supabase Auth cria o login (e-mail + senha criptografada) e
 //        manda um e-mail de confirmação.
-//     2. Nome, perfil e nascimento ficam guardados junto do login
+//     2. Nome e nascimento ficam guardados junto do login. O perfil é
+//        sempre infantil: não existe escolha entre tipos de conta.
 //        (user_metadata) até a pessoa confirmar o e-mail e entrar.
 //     3. No 1º acesso, auth.js grava a linha na tabela USUARIO.
 //
@@ -56,7 +57,7 @@
       // Ajusta a tela para o modo "completar".
       document.title = 'Completar cadastro · CAA';
       $('titulo').textContent = 'Falta pouco!';
-      $('subtitulo').textContent = 'Conte pra gente quem vai usar o CAA.';
+      $('subtitulo').textContent = 'Confirme os dados do perfil da criança.';
       $('bloco-google').hidden = true;
       ['bloco-email', 'bloco-senha', 'bloco-senha2'].forEach((id) => { $(id).hidden = true; });
       $('rodape-entrar').hidden = true;
@@ -66,21 +67,10 @@
 
       const meta = sessao.user.user_metadata || {};
       $('nome').value = meta.nome_completo || meta.full_name || meta.name || '';
-      if (meta.perfil) marcarPerfil(meta.perfil);
     } else if (sessao) {
       // Já está logado: nada de criar outra conta.
       window.location.replace('index.html');
     }
-  }
-
-  function marcarPerfil(valor) {
-    const opcao = document.querySelector('input[name="perfil"][value="' + valor + '"]');
-    if (opcao) opcao.checked = true;
-  }
-
-  function perfilEscolhido() {
-    const marcado = document.querySelector('input[name="perfil"]:checked');
-    return marcado ? marcado.value : '';
   }
 
   // ---------------- GOOGLE ----------------
@@ -96,11 +86,10 @@
     // 1. Conferir os campos (validação) antes de falar com o servidor.
     const dados = {
       nome_completo: $('nome').value.trim(),
-      perfil: perfilEscolhido(),
+      perfil: 'autista',
       data_nasc: $('nascimento').value || null,
     };
     if (dados.nome_completo.length < 2) { avisar('Digite o nome completo.', 'erro'); $('nome').focus(); return; }
-    if (!dados.perfil) { avisar('Escolha quem vai usar a conta.', 'erro'); return; }
     if (dados.data_nasc && dados.data_nasc > CAA.chaveDia(new Date())) { avisar('A data de nascimento não pode ser no futuro.', 'erro'); return; }
 
     ocupado(true);
@@ -151,7 +140,8 @@
       $('bloco-google').hidden = true;
       $('titulo').textContent = 'Confira seu e-mail';
       $('subtitulo').textContent = 'Falta só um passo.';
-      avisar('Enviamos um link de confirmação para ' + email + '. Abra o e-mail, toque no link e depois entre com sua senha.', 'ok');
+      avisar('');
+      CAA.toast('Enviamos o link de confirmação para ' + email + '. Confira a caixa de entrada e o spam.', 'ok', 5600);
     } catch (erro) {
       avisar(CAA.mensagemErro(erro), 'erro');
     } finally {

@@ -21,7 +21,6 @@
     adjetivo: 'var(--azul)', pergunta: 'var(--roxo)', adverbio: 'var(--c-adverbio)',
     importante: 'var(--vermelho)', diverso: '#8e8e93',
   };
-  const CORES_ASSUNTO = ['var(--verde)', 'var(--azul)', 'var(--laranja)', 'var(--roxo)', 'var(--vermelho)'];
 
   let catalogo;
   let minhas = []; // "Minhas figuras" (tabela pessoal calculada das frases salvas)
@@ -44,11 +43,23 @@
     const assuntos = [catalogo.maisUsados, pessoal, ...catalogo.assuntos].filter(Boolean).filter(combina);
     const classes = catalogo.classes.filter(combina);
 
-    preencher('lista-assuntos', assuntos, (categoria, indice) => CORES_ASSUNTO[indice % CORES_ASSUNTO.length]);
+    preencher('lista-assuntos', assuntos, corDaCategoria);
     preencher('lista-cores', classes, (categoria) => COR_CLASSE[categoria.classe]);
 
     document.getElementById('secao-cores').hidden = classes.length === 0;
     document.getElementById('sem-resultado').hidden = assuntos.length + classes.length > 0;
+  }
+
+  // Uma tabela recebe a cor da chave de Fitzgerald apenas quando todas
+  // as suas figuras pertencem à mesma classe. Tabelas mistas ficam cinza,
+  // evitando atribuir um significado incorreto a uma cor decorativa.
+  function corDaCategoria(categoria) {
+    const classes = new Set(categoria.palavras
+      .map((id) => catalogo.palavras.get(id))
+      .filter(Boolean)
+      .map((palavra) => palavra.classe));
+    if (classes.size !== 1) return 'var(--c-diverso)';
+    return COR_CLASSE[[...classes][0]] || 'var(--c-diverso)';
   }
 
   function preencher(idLista, categorias, escolherCor) {

@@ -5,7 +5,7 @@
 //   1. toca nas figuras  -> elas entram na faixa da frase (e são faladas);
 //   2. toca em FALAR     -> a voz lê a frase inteira, destacando cada figura;
 //   3. toca em SALVAR    -> a frase vai para o banco (FRASE + CRIA + CONTEM)
-//                           e aparece no Dicionário.
+//                           e aparece nas Métricas protegidas do perfil.
 //
 // Parábola: a faixa da frase é um "trenzinho". Cada figura tocada é um
 // vagão que engata no fim. APAGAR tira o último vagão, LIMPAR desengata
@@ -17,7 +17,9 @@
   const LIMITE_FIGURAS = 40;   // mesmo limite verificado no banco
   const POR_LOTE = 36;         // quantas figuras aparecem antes do "Mostrar mais"
   const ATALHOS = ['Não', 'Me ajuda', 'Pausa', 'Banheiro'];
+  const CATEGORIAS_ESSENCIAIS = ['Núcleo de comunicação', 'Necessidades e desconfortos', 'Sentimentos e sensações', 'Comidas'];
   const CHAVE_RASCUNHO = 'caa-mensagem-atual';
+  const PREFIXO_PENDENTE = 'caa-frase-pendente:';
 
   let catalogo;                // tudo que veio do banco (catalogo.js)
   let mensagem = [];           // ids das figuras, na ordem em que foram tocadas
@@ -25,14 +27,15 @@
   let filtro = null;           // categoria escolhida (id), 'minhas' ou 'todas'
   let minhas = [];             // "Minhas figuras": as mais usadas pela pessoa (catalogo.js)
   let limiteVisivel = POR_LOTE;
+  let identidade = '';
+  let sincronizando = null;
+  let avisouArmazenamento = false;
 
   // Atalhos para os elementos da página (document.getElementById = "ache pelo id").
   const $ = (id) => document.getElementById(id);
 
-  CAA.iniciarPaginaInterna('casa', async (usuario) => {
-    // Texto do topo conforme o perfil (o profissional usa a prancha nas sessões).
-    const subtitulo = document.querySelector('.topo .subtitulo');
-    if (subtitulo && usuario.perfil === 'profissional') subtitulo.textContent = 'Prancha para usar nas sessões de atendimento.';
+  CAA.iniciarPaginaInterna('casa', async () => {
+    identidade = CAA.sessaoAtual.user.id;
     catalogo = await CAA.catalogo.carregar();
     try { minhas = await CAA.catalogo.minhasFiguras(catalogo); } catch (erro) { minhas = []; }
 
@@ -43,12 +46,23 @@
     else filtro = catalogo.categorias.has(pedida) ? pedida : (catalogo.maisUsados ? catalogo.maisUsados.id : 'todas');
 
     // Recupera a mensagem que estava sendo montada (se a pessoa trocou de tela).
-    try { mensagem = (JSON.parse(sessionStorage.getItem(CHAVE_RASCUNHO)) || []).filter((id) => catalogo.palavras.has(id)); } catch (erro) { mensagem = []; }
+    try {
+      const salvo = localStorage.getItem(CHAVE_RASCUNHO + ':' + identidade) || sessionStorage.getItem(CHAVE_RASCUNHO);
+      mensagem = (JSON.parse(salvo) || []).filter((id) => catalogo.palavras.has(id));
+    } catch (erro) { mensagem = []; }
 
     montarAtalhos();
     ligarBotoes();
-    iniciarAjustesDeVoz();
+    iniciarArrastarESoltar();
     desenharFrase();
+    atualizarPendencias();
+    window.addEventListener('online', () => sincronizarPendentes());
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) sincronizarPendentes();
+    });
+    window.addEventListener('storage', atualizarPendencias);
+    setInterval(() => { if (chavesPendentes().length) sincronizarPendentes(); }, 60000);
+    sincronizarPendentes();
 
     // "Porta" para o crianca.js usar as mesmas funções desta prancha.
     CAA.prancha = { escolher, catalogo: () => catalogo, minhas: () => minhas };
@@ -79,7 +93,17 @@
   }
 
   function mudouMensagem() {
-    try { sessionStorage.setItem(CHAVE_RASCUNHO, JSON.stringify(mensagem)); } catch (erro) { /* ignorado */ }
+    try {
+      localStorage.setItem(CHAVE_RASCUNHO + ':' + identidade, JSON.stringify(mensagem));
+      sessionStorage.removeItem(CHAVE_RASCUNHO); // migração do rascunho antigo
+    } catch (erro) {
+      // A aba ainda protege o rascunho quando o navegador bloqueia o armazenamento durável.
+      try { sessionStorage.setItem(CHAVE_RASCUNHO, JSON.stringify(mensagem)); } catch (_) { /* sem armazenamento */ }
+      if (!avisouArmazenamento) {
+        CAA.toast('O navegador não permitiu salvar o rascunho neste aparelho.', 'erro');
+        avisouArmazenamento = true;
+      }
+    }
     desenharFrase();
   }
 
@@ -110,7 +134,7 @@
         mensagem.splice(posicao, 1); // splice = recorta 1 item daquela posição
         mudouMensagem();
       });
-      item.append(imagem, CAA.el('strong', '', palavra.texto), tirar);
+      item.append(imagem, CAA.el('strong', '', palavra.rotulo), tirar);
       faixa.append(item);
     });
 
@@ -173,7 +197,7 @@
     }).then(() => destacar(-1));
 
     // No Modo Criança não existe botão "Salvar": falar a frase já guarda
-    // no histórico (para o responsável acompanhar no Dicionário).
+    // no histórico (para o responsável acompanhar nas Métricas).
     if (document.body.classList.contains('crianca')) salvarFrase({ silencioso: true });
   }
 
@@ -183,24 +207,74 @@
   // CONTEM de uma vez só (ou nada, se der erro).
   // ------------------------------------------------------------------
   let ultimaSalva = '';          // evita salvar a mesma frase duas vezes seguidas
+  function chavesPendentes() {
+    const prefixo = PREFIXO_PENDENTE + identidade + ':';
+    try { return Object.keys(localStorage).filter((chave) => chave.startsWith(prefixo)).sort(); }
+    catch (erro) { return []; }
+  }
+
+  function atualizarPendencias() {
+    const aviso = $('sincronizacao');
+    if (!aviso) return;
+    const quantidade = chavesPendentes().length;
+    aviso.textContent = quantidade ? quantidade + (quantidade === 1 ? ' frase aguardando sincronização.' : ' frases aguardando sincronização.') : '';
+  }
+
+  // Cada pedido tem uma chave própria no aparelho e no banco. Se a rede cair
+  // depois da gravação, a nova tentativa recebe o mesmo id, sem duplicar.
+  async function sincronizarPendentes() {
+    if (sincronizando) return sincronizando;
+    if (!navigator.onLine) { atualizarPendencias(); return; }
+    sincronizando = (async () => {
+      for (const chave of chavesPendentes()) {
+        let pedido;
+        try { pedido = JSON.parse(localStorage.getItem(chave)); } catch (erro) { continue; }
+        if (!pedido || !pedido.id || !Array.isArray(pedido.palavras)) continue;
+        const controle = new AbortController();
+        const prazo = setTimeout(() => controle.abort(), 15000);
+        try {
+          const { error } = await CAA.db.rpc('salvar_frase_confiavel', {
+            p_tipo_frase: pedido.tipo, p_palavras: pedido.palavras, p_chave: pedido.id,
+          }).abortSignal(controle.signal);
+          if (error) throw error;
+          localStorage.removeItem(chave);
+        } catch (erro) {
+          console.error('Frase pendente; nova tentativa quando houver conexão:', erro);
+          break; // mantém a frase para tentar de novo
+        } finally {
+          clearTimeout(prazo);
+        }
+      }
+      atualizarPendencias();
+    })();
+    try { await sincronizando; } finally { sincronizando = null; }
+  }
+
   async function salvarFrase(opcoes) {
     const silencioso = Boolean(opcoes && opcoes.silencioso);
     if (salvando || !mensagem.length) return;
     if (silencioso && mensagem.join(',') === ultimaSalva) return;
-    salvando = true;
-    desenharFrase();
+    const copia = [...mensagem];
+    const pedido = { id: crypto.randomUUID(), tipo: classificarFrase(), palavras: copia, criadoEm: new Date().toISOString() };
+    // Primeiro grava no aparelho. Se isso falhar, a frase continua na tela.
     try {
-      const { error } = await CAA.db.rpc('salvar_frase', {
-        p_tipo_frase: classificarFrase(),
-        p_palavras: mensagem,
-      });
-      if (error) throw error;
-      ultimaSalva = mensagem.join(',');
-      if (!silencioso) {
-        comemorar();
-        mensagem = [];
-        mudouMensagem();
+      localStorage.setItem(PREFIXO_PENDENTE + identidade + ':' + pedido.id, JSON.stringify(pedido));
+    } catch (erro) {
+      CAA.toast('Sem espaço para salvar neste aparelho. Libere espaço e tente de novo.', 'erro');
+      return;
+    }
+    ultimaSalva = copia.join(',');
+    atualizarPendencias();
+    salvando = true;
+    if (!silencioso) { mensagem = []; mudouMensagem(); }
+    else desenharFrase();
+    try {
+      await sincronizarPendentes();
+      if (chavesPendentes().some((chave) => chave.endsWith(pedido.id))) {
+        if (!silencioso) CAA.toast('Frase guardada neste aparelho. Será enviada quando a conexão voltar.', 'info', 6000);
+        return;
       }
+      if (!silencioso) comemorar();
       // Atualiza "Minhas figuras" com a frase que acabou de ser salva.
       try {
         const tinha = minhas.length > 0;
@@ -210,7 +284,7 @@
       } catch (erro) { /* não atrapalha o salvamento */ }
     } catch (erro) {
       console.error(erro);
-      CAA.toast(CAA.mensagemErro(erro), 'erro');
+      CAA.toast('Frase guardada neste aparelho e aguardando sincronização.', 'info');
     } finally {
       salvando = false;
       desenharFrase();
@@ -238,7 +312,7 @@
     const cartao = CAA.el('div', 'festa-cartao');
     const estrela = CAA.icone('star-fill');
     estrela.classList.add('estrela');
-    cartao.append(estrela, CAA.el('strong', '', 'Frase salva!'), CAA.el('span', '', 'Muito bem! Ela já está no Dicionário.'));
+    cartao.append(estrela, CAA.el('strong', '', 'Muito bem!'), CAA.el('span', '', 'A frase foi guardada nas Métricas.'));
     festa.append(cartao);
 
     {
@@ -273,7 +347,7 @@
       const imagem = document.createElement('img');
       imagem.src = palavra.imagem;
       imagem.alt = '';
-      botao.append(imagem, CAA.el('span', '', palavra.texto));
+      botao.append(imagem, CAA.el('span', '', palavra.rotulo));
       botao.addEventListener('click', () => escolher(palavra));
       caixa.append(botao);
     });
@@ -287,12 +361,20 @@
     caixa.replaceChildren();
     const opcoes = [];
     if (catalogo.maisUsados) opcoes.push({ id: catalogo.maisUsados.id, nome: '⭐ Mais usados' });
-    if (minhas.length) opcoes.push({ id: 'minhas', nome: '💜 Minhas figuras' });
-    // Se veio de uma "cor" (classe) pela tela Tabelas, ela aparece como pílula também.
+    CATEGORIAS_ESSENCIAIS.forEach((nome) => {
+      const categoria = catalogo.assuntos.find((item) => item.nome === nome);
+      if (!categoria) return;
+      opcoes.push({
+        id: categoria.id,
+        nome: nome === 'Núcleo de comunicação' ? 'Fundamentos da comunicação' : nome,
+      });
+    });
+
+    // Ao voltar de Tabelas, a categoria escolhida ocupa o último lugar.
     const pedida = catalogo.categorias.get(filtro);
-    if (pedida && pedida.tipo === 'classe') opcoes.push({ id: pedida.id, nome: pedida.nome });
-    catalogo.assuntos.forEach((c) => opcoes.push({ id: c.id, nome: c.nome }));
-    opcoes.push({ id: 'todas', nome: 'Todas as figuras' });
+    if (pedida && !opcoes.some((opcao) => opcao.id === pedida.id)) {
+      opcoes.splice(Math.max(1, opcoes.length - 1), 1, { id: pedida.id, nome: pedida.nome });
+    }
 
     opcoes.forEach((opcao) => {
       const chip = CAA.el('button', 'chip', opcao.nome);
@@ -312,6 +394,26 @@
     // Rola as pílulas até a escolhida ficar visível.
     const ativa = caixa.querySelector('[aria-pressed="true"]');
     if (ativa) ativa.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
+  // Arrastar funciona como alternativa ao toque em computadores e tablets
+  // compatíveis com HTML Drag and Drop. A faixa continua totalmente
+  // operável por toque e teclado.
+  function iniciarArrastarESoltar() {
+    const faixa = $('frase-faixa');
+    faixa.addEventListener('dragover', (evento) => {
+      if (!evento.dataTransfer.types.includes('text/caa-palavra')) return;
+      evento.preventDefault();
+      faixa.classList.add('recebendo');
+      evento.dataTransfer.dropEffect = 'copy';
+    });
+    faixa.addEventListener('dragleave', () => faixa.classList.remove('recebendo'));
+    faixa.addEventListener('drop', (evento) => {
+      evento.preventDefault();
+      faixa.classList.remove('recebendo');
+      const palavra = catalogo.palavras.get(Number(evento.dataTransfer.getData('text/caa-palavra')));
+      if (palavra) escolher(palavra);
+    });
   }
 
   // ------------------------------------------------------------------
@@ -354,71 +456,4 @@
     });
   }
 
-  // ------------------------------------------------------------------
-  // AJUSTES DE VOZ (janela <dialog>)
-  // ------------------------------------------------------------------
-  function iniciarAjustesDeVoz() {
-    const janela = $('ajustes-voz');
-    const seletor = $('voz-escolha');
-    const aoTocar = $('voz-ao-tocar');
-
-    $('abrir-ajustes').addEventListener('click', () => {
-      preencherVozes();
-      janela.showModal(); // abre a janela por cima da tela
-    });
-    $('fechar-ajustes').addEventListener('click', () => janela.close());
-
-    // Lista de vozes, com a melhor (automática) primeiro.
-    function preencherVozes() {
-      const atual = CAA.prefs.ler('voz-nome', '');
-      seletor.replaceChildren(new Option('Automática (melhor voz do aparelho)', ''));
-      CAA.voz.lista().forEach((voz) => {
-        seletor.add(new Option(voz.name.replace(/\s*-\s*Portuguese.*$/i, ''), voz.voiceURI));
-      });
-      seletor.value = [...seletor.options].some((o) => o.value === atual) ? atual : '';
-      if (!CAA.voz.disponivel) {
-        seletor.disabled = true;
-        $('voz-aviso').textContent = 'Este navegador não oferece voz. Tente o Chrome, o Edge ou o Safari.';
-      }
-    }
-    document.addEventListener('caa:vozes', () => { if (janela.open) preencherVozes(); });
-
-    seletor.addEventListener('change', () => {
-      CAA.prefs.salvar('voz-nome', seletor.value);
-      CAA.voz.falar('Olá! Esta é a minha voz.');
-    });
-
-    // Velocidade: Devagar / Normal / Rápido
-    const velocidade = CAA.prefs.ler('voz-velocidade', 'normal');
-    document.querySelectorAll('#voz-velocidade button').forEach((botao) => {
-      botao.setAttribute('aria-pressed', String(botao.dataset.valor === velocidade));
-      botao.addEventListener('click', () => {
-        CAA.prefs.salvar('voz-velocidade', botao.dataset.valor);
-        document.querySelectorAll('#voz-velocidade button').forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
-        CAA.voz.falar('Vamos conversar?');
-      });
-    });
-
-    // Falar ao tocar na figura (liga/desliga)
-    aoTocar.setAttribute('aria-pressed', String(CAA.prefs.ler('falar-ao-tocar', true)));
-    aoTocar.addEventListener('click', () => {
-      const ligado = aoTocar.getAttribute('aria-pressed') !== 'true';
-      aoTocar.setAttribute('aria-pressed', String(ligado));
-      CAA.prefs.salvar('falar-ao-tocar', ligado);
-    });
-
-    $('testar-voz').addEventListener('click', () => CAA.voz.falar('Oi! Eu sou a voz do CAA. Vamos conversar?'));
-
-    // Nível de apoio do Modo Criança (quantas figuras por página).
-    const nivel = String(CAA.modoCrianca.nivel());
-    document.querySelectorAll('#nivel-apoio button').forEach((botao) => {
-      botao.setAttribute('aria-pressed', String(botao.dataset.valor === nivel));
-      botao.addEventListener('click', () => {
-        CAA.prefs.salvar('nivel-apoio', Number(botao.dataset.valor));
-        document.querySelectorAll('#nivel-apoio button').forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
-      });
-    });
-    const ligarCrianca = $('ligar-crianca');
-    if (ligarCrianca) ligarCrianca.addEventListener('click', () => CAA.modoCrianca.ligar());
-  }
 })();

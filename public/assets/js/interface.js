@@ -13,20 +13,19 @@
 'use strict';
 
 (function () {
-  // Os nomes do menu mudam conforme o PERFIL (tabela USUARIO):
-  //   responsável .... Casa · Tabelas · Progresso   (linguagem da família)
-  //   profissional ... Prancha · Tabelas · Relatórios (linguagem de atendimento)
+  // A conta é sempre da criança. Métricas e dados pessoais ficam dentro
+  // de Perfil, protegidos por uma chave simples definida pelo responsável.
   const NOMES = {
-    responsavel:  { casa: 'Casa',    dicionario: 'Progresso',  iconeDados: 'graph-up-arrow' },
-    profissional: { casa: 'Prancha', dicionario: 'Relatórios', iconeDados: 'clipboard2-data-fill' },
-    autista:      { casa: 'Casa',    dicionario: 'Dicionário', iconeDados: 'book-half' },
+    responsavel:  { casa: 'Casa', dicionario: 'Métricas', iconeDados: 'graph-up-arrow' },
+    profissional: { casa: 'Casa', dicionario: 'Métricas', iconeDados: 'graph-up-arrow' },
+    autista:      { casa: 'Casa', dicionario: 'Métricas', iconeDados: 'graph-up-arrow' },
   };
   function paginasDo(perfil) {
     const n = NOMES[perfil] || NOMES.responsavel;
     return [
       { id: 'casa',       href: 'index.html',      nome: n.casa,       icone: 'house-door-fill',   cor: 'i-casa' },
       { id: 'tabelas',    href: 'tabelas.html',    nome: 'Tabelas',    icone: 'grid-3x3-gap-fill', cor: 'i-tabelas' },
-      { id: 'dicionario', href: 'dicionario.html', nome: n.dicionario, icone: n.iconeDados,        cor: 'i-dicionario' },
+      { id: 'ajustes',    href: 'ajustes.html',    nome: 'Ajustes',    icone: 'sliders2',           cor: 'i-ajustes' },
     ];
   }
   CAA.nomesDoPerfil = (perfil) => NOMES[perfil] || NOMES.responsavel;
@@ -61,40 +60,65 @@
       menu.append(link);
     });
 
-    // Cartão da conta: iniciais, nome, perfil e botão Sair.
-    const conta = CAA.el('div', 'conta');
-    const avatar = CAA.el('span', 'avatar', iniciais(usuario.nome_completo));
+    // Cartão da conta: tocar abre o Perfil. Sair fica dentro dessa tela,
+    // reduzindo ações acidentais no uso infantil.
+    const conta = CAA.el('a', 'conta');
+    conta.href = 'perfil.html';
+    conta.setAttribute('aria-label', 'Abrir perfil de ' + usuario.nome_completo);
+    const inicial = iniciais(usuario.nome_completo);
+    const avatar = CAA.el('span', 'avatar', inicial);
     avatar.setAttribute('aria-hidden', 'true');
     const textoConta = CAA.el('div', 'conta-texto');
     textoConta.append(
       CAA.el('strong', '', usuario.nome_completo),
       CAA.el('small', 'selo-perfil p-' + usuario.perfil, CAA.auth.PERFIS[usuario.perfil] || ''),
     );
-    const botaoSair = CAA.el('button', 'botao-icone');
-    botaoSair.type = 'button';
-    botaoSair.title = 'Sair';
-    botaoSair.setAttribute('aria-label', 'Sair da conta');
-    botaoSair.append(CAA.icone('box-arrow-right'));
-    botaoSair.addEventListener('click', confirmarSaida);
-    conta.append(avatar, textoConta, botaoSair);
+    // Uma foto escolhida tem uma chave por conta. Isso impede que a foto de
+    // uma criança apareça em outra conta no mesmo aparelho após trocar de aba.
+    const meta = (CAA.sessaoAtual && CAA.sessaoAtual.user && CAA.sessaoAtual.user.user_metadata) || {};
+    const identidadeFoto = CAA.fotoPerfil.identidade(usuario);
+    const foto = CAA.fotoPerfil.ler(usuario) || meta.avatar_url || meta.picture || '';
+    if (foto) {
+      const imagem = document.createElement('img');
+      imagem.src = foto;
+      imagem.alt = '';
+      // Se o provedor retirar a imagem, preserva um avatar legível em vez
+      // de deixar o ícone de arquivo quebrado do navegador.
+      imagem.addEventListener('error', () => { avatar.textContent = inicial; }, { once: true });
+      avatar.replaceChildren(imagem);
+    }
+    conta.append(avatar, textoConta, CAA.icone('chevron-right'));
+
+    // Sincroniza a foto se ela for alterada em outra aba aberta do CAA.
+    const mostrarFotoNova = (novaFoto) => {
+      if (!novaFoto) { avatar.textContent = inicial; return; }
+      const imagem = document.createElement('img');
+      imagem.src = novaFoto;
+      imagem.alt = '';
+      avatar.replaceChildren(imagem);
+    };
+    window.addEventListener('caa:foto-atualizada', (evento) => mostrarFotoNova(evento.detail && evento.detail.foto));
+    window.addEventListener('storage', (evento) => {
+      const chaves = ['caa-foto-perfil:' + identidadeFoto.id, 'caa-foto-perfil-email:' + identidadeFoto.email];
+      if (!chaves.includes(evento.key)) return;
+      mostrarFotoNova(CAA.fotoPerfil.ler(usuario));
+    });
 
     lateral.append(marca, menu, conta);
 
     // ---------- ABAS DE BAIXO (celular) ----------
     const abas = CAA.el('nav', 'abas');
     abas.setAttribute('aria-label', 'Menu principal');
-    PAGINAS.forEach((pagina) => {
+    // No celular não existe o cartão lateral da conta; por isso Perfil
+    // continua acessível como a terceira ação da barra inferior.
+    const paginasMobile = PAGINAS.concat({ id: 'perfil', href: 'perfil.html', nome: 'Perfil', icone: 'person-circle', cor: 'i-dicionario' });
+    paginasMobile.forEach((pagina) => {
       const link = CAA.el('a');
       link.href = pagina.href;
       link.append(CAA.icone(pagina.icone), CAA.el('span', '', pagina.nome));
       if (pagina.id === paginaAtual) link.setAttribute('aria-current', 'page');
       abas.append(link);
     });
-    const abaSair = CAA.el('button');
-    abaSair.type = 'button';
-    abaSair.append(CAA.icone('box-arrow-right'), CAA.el('span', '', 'Sair'));
-    abaSair.addEventListener('click', confirmarSaida);
-    abas.append(abaSair);
 
     // "prepend" = coloca no começo do <body>; "append" = no fim.
     document.body.prepend(lateral);
@@ -107,30 +131,14 @@
   };
 
   // -------------------------------------------------------------------
-  // MODO CRIANÇA
-  // Quem decide: o PERFIL da conta (tabela USUARIO).
-  //   * perfil "autista" ............ abre SEMPRE no Modo Criança;
-  //   * "responsavel"/"profissional"  abre no Modo Adulto e pode ligar o
-  //                                    Modo Criança para entregar o aparelho.
-  // A escolha fica guardada neste aparelho (localStorage).
-  // Parábola: é o "modo avião" do celular, só que para crianças: a
-  // tela fica simples e só um adulto (segurando o cadeado) desliga.
-  // -------------------------------------------------------------------
+  // Compatibilidade temporária com arquivos antigos: o modo separado foi
+  // removido; a experiência principal já é a experiência infantil.
   CAA.modoCrianca = {
-    ativo() {
-      const salvo = CAA.prefs.ler('modo-crianca', null);
-      if (salvo === null) return Boolean(CAA.usuario && CAA.usuario.perfil === 'autista');
-      return salvo === true;
-    },
-    ligar() { CAA.prefs.salvar('modo-crianca', true); window.location.href = 'index.html'; },
-    desligar() { CAA.prefs.salvar('modo-crianca', false); window.location.href = 'index.html'; },
-    // Nível de apoio escolhido pelo responsável: 3 = muito apoio (poucas figuras, enormes).
-    nivel() { return Number(CAA.prefs.ler('nivel-apoio', 2)) || 2; },
+    ativo() { return false; },
+    ligar() {},
+    desligar() {},
+    nivel() { return 2; },
   };
-
-  function confirmarSaida() {
-    if (window.confirm('Deseja sair da sua conta neste aparelho?')) CAA.auth.sair();
-  }
 
   // "Ana Clara Souza" -> "AS"
   function iniciais(nome) {
@@ -147,11 +155,6 @@
   CAA.iniciarPaginaInterna = async function (paginaAtual, iniciarConteudo) {
     try {
       const usuario = await CAA.auth.exigirUsuario();
-      // No Modo Criança só existe a Casa: Tabelas e Dicionário são dos adultos.
-      if (CAA.modoCrianca.ativo()) {
-        if (paginaAtual !== 'casa') { window.location.replace('index.html'); return; }
-        document.body.classList.add('crianca');
-      }
       CAA.montarEstrutura(paginaAtual, usuario);
       await iniciarConteudo(usuario);
     } catch (erro) {

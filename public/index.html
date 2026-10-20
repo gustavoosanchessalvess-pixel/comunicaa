@@ -19,10 +19,12 @@
   <link rel="apple-touch-icon" href="assets/logo-caa.png">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
   <link rel="stylesheet" href="assets/css/estilo.css">
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
   <!-- "defer" = baixa agora, mas só executa depois que a página inteira foi lida, na ordem abaixo. -->
   <script src="assets/js/config.js" defer></script>
   <script src="assets/vendor/supabase.js" defer></script>
   <script src="assets/js/base.js" defer></script>
+  <script src="assets/js/acessibilidade.js" defer></script>
   <script src="assets/js/auth.js" defer></script>
   <script src="assets/js/interface.js" defer></script>
   <script src="assets/js/voz.js" defer></script>
@@ -42,20 +44,6 @@
         <p class="saudacao" id="saudacao">Olá!</p>
         <p class="subtitulo">Vamos montar uma frase?</p>
       </div>
-      <div class="topo-acoes">
-        <!-- Só no Modo Adulto: ajustes e o botão que entrega o aparelho para a criança. -->
-        <button id="abrir-ajustes" class="botao-icone so-adulto" type="button" title="Ajustes" aria-label="Ajustes de voz e do Modo Criança">
-          <i class="bi bi-gear-fill" aria-hidden="true"></i>
-        </button>
-        <button id="ligar-crianca" class="botao roxo pequeno so-adulto" type="button">
-          <i class="bi bi-emoji-smile-fill" aria-hidden="true"></i> Modo Criança
-        </button>
-        <!-- Só no Modo Criança: cadeado dos pais (segure 2 segundos para sair). -->
-        <button id="cadeado" class="cadeado so-crianca" type="button" title="Adulto: segure 2 segundos para sair" aria-label="Sair do Modo Criança: segure por 2 segundos">
-          <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/></svg>
-          <i class="bi bi-lock-fill" aria-hidden="true"></i>
-        </button>
-      </div>
     </header>
 
     <main id="conteudo">
@@ -70,6 +58,7 @@
           <button id="salvar" class="botao azul salvar so-adulto" type="button" disabled><i class="bi bi-check-lg" aria-hidden="true"></i><span>Salvar</span></button>
         </div>
         <p id="frase-texto" class="frase-texto" aria-live="polite"></p>
+        <p id="sincronizacao" class="sincronizacao" role="status" aria-live="polite"></p>
       </section>
 
       <!-- ATALHOS SEMPRE À MÃO -->
@@ -118,40 +107,5 @@
     <footer class="rodape">Comunicar é conectar. <i class="bi bi-heart-fill" aria-hidden="true"></i> · <a href="creditos.html">Créditos</a></footer>
   </div>
 
-  <!-- JANELA DE AJUSTES DE VOZ (<dialog> é uma janelinha nativa do navegador) -->
-  <dialog id="ajustes-voz" class="folha" aria-labelledby="titulo-ajustes">
-    <div class="folha-conteudo">
-      <div class="folha-topo">
-        <h2 id="titulo-ajustes">Ajustes</h2>
-        <button id="fechar-ajustes" class="botao-icone" type="button" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-      </div>
-      <div class="campo">
-        <label for="voz-escolha">Voz</label>
-        <select id="voz-escolha" class="entrada"></select>
-        <span id="voz-aviso" class="ajuda">A opção automática escolhe a voz mais natural do seu aparelho.</span>
-      </div>
-      <div class="campo">
-        <span class="rotulo" id="rotulo-velocidade">Velocidade</span>
-        <div id="voz-velocidade" class="segmentos" role="group" aria-labelledby="rotulo-velocidade">
-          <button type="button" data-valor="devagar" aria-pressed="false">Devagar</button>
-          <button type="button" data-valor="normal" aria-pressed="true">Normal</button>
-          <button type="button" data-valor="rapido" aria-pressed="false">Rápido</button>
-        </div>
-      </div>
-      <div class="campo">
-        <span class="rotulo" id="rotulo-nivel">Nível de apoio do Modo Criança</span>
-        <div id="nivel-apoio" class="segmentos" role="group" aria-labelledby="rotulo-nivel">
-          <button type="button" data-valor="3" aria-pressed="false">Muito</button>
-          <button type="button" data-valor="2" aria-pressed="true">Médio</button>
-          <button type="button" data-valor="1" aria-pressed="false">Pouco</button>
-        </div>
-        <span class="ajuda">Muito apoio = poucas figuras por página, bem grandes. Pouco apoio = mais figuras na tela.</span>
-      </div>
-      <button id="voz-ao-tocar" class="linha-ajuste" type="button" aria-pressed="true">
-        <span>Falar ao tocar na figura</span><span class="interruptor" aria-hidden="true"></span>
-      </button>
-      <button id="testar-voz" class="botao verde largo" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i> Testar voz</button>
-    </div>
-  </dialog>
 </body>
 </html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  TREINOS · reconhecimento simples de figuras, com uma pergunta e duas
+  opções. Não há texto explicativo extenso, vida, ranking ou fases.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Treinos · CAA</title>
+  <link rel="icon" href="assets/logo-caa.png">
+  <link rel="apple-touch-icon" href="assets/logo-caa.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/vendor/supabase.js" defer></script>
+  <script src="assets/js/base.js" defer></script>
+  <script src="assets/js/acessibilidade.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script src="assets/js/interface.js" defer></script>
+  <script src="assets/js/voz.js" defer></script>
+  <script src="assets/js/catalogo.js" defer></script>
+  <script src="assets/js/treinos.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="carregando" class="carregando-tela" aria-label="Carregando"><div class="bolinhas"><i></i><i></i><i></i></div></div>
+  <div class="principal">
+    <header class="topo">
+      <div><h1 class="saudacao">Treinar</h1></div>
+      <a class="botao neutro pequeno" href="tabelas.html"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i> Ver tabelas</a>
+    </header>
+    <main id="conteudo" class="treinos-pagina">
+      <section class="painel treino-painel" aria-labelledby="treino-titulo">
+        <div class="treino-intro"><h2 id="treino-titulo" class="so-leitor">Escolha a figura certa</h2><p id="treino-pergunta" class="treino-pergunta" aria-live="polite">Preparando…</p><button id="ouvir-pergunta" class="botao-icone ouvir-pergunta" type="button" aria-label="Ouvir a palavra"><i class="bi bi-volume-up-fill" aria-hidden="true"></i></button></div>
+        <div id="opcoes-treino" class="opcoes-treino" aria-label="Escolha uma figura"></div>
+        <p id="treino-feedback" class="treino-feedback" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer class="rodape">Comunicar é conectar. <i class="bi bi-heart-fill" aria-hidden="true"></i> · <a href="creditos.html">Créditos</a></footer>
+  </div>
+</body>
+</html>

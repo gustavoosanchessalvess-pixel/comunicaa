@@ -1,0 +1,83 @@
+// =====================================================================
+// acessibilidade.js · PREFERÊNCIAS VISUAIS, NARRADOR E VLIBRAS
+// ---------------------------------------------------------------------
+// Este arquivo é carregado em todas as telas. As preferências ficam no
+// aparelho para que a criança encontre o mesmo visual no próximo acesso.
+// O VLibras é o widget oficial do Governo Digital e traduz textos para
+// Libras. Ele complementa, mas não substitui, um intérprete humano.
+// =====================================================================
+'use strict';
+
+(function () {
+  const CHAVES = {
+    tema: 'aparencia',
+    daltonismo: 'daltonismo',
+    texto: 'texto-grande',
+    movimento: 'reduzir-movimento',
+    narrador: 'narrador-foco',
+  };
+
+  // Aplica as preferências antes das interações para diminuir mudanças
+  // visuais perceptíveis entre uma página e outra.
+  function aplicar() {
+    const tema = CAA.prefs.ler(CHAVES.tema, 'claro');
+    const daltonismo = CAA.prefs.ler(CHAVES.daltonismo, 'padrao');
+    document.documentElement.dataset.tema = ['escuro', 'contraste'].includes(tema) ? tema : 'claro';
+    // Os quatro perfis preservam texto e ícones; eles só trocam a paleta
+    // visual para reduzir pares de cores difíceis de diferenciar.
+    if (['protanopia', 'deuteranopia', 'tritanopia', 'acromatopsia'].includes(daltonismo)) document.documentElement.dataset.daltonismo = daltonismo;
+    else delete document.documentElement.dataset.daltonismo;
+    document.documentElement.classList.toggle('texto-grande', CAA.prefs.ler(CHAVES.texto, false));
+    document.documentElement.classList.toggle('movimento-reduzido', CAA.prefs.ler(CHAVES.movimento, false));
+  }
+
+  function salvar(chave, valor) {
+    CAA.prefs.salvar(chave, valor);
+    aplicar();
+  }
+
+  // O narrador opcional ajuda pessoas com baixa visão que ainda não usam
+  // um leitor de tela completo. Ele lê somente controles focados e evita
+  // repetir o texto enquanto a pessoa digita.
+  let ultimoTexto = '';
+  let ultimaLeitura = 0;
+  document.addEventListener('focusin', (evento) => {
+    if (!CAA.prefs.ler(CHAVES.narrador, false) || !CAA.voz) return;
+    const alvo = evento.target;
+    if (!alvo || /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)) return;
+    const texto = alvo.getAttribute('aria-label') || alvo.innerText || alvo.textContent || '';
+    const limpo = texto.replace(/\s+/g, ' ').trim().slice(0, 180);
+    if (!limpo || (limpo === ultimoTexto && Date.now() - ultimaLeitura < 1500)) return;
+    ultimoTexto = limpo;
+    ultimaLeitura = Date.now();
+    CAA.voz.falar(limpo);
+  });
+
+  // O HTML de cada página inclui o script oficial, que inicializa o botão sozinho.
+
+  // Transição entre arquivos HTML: a navegação continua segura e simples,
+  // mas o recarregamento visual é encoberto por um fade com leve desfoque.
+  function iniciarTransicoes() {
+    document.addEventListener('click', (evento) => {
+      const link = evento.target.closest && evento.target.closest('a[href]');
+      if (!link || evento.defaultPrevented || evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+      if (link.target || link.hasAttribute('download')) return;
+      const destino = new URL(link.href, window.location.href);
+      if (destino.origin !== window.location.origin || destino.protocol !== window.location.protocol) return;
+      if (destino.pathname === window.location.pathname && destino.search === window.location.search && destino.hash) return;
+      if (document.documentElement.classList.contains('movimento-reduzido')) return;
+      evento.preventDefault();
+      document.body.classList.add('pagina-saindo');
+      setTimeout(() => { window.location.href = destino.href; }, 170);
+    });
+    window.addEventListener('pageshow', () => document.body.classList.remove('pagina-saindo'));
+  }
+
+  aplicar();
+  document.addEventListener('DOMContentLoaded', () => {
+    requestAnimationFrame(() => document.body.classList.add('pagina-pronta'));
+    iniciarTransicoes();
+  });
+
+  CAA.acessibilidade = { CHAVES, aplicar, salvar };
+})();

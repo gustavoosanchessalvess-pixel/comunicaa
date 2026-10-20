@@ -85,10 +85,45 @@ window.CAA = window.CAA || {};
   };
 
   // -------------------------------------------------------------------
+  // 3.1 FOTO DO PERFIL
+  // A imagem manual precisa acompanhar a conta, não apenas a aba atual.
+  // Guardamos pela identificação do Auth e por e-mail (uma segunda chave
+  // estável) para sobreviver a uma troca/renovação de sessão do navegador.
+  // -------------------------------------------------------------------
+  CAA.fotoPerfil = {
+    identidade(usuario) {
+      const sessao = CAA.sessaoAtual && CAA.sessaoAtual.user;
+      const id = (sessao && sessao.id) || (usuario && (usuario.id || usuario.id_usuario)) || '';
+      const email = String((sessao && sessao.email) || (usuario && usuario.email) || '').trim().toLowerCase();
+      return { id, email };
+    },
+    ler(usuario) {
+      const identidade = this.identidade(usuario);
+      const porId = identidade.id ? CAA.prefs.ler('foto-perfil:' + identidade.id, '') : '';
+      const porEmail = identidade.email ? CAA.prefs.ler('foto-perfil-email:' + identidade.email, '') : '';
+      const antiga = CAA.prefs.ler('foto-perfil', '');
+      const foto = porId || porEmail || antiga || '';
+      // Uma foto antiga sem conta é transferida uma vez. A chave global sai
+      // para impedir que outra conta no mesmo aparelho veja essa imagem.
+      if (foto && (!porId || !porEmail)) this.salvar(usuario, foto, false);
+      if (antiga) {
+        try { localStorage.removeItem('caa-foto-perfil'); } catch (_) { /* armazenamento bloqueado */ }
+      }
+      return foto;
+    },
+    salvar(usuario, foto, avisar = true) {
+      const identidade = this.identidade(usuario);
+      if (identidade.id) CAA.prefs.salvar('foto-perfil:' + identidade.id, foto || '');
+      if (identidade.email) CAA.prefs.salvar('foto-perfil-email:' + identidade.email, foto || '');
+      if (avisar) window.dispatchEvent(new CustomEvent('caa:foto-atualizada', { detail: { foto: foto || '' } }));
+    },
+  };
+
+  // -------------------------------------------------------------------
   // 4. AVISO FLUTUANTE ("toast"), igual notificação de celular.
   // -------------------------------------------------------------------
   let temporizador_toast;
-  CAA.toast = function (mensagem, tipo) {
+  CAA.toast = function (mensagem, tipo, duracao) {
     let caixa = document.getElementById('toast');
     if (!caixa) {
       caixa = CAA.el('div', 'toast');
@@ -99,10 +134,12 @@ window.CAA = window.CAA || {};
     }
     caixa.textContent = mensagem;
     caixa.classList.toggle('erro', tipo === 'erro');
+    caixa.classList.toggle('sucesso', tipo === 'ok' || tipo === 'sucesso');
+    caixa.classList.toggle('info', tipo === 'info');
     // requestAnimationFrame = "espera o próximo quadro da tela" para a animação funcionar.
     requestAnimationFrame(() => caixa.classList.add('visivel'));
     clearTimeout(temporizador_toast);
-    temporizador_toast = setTimeout(() => caixa.classList.remove('visivel'), 3200);
+    temporizador_toast = setTimeout(() => caixa.classList.remove('visivel'), duracao || 4200);
   };
 
   // -------------------------------------------------------------------
@@ -116,10 +153,24 @@ window.CAA = window.CAA || {};
     if (/User already registered/i.test(texto)) return 'Este e-mail já tem conta. Use "Entrar".';
     if (/Password should|password.*(characters|contain)|weak/i.test(texto)) return 'Senha fraca: use 8 ou mais caracteres, com letra maiúscula, minúscula e número.';
     if (/rate limit|too many/i.test(texto)) return 'Muitas tentativas seguidas. Espere um minuto e tente de novo.';
+    if (/\b504\b|gateway timeout|timeout/i.test(texto)) return 'O serviço de e-mail demorou para responder. Espere um minuto e tente novamente.';
     if (/provider is not enabled|Unsupported provider/i.test(texto)) return 'O login com Google ainda não foi ativado no Supabase.';
     if (/JWT|session/i.test(texto)) return 'Sua sessão expirou. Entre novamente.';
     if (texto) return texto;
     return 'Algo deu errado. Tente novamente.';
+  };
+
+  // Solicita o link de senha com uma única nova tentativa para falhas 504.
+  // Não tenta repetidamente para não encher a caixa de e-mail da pessoa.
+  CAA.solicitarRedefinicaoSenha = async function (email, redirectTo) {
+    const pedir = () => CAA.db.auth.resetPasswordForEmail(email, { redirectTo });
+    let resposta = await pedir();
+    const texto = String(resposta.error && (resposta.error.message || resposta.error.status) || '');
+    if (resposta.error && /\b504\b|gateway timeout|timeout/i.test(texto)) {
+      await new Promise((resolver) => setTimeout(resolver, 900));
+      resposta = await pedir();
+    }
+    return resposta;
   };
 
   // -------------------------------------------------------------------
@@ -164,4 +215,13 @@ window.CAA = window.CAA || {};
     tela.classList.add('sumindo');
     setTimeout(() => tela.remove(), 300);
   };
+
+  // Guarda as páginas e arquivos estáticos após a primeira visita. A fila de
+  // frases continua separada em localStorage e o banco continua sendo a fonte
+  // final dos dados; o service worker nunca intercepta o Supabase.
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/service-worker.js').catch((erro) => console.warn('Cache offline indisponível:', erro));
+    });
+  }
 })();

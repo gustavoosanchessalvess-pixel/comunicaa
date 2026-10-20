@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  AJUSTES · página própria para as preferências de acessibilidade.
+  Diferente da antiga janela, esta tela não cobre o VLibras nem esconde
+  a intérprete atrás de um fundo embaçado.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Ajustes · CAA</title>
+  <link rel="icon" href="assets/logo-caa.png">
+  <link rel="apple-touch-icon" href="assets/logo-caa.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/vendor/supabase.js" defer></script>
+  <script src="assets/js/base.js" defer></script>
+  <script src="assets/js/acessibilidade.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script src="assets/js/interface.js" defer></script>
+  <script src="assets/js/voz.js" defer></script>
+  <script src="assets/js/ajustes.js" defer></script>
+</head>
+<body class="pagina-ajustes">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="carregando" class="carregando-tela" aria-label="Carregando"><div class="bolinhas"><i></i><i></i><i></i></div></div>
+  <div class="principal">
+    <header class="topo">
+      <div>
+        <h1 class="saudacao">Ajustes</h1>
+        <p class="subtitulo">Deixe o CAA confortável para você.</p>
+      </div>
+    </header>
+
+    <main id="conteudo" class="ajustes-pagina">
+      <section class="painel ajustes-bloco" aria-labelledby="titulo-aparencia">
+        <div class="painel-cabecalho"><div><h2 id="titulo-aparencia">Aparência</h2><p class="texto-2 pequeno">Escolha o visual que fica mais fácil de enxergar.</p></div></div>
+        <div id="aparencia" class="segmentos" role="group" aria-label="Escolher aparência">
+          <button type="button" data-valor="claro">Claro</button>
+          <button type="button" data-valor="escuro">Escuro</button>
+          <button type="button" data-valor="contraste">Contraste</button>
+        </div>
+        <button id="texto-grande" class="linha-ajuste" type="button"><span><strong>Texto maior</strong><small>Aumenta textos, botões e campos em todas as telas.</small></span><span class="interruptor" aria-hidden="true"></span></button>
+        <button id="reduzir-movimento" class="linha-ajuste" type="button"><span><strong>Reduzir animações</strong><small>Diminui movimentos para uma experiência mais calma.</small></span><span class="interruptor" aria-hidden="true"></span></button>
+      </section>
+
+      <section class="painel ajustes-bloco" aria-labelledby="titulo-daltonismo">
+        <div class="painel-cabecalho"><div><h2 id="titulo-daltonismo">Cores e daltonismo</h2><p class="texto-2 pequeno">Troque a paleta para o tipo de visão de cores. Textos e ícones continuam sendo usados junto das cores.</p></div></div>
+        <div id="daltonismo" class="segmentos segmentos-daltonismo" role="group" aria-label="Escolher modo de daltonismo">
+          <button type="button" data-valor="padrao">Padrão</button><button type="button" data-valor="protanopia">Protanopia</button><button type="button" data-valor="deuteranopia">Deuteranopia</button><button type="button" data-valor="tritanopia">Tritanopia</button><button type="button" data-valor="acromatopsia">Sem cores</button>
+        </div>
+      </section>
+
+      <section class="painel ajustes-bloco" aria-labelledby="titulo-voz">
+        <div class="painel-cabecalho"><div><h2 id="titulo-voz">Voz</h2><p class="texto-2 pequeno">Escolha como o CAA fala as figuras.</p></div></div>
+        <div class="campo">
+          <span class="rotulo" id="rotulo-voz">Voz</span>
+          <div id="seletor-voz" class="seletor-app">
+            <button id="voz-escolha" class="seletor-app-botao" type="button" aria-expanded="false" aria-haspopup="listbox" aria-controls="voz-opcoes" aria-labelledby="rotulo-voz voz-escolha-texto"><span id="voz-escolha-texto">Automática (melhor voz do aparelho)</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+            <div id="voz-opcoes" class="seletor-app-opcoes" role="listbox" aria-labelledby="rotulo-voz" hidden></div>
+          </div>
+          <span id="voz-aviso" class="ajuda">A opção automática escolhe uma voz disponível no aparelho.</span>
+        </div>
+        <div class="campo"><span class="rotulo" id="rotulo-velocidade">Velocidade</span><div id="voz-velocidade" class="segmentos" role="group" aria-labelledby="rotulo-velocidade"><button type="button" data-valor="devagar">Devagar</button><button type="button" data-valor="normal">Normal</button><button type="button" data-valor="rapido">Rápido</button></div></div>
+        <button id="voz-ao-tocar" class="linha-ajuste" type="button"><span><strong>Falar ao tocar na figura</strong><small>Diz a palavra escolhida enquanto a frase é montada.</small></span><span class="interruptor" aria-hidden="true"></span></button>
+        <div class="acoes-acessibilidade"><button id="testar-voz" class="botao verde pequeno" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i> Ouvir exemplo</button><button id="parar-voz" class="botao neutro pequeno" type="button"><i class="bi bi-stop-fill" aria-hidden="true"></i> Parar voz</button></div>
+      </section>
+
+      <section class="painel ajustes-bloco" aria-labelledby="titulo-narrador">
+        <div class="painel-cabecalho"><div><h2 id="titulo-narrador">Leitura ao navegar</h2><p class="texto-2 pequeno">Opcional: lê o botão que recebe foco. Quem usa leitor de tela pode manter desligado.</p></div></div>
+        <button id="narrador-foco" class="linha-ajuste" type="button"><span><strong>Ativar narrador</strong><small>Lê botões e informações quando você navega.</small></span><span class="interruptor" aria-hidden="true"></span></button>
+      </section>
+    </main>
+    <footer class="rodape">Comunicar é conectar. <i class="bi bi-heart-fill" aria-hidden="true"></i> · <a href="creditos.html">Créditos</a></footer>
+  </div>
+</body>
+</html>

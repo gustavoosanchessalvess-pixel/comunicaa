@@ -100,12 +100,22 @@
       $('email').focus();
       return;
     }
-    const { error } = await CAA.db.auth.resetPasswordForEmail(email, {
-      redirectTo: CAA.auth.paginaDoSite('login.html') + '?redefinir=1',
-    });
-    // Por segurança a mensagem é a mesma exista ou não a conta.
-    if (error && !/rate limit/i.test(error.message)) avisar(CAA.mensagemErro(error), 'erro');
-    else avisar('Se existir uma conta com esse e-mail, enviamos um link para criar uma nova senha.', 'ok');
+    const botao = $('esqueci');
+    ocupado(botao, true);
+    try {
+      const { error } = await CAA.solicitarRedefinicaoSenha(email, CAA.auth.paginaDoSite('login.html') + '?redefinir=1');
+      if (error && !/rate limit/i.test(error.message)) throw error;
+      // Por segurança a mensagem é a mesma exista ou não a conta. Ela fica
+      // visível dentro do cartão, além do toast, para não parecer que o toque
+      // foi ignorado no celular.
+      const mensagem = 'Se houver uma conta, enviamos o link para ' + email + '. Confira a caixa de entrada e o spam.';
+      avisar(mensagem, 'ok');
+      CAA.toast(mensagem, 'ok', 5600);
+    } catch (erro) {
+      avisar(CAA.mensagemErro(erro), 'erro');
+    } finally {
+      ocupado(botao, false);
+    }
   });
 
   $('form-nova-senha').addEventListener('submit', async (evento) => {

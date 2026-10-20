@@ -247,6 +247,16 @@ otp_expiry = 3600
 # subject = "You have been invited"
 # content_path = "./supabase/templates/invite.html"
 
+# Modelos CAA usados no ambiente local. No projeto hospedado, copie o
+# mesmo HTML em Authentication > Email Templates no painel do Supabase.
+[auth.email.template.confirmation]
+subject = "Confirme a conta da criança no CAA"
+content_path = "./supabase/templates/confirmacao.html"
+
+[auth.email.template.recovery]
+subject = "Crie uma nova senha para o CAA"
+content_path = "./supabase/templates/redefinir-senha.html"
+
 # Uncomment to customize notification email template
 # [auth.email.notification.password_changed]
 # enabled = true

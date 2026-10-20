@@ -28,8 +28,33 @@
     'Classe: Outros símbolos':                  { classe: 'diverso',     rotulo: 'Outros símbolos', cor: 'branco' },
   };
   const NOME_MAIS_USADOS = 'Mais usados no dia a dia';
-  const CHAVE_CACHE = 'caa-catalogo-v3'; // troque o número quando o catálogo do banco mudar
+  const CHAVE_CACHE = 'caa-catalogo-v4'; // troque o número quando o catálogo do banco mudar
   const TAMANHO_LOTE = 1000; // o Supabase entrega no máximo 1000 linhas por pedido
+
+  // A prancha mostra UMA palavra por figura para reduzir a carga visual.
+  // O texto original é preservado para a voz, busca e histórico: assim
+  // "Me ajuda" aparece como "Ajuda", mas continua sendo falado de modo
+  // natural. Para expressões longas escolhemos a palavra mais informativa.
+  const ROTULOS_DIRETOS = {
+    'o que': 'Quê', 'por que': 'Porquê', 'ir no banheiro': 'Banheiro',
+    'me ajuda': 'Ajuda', 'ver tv': 'TV', 'televisao': 'TV',
+    'nao quero estudar': 'Estudar', 'nao entendo': 'Entendo',
+    'minha vez': 'Vez', 'por favor': 'Favor', 'com licenca': 'Licença',
+    'bom dia': 'Dia', 'boa tarde': 'Tarde', 'boa noite': 'Noite',
+  };
+  const PALAVRAS_FRACAS = new Set(['a', 'ao', 'as', 'com', 'da', 'das', 'de', 'do', 'dos', 'e', 'em', 'eu', 'me', 'meu', 'minha', 'na', 'nas', 'no', 'nos', 'o', 'os', 'para', 'por', 'que', 'se', 'te', 'um', 'uma', 'este', 'esta']);
+
+  function rotuloUmaPalavra(texto) {
+    const chave = CAA.normalizar(texto).replace(/[^a-z0-9\s/]/g, '').trim();
+    if (ROTULOS_DIRETOS[chave]) return ROTULOS_DIRETOS[chave];
+    const primeiraOpcao = String(texto).split('/')[0].trim();
+    const palavras = primeiraOpcao.match(/[\p{L}\p{N}]+/gu) || [];
+    if (palavras.length <= 1) return palavras[0] || texto;
+    const fortes = palavras.filter((palavra) => !PALAVRAS_FRACAS.has(CAA.normalizar(palavra)));
+    const escolhida = (fortes.length ? fortes : palavras)
+      .sort((a, b) => b.length - a.length)[0];
+    return escolhida || palavras[0];
+  }
 
   // Busca TODAS as linhas de uma tabela, de 1000 em 1000 (paginação).
   async function buscarTudo(tabela, colunas, ordem) {
@@ -54,9 +79,10 @@
       palavras.set(p.id_palavra, {
         id: p.id_palavra,
         texto: p.txt_palavra,
+        rotulo: rotuloUmaPalavra(p.txt_palavra),
         imagem: p.imagem_pecs,
         classe: 'diverso', // cor padrão; trocada abaixo se a figura tiver classe
-        busca: CAA.normalizar(p.txt_palavra),
+        busca: CAA.normalizar(p.txt_palavra + ' ' + rotuloUmaPalavra(p.txt_palavra)),
       });
     });
 
@@ -91,13 +117,20 @@
     return { palavras, categorias };
   }
 
-  // Guarda o catálogo nesta aba (sessionStorage) para as outras telas
-  // abrirem instantaneamente, sem baixar tudo de novo.
+  // Guarda o catálogo no aparelho para a prancha abrir mesmo sem internet
+  // depois do primeiro acesso. O catálogo é comum a todas as contas.
   function salvarCache(bruto) {
-    try { sessionStorage.setItem(CHAVE_CACHE, JSON.stringify(bruto)); } catch (erro) { /* sem espaço: tudo bem */ }
+    try { localStorage.setItem(CHAVE_CACHE, JSON.stringify(bruto)); }
+    catch (erro) { try { sessionStorage.setItem(CHAVE_CACHE, JSON.stringify(bruto)); } catch (_) { /* sem espaço */ } }
   }
   function lerCache() {
-    try { return JSON.parse(sessionStorage.getItem(CHAVE_CACHE)); } catch (erro) { return null; }
+    try {
+      const texto = localStorage.getItem(CHAVE_CACHE) || sessionStorage.getItem(CHAVE_CACHE) || sessionStorage.getItem('caa-catalogo-v3');
+      const bruto = texto ? JSON.parse(texto) : null;
+      if (bruto && !localStorage.getItem(CHAVE_CACHE)) salvarCache(bruto);
+      return bruto;
+    }
+    catch (erro) { return null; }
   }
 
   CAA.catalogo = {
@@ -147,7 +180,15 @@
       imagem.height = 256;
       imagem.loading = 'lazy';   // só baixa a imagem quando ela aparece na tela
       imagem.decoding = 'async';
-      botao.append(imagem, CAA.el('strong', '', palavra.texto));
+      botao.append(imagem, CAA.el('strong', '', palavra.rotulo));
+      botao.draggable = true;
+      botao.setAttribute('aria-label', palavra.rotulo + '. Toque ou arraste para a frase.');
+      botao.addEventListener('dragstart', (evento) => {
+        evento.dataTransfer.setData('text/caa-palavra', String(palavra.id));
+        evento.dataTransfer.effectAllowed = 'copy';
+        botao.classList.add('arrastando');
+      });
+      botao.addEventListener('dragend', () => botao.classList.remove('arrastando'));
       botao.addEventListener('click', () => {
         // Reinicia a animação de "toque" mesmo em toques seguidos.
         botao.classList.remove('tocado');
@@ -180,6 +221,9 @@
         .map(([id]) => id);
     },
 
-    limparCache() { try { sessionStorage.removeItem(CHAVE_CACHE); } catch (erro) { /* ignorado */ } },
+    limparCache() {
+      try { localStorage.removeItem(CHAVE_CACHE); sessionStorage.removeItem(CHAVE_CACHE); }
+      catch (erro) { /* ignorado */ }
+    },
   };
 })();

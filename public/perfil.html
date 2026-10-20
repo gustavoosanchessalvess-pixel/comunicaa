@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  =====================================================================
+  PERFIL · dados da criança e acesso protegido às métricas
+  A chave das métricas é apenas uma barreira contra toques acidentais;
+  ela fica neste aparelho e pode ser alterada pelo responsável.
+  =====================================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Perfil · CAA</title>
+  <link rel="icon" href="assets/logo-caa.png">
+  <link rel="apple-touch-icon" href="assets/logo-caa.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/vendor/supabase.js" defer></script>
+  <script src="assets/js/base.js" defer></script>
+  <script src="assets/js/acessibilidade.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script src="assets/js/interface.js" defer></script>
+  <script src="assets/js/voz.js" defer></script>
+  <script src="assets/js/perfil.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div id="carregando" class="carregando-tela" aria-label="Carregando"><div class="bolinhas"><i></i><i></i><i></i></div></div>
+
+  <div class="principal">
+    <header class="topo perfil-topo">
+      <div>
+        <h1 class="saudacao">Perfil</h1>
+        <p class="subtitulo">Dados da criança e acompanhamento protegido.</p>
+      </div>
+    </header>
+
+    <main id="conteudo" class="perfil-pagina">
+      <div class="perfil-abas" role="tablist" aria-label="Seções do perfil">
+        <button id="aba-dados" type="button" role="tab" aria-selected="true" aria-controls="painel-dados"><i class="bi bi-person-fill" aria-hidden="true"></i> Dados</button>
+        <button id="aba-metricas" type="button" role="tab" aria-selected="false" aria-controls="painel-metricas"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Métricas</button>
+      </div>
+
+      <section id="painel-dados" class="painel perfil-painel" role="tabpanel" aria-labelledby="aba-dados">
+        <div class="perfil-foto-area">
+          <span id="foto-preview" class="perfil-foto" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
+          <div>
+            <h2>Foto do perfil</h2>
+            <label class="botao neutro pequeno" for="foto">Escolher foto</label>
+            <input id="foto" class="so-leitor" type="file" accept="image/png,image/jpeg,image/webp">
+            <button id="remover-foto" class="link-botao" type="button">Remover</button>
+          </div>
+        </div>
+
+        <p id="aviso-perfil" class="aviso" role="status" aria-live="polite"></p>
+        <form id="form-perfil" class="formulario" novalidate>
+          <div class="campo">
+            <label for="nome-perfil">Nome da criança</label>
+            <input id="nome-perfil" class="entrada" type="text" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="duas-colunas">
+            <div class="campo">
+              <label for="telefone-perfil">Telefone do responsável <span class="texto-2">(opcional)</span></label>
+              <input id="telefone-perfil" class="entrada" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="(00) 00000-0000">
+            </div>
+            <div class="campo">
+              <label for="nascimento-perfil">Nascimento <span class="texto-2">(opcional)</span></label>
+              <input id="nascimento-perfil" class="entrada" type="date" min="1900-01-01">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="email-perfil">E-mail da conta</label>
+            <input id="email-perfil" class="entrada" type="email" disabled>
+          </div>
+          <button class="botao verde largo" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i> Salvar perfil</button>
+        </form>
+
+        <section class="perfil-bloco" aria-labelledby="titulo-seguranca">
+          <div>
+            <h2 id="titulo-seguranca">Segurança</h2>
+            <p class="texto-2">Receba no e-mail da conta um link seguro para criar uma nova senha.</p>
+          </div>
+          <button id="redefinir-senha" class="botao neutro" type="button"><i class="bi bi-key-fill" aria-hidden="true"></i> Redefinir senha</button>
+        </section>
+
+        <section class="perfil-bloco" aria-labelledby="titulo-suporte">
+          <div>
+            <h2 id="titulo-suporte">Atendimento e suporte</h2>
+            <p class="texto-2">Conte o que aconteceu e, se puder, informe o aparelho e a tela em que estava.</p>
+            <a class="suporte-email" href="mailto:suporte.comunica@gmail.com">suporte.comunica@gmail.com</a>
+          </div>
+          <a id="enviar-suporte" class="botao azul" href="mailto:suporte.comunica@gmail.com?subject=Suporte%20CAA&amp;body=Ol%C3%A1%2C%20equipe%20CAA.%0A%0APreciso%20de%20ajuda%20com%3A%0A%0AAparelho%2Fnavegador%3A%20"><i class="bi bi-envelope-fill" aria-hidden="true"></i> Escrever mensagem</a>
+        </section>
+
+        <button id="sair" class="botao vermelho largo sair-perfil" type="button"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair da conta</button>
+      </section>
+
+      <section id="painel-metricas" class="painel perfil-painel" role="tabpanel" aria-labelledby="aba-metricas" hidden>
+        <div class="metricas-intro">
+          <span class="icone i-dicionario" aria-hidden="true"><i class="bi bi-shield-lock-fill"></i></span>
+          <div>
+            <h2>Métricas protegidas</h2>
+            <p class="texto-2">Use uma frase curta que apenas o responsável ou profissional conheça. Esta proteção evita que a criança abra os gráficos por engano.</p>
+          </div>
+        </div>
+        <p id="aviso-chave" class="aviso" role="status" aria-live="polite"></p>
+
+        <form id="form-chave" class="formulario chave-form" novalidate>
+          <div class="campo">
+            <label id="rotulo-chave" for="chave">Criar chave de acesso</label>
+            <input id="chave" class="entrada" type="password" autocomplete="off" minlength="4" maxlength="80" placeholder="Ex.: céu azul">
+            <span class="ajuda">Dica: escolha duas palavras fáceis de lembrar e difíceis de a criança adivinhar.</span>
+          </div>
+          <button id="botao-chave" class="botao roxo largo" type="submit"><i class="bi bi-unlock-fill" aria-hidden="true"></i> Criar e abrir métricas</button>
+        </form>
+
+        <div id="metricas-liberadas" class="metricas-liberadas" hidden>
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+          <h2>Acesso liberado</h2>
+          <p>As métricas estão disponíveis nesta sessão.</p>
+          <a class="botao roxo largo" href="dicionario.html"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Abrir métricas</a>
+          <button id="trocar-chave" class="link-botao" type="button">Trocar a chave de acesso</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">Comunicar é conectar. <i class="bi bi-heart-fill" aria-hidden="true"></i> · <a href="creditos.html">Créditos</a></footer>
+  </div>
+</body>
+</html>
