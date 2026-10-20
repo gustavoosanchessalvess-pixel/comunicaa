@@ -862,6 +862,14 @@ body.crianca .atalho { justify-content: center; min-height: 56px; }
   .crianca-titulo h2 { font-size: 20px; }
 }
 
+/* No celular deitado a altura pode ser menor que os controles fixos.
+   Permitir rolagem evita esconder a grade e as setas de página. */
+@media (max-height: 540px) {
+  body.crianca { overflow-x: hidden; overflow-y: auto; }
+  body.crianca .principal { height: auto; min-height: 100dvh; }
+  body.crianca .grade-crianca { min-height: 180px; }
+}
+
 /* =====================================================================
    12. LOGIN E CADASTRO COLORIDOS (as cores do logo, em arco-íris)
    Tudo cabe na tela sem rolar (medidas que encolhem com a altura: vh).
@@ -1184,6 +1192,16 @@ dialog.folha::backdrop { background: rgba(10, 12, 16, .52); backdrop-filter: blu
 .opcao-treino.acertou { border-color: var(--verde); background: var(--verde-claro); }
 .treino-feedback { grid-area: feedback; min-height: 26px; margin: 0; color: var(--texto); font-weight: 900; font-size: 20px; }
 @keyframes treme { 25% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
+
+/* Com o menu lateral, a área útil pode ficar menor que as duas colunas
+   mínimas do treino antes de chegar ao tamanho de celular. */
+@media (max-width: 1100px) {
+  .treino-painel {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'opcoes' 'feedback';
+  }
+}
 
 /* Toast minimalista para confirmações rápidas, no topo nas telas de entrada. */
 .toast.sucesso { background: rgba(20, 126, 64, .96); }
