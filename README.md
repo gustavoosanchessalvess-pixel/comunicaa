@@ -4,7 +4,7 @@ Aplicativo web de comunicação por figuras, frases e voz para pessoas autistas.
 
 **Equipe:** Giovanna Caroline Ferreira Vieira, Gustavo Henrique Zamparo Vieira, Gustavo Sanches Alves, Isadora Luana Fornarolli e Maria Clara Aquino. **Orientador:** Prof. Dr. Carlos Alberto Diniz.
 
-Site existente: [comunicaa.vercel.app](https://comunicaa.vercel.app). Código remoto: [GitHub](https://github.com/gustavoosanchessalvess-pixel/comunicaa). O conteúdo desses links depende da última publicação; consulte o histórico de commits e deploys antes de afirmar que esta revisão está no ar.
+Site publicado: [comunicaa.vercel.app](https://comunicaa.vercel.app) (revisão HTML/JS implantada em 20/10/2026). O [repositório oficial informado pela equipe](https://github.com/Gustavoooooooooooooooo/caa-plataforma) contém outra implementação, em Next.js/TypeScript. Esta pasta contém a implementação HTML/CSS/JavaScript que já estava no endereço público; os códigos das duas implementações não foram mesclados. Veja o [estado da publicação](docs/ESTADO-DA-PUBLICACAO.md) antes de editar ou enviar arquivos ao GitHub.
 
 ## Por que essas tecnologias?
 
@@ -82,12 +82,13 @@ node scripts/testar-voz.mjs
 python scripts/verificar-html.py
 ```
 
-`npm run dev` abre `http://localhost:5500`. O arquivo `config.js` gerado, `.env`, `.env.local` e `.env.db` ficam fora do Git. Para publicar, use o repositório GitHub e o projeto Vercel associados à conta correta; confira as variáveis de ambiente e valide o deploy antes de anunciar a versão.
+`npm run dev` abre `http://localhost:5500`. O arquivo `config.js` gerado, `.env`, `.env.local` e `.env.db` ficam fora do Git. O deploy atual foi enviado diretamente ao projeto Vercel `play-one-cine-s-projects/comunicaa`, que controla `comunicaa.vercel.app`. O repositório oficial em Next.js é um projeto distinto; não substitua sua branch principal pelos arquivos desta pasta sem um trabalho específico de integração e validação.
 
 ## Materiais de apoio
 
 - [Capítulo 3 com o código integral em Word](docs/CAPITULO-3-CODIGO-COMPLETO.docx)
 - [Relatório da revisão final](docs/RELATORIO-REVISAO-FINAL.md)
+- [Estado da publicação e relação com o GitHub oficial](docs/ESTADO-DA-PUBLICACAO.md)
 - [Documentação do código e perguntas da banca](docs/DOCUMENTACAO-DO-CODIGO.md)
 - [Proposta pedagógica](docs/PROPOSTA-PEDAGOGICA-CAA.md)
 - [Auditoria das figuras](docs/AUDITORIA-FIGURAS-PECS.md)
