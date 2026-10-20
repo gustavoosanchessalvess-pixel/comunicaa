@@ -3,24 +3,27 @@ Data: 20/10/2026
 Solicitante: Gustavo
 Ferramenta: Codex no aplicativo desktop
 Modelo: agente Codex baseado em GPT-6; a variante técnica exata não aparece no histórico da conversa.
-Estado: revisão local e capítulo técnico concluídos; envio ao GitHub e publicação na Vercel pendentes.
+Estado: revisão publicada em comunicaa.vercel.app; GitHub oficial ainda sem a revisão.
 
 ESCOPO DO REGISTRO
-Transcrição literal dos quatro prompts e de todas as mensagens visíveis enviadas pelo Codex nesta conversa, incluindo atualizações e respostas finais. A última resposta foi inserida antes do envio e reproduz exatamente o texto enviado. Os registros internos de ferramentas e o raciocínio privado não são mensagens da conversa.
+Transcrição literal das mensagens visíveis enviadas por Gustavo e pelo Codex nesta conversa, incluindo prompts, a resposta à pergunta de escolha, atualizações e respostas finais. A última resposta foi inserida antes do envio e reproduz exatamente o texto enviado. Registros internos de ferramentas e raciocínio privado não são mensagens da conversa.
 
 ATIVIDADES TÉCNICAS REALIZADAS EM 20/10/2026
 • Auditoria de código, banco Supabase, acessibilidade, voz, imagens, HTML, JavaScript, configuração pública e telas responsivas.
 • RLS confirmado nas sete tabelas públicas. Migrações de gravação confiável e ordenação aplicadas e testadas; seis frases existentes preservadas.
 • Rascunho e perfil com salvamento local, fila de reenvio após falha de rede e cache de recursos previamente abertos. O armazenamento local pode ser limpo pelo navegador; a gravação definitiva depende de confirmação do banco.
 • Script oficial do VLibras instalado nas 11 páginas. Contraste da paleta principal melhorado, filtro de visão de cores aplicado à página inteira e controles de voz por teclado refinados.
-• Layout de treino e modo criança ajustados para telas estreitas ou baixas. A validação visual em aparelho real e o ensaio autenticado permanecem pendentes por bloqueio do ambiente de navegação.
-• Checagens executadas: fila local, voz, HTML, sintaxe JavaScript, configuração pública e função de gravação em transação revertida. O relatório detalhado está em docs/RELATORIO-REVISAO-FINAL.md.
-• 1.103 imagens PNG locais validadas em 256 × 256 px. Não houve troca por imagens externas ou reconstituição em resolução maior.
-• README e documentação atualizados. O capítulo técnico em Word contém os 52 arquivos textuais versionados, código integral copiável e explicações; 181 páginas conferidas.
-• Commits locais desta revisão: de24eeb, 65177cd, 7d8b274, 52d19a5 e 7527069. O repositório estava cinco commits à frente de origin/main antes deste diário.
-• O envio ao GitHub falhou por problema de rede/resolução de host. A equipe Vercel disponível não continha o projeto necessário. Nenhum novo deploy foi confirmado.
-• Uma migração que alteraria perfis históricos foi preservada em supabase/pending após rejeição da revisão automática; não foi executada.
-• WCAG AAA não foi certificado. Restam ensaios manuais de todas as páginas, cinco modos de cor, teclado, zoom, leitor de tela e uso em dispositivos reais.
+• Layout de treino e modo criança ajustados para telas estreitas ou baixas. A validação visual em celular real e o ensaio autenticado permanecem pendentes.
+• Checagens locais aprovadas: build, fila offline, voz, HTML, sintaxe JavaScript, configuração pública e função de gravação em transação revertida.
+• 1.103 imagens PNG locais validadas em 256 × 256 px. Não houve troca por imagens externas nem reconstituição em resolução maior.
+• README, documentação do código e capítulo técnico em Word preparados. O Word contém os 52 arquivos textuais versionados e suas explicações, em 181 páginas conferidas.
+• Repositório oficial indicado: https://github.com/Gustavoooooooooooooooo/caa-plataforma. Ele contém um app Next.js/TypeScript diferente desta implementação HTML/CSS/JS; os dois projetos não foram mesclados.
+• Projeto Vercel correto localizado pelo terminal: play-one-cine-s-projects/comunicaa. Preview dpl_BaQZGBbunjp88N82vQJaLTojtuTM criado; login, ajustes, config.js, service worker e uma figura responderam 200.
+• Deploy de produção dpl_FVrJ4oJ98AJn6GbXhBVuK9GoQ5q1 concluído e associado a https://comunicaa.vercel.app. A página pública de login abriu após o deploy.
+• Envio ao GitHub oficial testado sem alteração (--dry-run) e negado com HTTP 403 para a credencial disponível. Nenhum push foi feito no repositório oficial.
+• Pacote ZIP do projeto preparado para estudo da equipe com todos os arquivos versionados, inclusive documentação e diário; dados de ambiente privados excluídos.
+• WCAG AAA não foi certificado. Restam ensaios manuais completos de teclado, leitor de tela, zoom, modos de cor, login e uso em aparelhos reais.
+• Relatórios complementares: docs/RELATORIO-REVISAO-FINAL.md e docs/ESTADO-DA-PUBLICACAO.md.
 
 TRANSCRIÇÃO INTEGRAL DAS MENSAGENS VISÍVEIS
 
@@ -147,5 +150,59 @@ O histórico trouxe as quatro mensagens que você enviou nesta conversa e as res
 Criei o [diário de bordo](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/comunicaa/docs/DIARIO-DE-BORDO-2026-10-20.txt>) em texto simples. Ele registra integralmente os quatro prompts desta conversa e todas as respostas visíveis do Codex, inclusive esta, além da data, identificação da ferramenta e atividades técnicas. A variante exata do modelo não consta no histórico; isso está indicado no arquivo.
 
 O arquivo está versionado localmente. O envio ao GitHub e a publicação na Vercel continuam pendentes por limitações de acesso e rede.
+
+========================================================================
+ETAPA 5 — 20/10/2026
+========================================================================
+
+[30] Gustavo — PROMPT | 20/10/2026
+link github original e oficial:
+[https://github.com/Gustavoooooooooooooooo/caa-plataforma](https://github.com/Gustavoooooooooooooooo/caa-plataforma) Mano, o repositório, cara, o repositório eu não consegui te falar qual que é, tá? Na verdade sim, pô, eu te mando acá, o repositório é esse daí, ó, que eu te mandei. Ele tá só aqui o GitHub, não sei se tá logado, mas de qualquer forma, o que eu precisaria? Mesmo se você não conseguir fazer um push, vem, conforme você for fazendo deploy e traversal, a parte é a mais importante. A parte é mais importante do que o GitHub até. E compacta, pega, cria um arquivo, uma pasta compactada com todos os arquivos, todos. Pra vocês pegar essa pasta, jogar lá no Drive pra depois todo mundo, individualmente, ficar estudando, né? Então, aí você coloca os arquivos, e aqueles .md com os comentários, que pra explicando cada código, né? Tá? Te mandei aí o link do GitHub, mas... e aí também você, sabe aquele diário de bordo? Aquele TXT que você fez, cara? Então, aí você coloca mais esse prompt, mais a tua resposta, beleza? Aí você só faz um TXT único, porque aí eu apago o que tá agora lá no Drive e aí eu coloco esse daí, beleza?
+
+
+[31] Codex — ATUALIZAÇÃO | 20/10/2026
+Recebi o repositório correto. Vou conferir o projeto e o acesso ao GitHub/Vercel, priorizar o deploy e preparar um ZIP do código e da documentação para o grupo. Também vou atualizar o mesmo diário com este prompt e minha resposta.
+
+[32] Codex — ATUALIZAÇÃO | 20/10/2026
+O projeto local está pronto para empacotar, mas o terminal não consegue alcançar o GitHub, e o `gh` está com token inválido. Vou conferir o acesso pelo navegador à Vercel. O ZIP incluirá o código e a documentação, sem chaves de ambiente nem pastas locais de controle.
+
+[33] Codex — ATUALIZAÇÃO | 20/10/2026
+Encontrei uma diferença importante: o repositório oficial contém um app Next.js/TypeScript, enquanto a revisão local foi feita em outro app, de HTML/JavaScript. Publicar ou enviar o projeto local por cima do oficial pode substituir funções. Vou preservar os dois enquanto preparo o ZIP e verifico as opções de deploy.
+
+[34] Codex — PERGUNTA | 20/10/2026
+O GitHub oficial tem um app Next.js diferente do app local que revisei. Qual versão você quer publicar na Vercel e manter como principal?
+- App local revisado (HTML/JS)
+- App do GitHub (Next.js)
+- Quero integrar os dois
+
+[35] Codex — ATUALIZAÇÃO | 20/10/2026
+O ZIP já está íntegro: reúne 1.174 arquivos versionados, incluindo o código, os `.md`, o Word técnico e o diário; não contém `.env`, `.git`, `.vercel` nem backups. Confirmei também que `comunicaa.vercel.app` ainda mostra o app HTML revisado, mas a conta Vercel aberta no navegador não tem acesso ao projeto que controla esse endereço.
+
+[36] Gustavo — RESPOSTA À PERGUNTA | 20/10/2026
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_4f31e0a31f7b474ba3a6e7d043dedee3\",0]","question":"O GitHub oficial tem um app Next.js diferente do app local que revisei. Qual versão você quer publicar na Vercel e manter como principal?","answer":"Mano, então, é, se você... tipo, eu não sei qual que é a diferença. Eu não sei o que que isso muda, tá? Eu... tipo assim, se não tiver mudança nenhuma, escolhe qualquer um. Não sei. Eu só quero que o app não bugue. Eu só quero que o app não bugue e que ele não mude. Tipo assim, não tenha mudanças ali no visual, tanto no visual quanto nas funções e não tenha bugs. Então, mas eu não sei o que que isso faz, o que que isso... entende? Então quero ver aí, analisa, pode escolher qualquer um, escolhe o melhor nesse sentido, tá? Porque eu não sei qual que é a diferença."}]
+</send_user_message_question_reply>
+
+
+[37] Codex — ATUALIZAÇÃO | 20/10/2026
+Entendi: vou manter o app que já aparece em `comunicaa.vercel.app`, para preservar o visual e as funções atuais. Encontrei no terminal a conta Vercel que administra esse projeto; vou verificar a configuração e publicar a revisão ali. O repositório Next.js continuará separado. Para conferir a integração com o banco durante o deploy, vou seguir também as instruções do Supabase.
+
+[38] Codex — ATUALIZAÇÃO | 20/10/2026
+O projeto Vercel acessível pelo terminal é exatamente o de `comunicaa.vercel.app`, e as variáveis de produção necessárias já estão configuradas. O build local e os testes de salvamento offline, voz e referências HTML passaram. Vou publicar primeiro uma versão de teste, conferir o resultado e então atualizar o endereço principal.
+
+[39] Codex — ATUALIZAÇÃO | 20/10/2026
+O preview foi publicado e respondeu corretamente para login, ajustes, configuração, service worker e uma figura do catálogo. Vou atualizar agora `comunicaa.vercel.app` com o app revisado e conferir o endereço público depois do deploy.
+
+[40] Codex — ATUALIZAÇÃO | 20/10/2026
+`comunicaa.vercel.app` já aponta para o novo deploy de produção. Não consegui enviar ao GitHub oficial: um teste sem alteração retornou 403 para a credencial Git disponível. Documentei a diferença entre os dois projetos no README e em um guia de publicação; agora vou fechar o diário único e recriar o ZIP com esses arquivos.
+
+[41] Codex — RESPOSTA FINAL | 20/10/2026
+Publiquei a versão revisada em [comunicaa.vercel.app](https://comunicaa.vercel.app). O deploy de produção está pronto. O build e os testes de fila offline, voz e HTML passaram; no preview, as páginas e os recursos principais responderam corretamente, e confirmei a página pública de login após a publicação.
+
+- [ZIP completo do projeto](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/drive/COMUNICA-A-CODIGO-E-DOCUMENTACAO-2026-10-20.zip>) — código, imagens, arquivos `.md`, Word técnico e diário, sem segredos locais.
+- [Diário de bordo único](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/comunicaa/docs/DIARIO-DE-BORDO-2026-10-20.txt>) — inclui este prompt, sua resposta sobre a escolha do app e esta resposta.
+- [Estado da publicação](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/comunicaa/docs/ESTADO-DA-PUBLICACAO.md>).
+
+O [GitHub oficial](https://github.com/Gustavoooooooooooooooo/caa-plataforma) contém outra implementação, em Next.js. Preservei esse repositório: o teste de push recebeu erro 403, então a revisão está na Vercel e nos arquivos locais, mas ainda não no GitHub oficial. Testes com login e em celular real continuam pendentes.
 
 FIM DO REGISTRO
