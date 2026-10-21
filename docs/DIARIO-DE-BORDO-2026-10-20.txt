@@ -12,17 +12,17 @@ ATIVIDADES TÉCNICAS REALIZADAS EM 20/10/2026
 • Auditoria de código, banco Supabase, acessibilidade, voz, imagens, HTML, JavaScript, configuração pública e telas responsivas.
 • RLS confirmado nas sete tabelas públicas. Migrações de gravação confiável e ordenação aplicadas e testadas; seis frases existentes preservadas.
 • Rascunho e perfil com salvamento local, fila de reenvio após falha de rede e cache de recursos previamente abertos. O armazenamento local pode ser limpo pelo navegador; a gravação definitiva depende de confirmação do banco.
-• Script oficial do VLibras instalado nas 11 páginas. Contraste da paleta principal melhorado, filtro de visão de cores aplicado à página inteira e controles de voz por teclado refinados.
-• Layout de treino e modo criança ajustados para telas estreitas ou baixas. A validação visual em celular real e o ensaio autenticado permanecem pendentes.
+• Script oficial do VLibras instalado nas 11 páginas. A CSP foi ajustada para o CDN versionado; o ícone, painel e avatar foram vistos no domínio publicado. Contraste da paleta principal melhorado, filtro de visão de cores aplicado à página inteira e controles de voz por teclado refinados.
+• Treino atualizado com 19 pastas práticas embaralhadas, sem repetir logo as respostas recentes, e cartões menores. Layout de modo criança ajustado para telas estreitas ou baixas. O ensaio em celular físico permanece pendente.
 • Checagens locais aprovadas: build, fila offline, voz, HTML, sintaxe JavaScript, configuração pública e função de gravação em transação revertida.
-• 1.103 imagens PNG locais validadas em 256 × 256 px. Não houve troca por imagens externas nem reconstituição em resolução maior.
-• README, documentação do código e capítulo técnico em Word preparados. O Word contém os 52 arquivos textuais versionados e suas explicações, em 181 páginas conferidas.
+• Dez imagens PNG de nove conceitos foram refeitas em 1254 × 1254 px; as outras 1.093 permanecem na resolução da fonte original.
+• README, documentação do código e capítulo técnico em Word atualizados. O Word contém os 52 arquivos textuais versionados e suas explicações, em 182 páginas conferidas.
 • Repositório oficial indicado: https://github.com/Gustavoooooooooooooooo/caa-plataforma. Ele contém um app Next.js/TypeScript diferente desta implementação HTML/CSS/JS; os dois projetos não foram mesclados.
 • Projeto Vercel correto localizado pelo terminal: play-one-cine-s-projects/comunicaa. Preview dpl_BaQZGBbunjp88N82vQJaLTojtuTM criado; login, ajustes, config.js, service worker e uma figura responderam 200.
-• Deploy de produção dpl_FVrJ4oJ98AJn6GbXhBVuK9GoQ5q1 concluído e associado a https://comunicaa.vercel.app. A página pública de login abriu após o deploy.
+• Deploy de produção dpl_13q7sNobj3gU5qYv2LbAZTcB4kAt concluído e associado a https://comunicaa.vercel.app. Gustavo entrou na conta; Casa e Tabelas carregaram. VLibras e login responsivo foram verificados em navegador limpo.
 • Envio ao GitHub oficial testado sem alteração (--dry-run) e negado com HTTP 403 para a credencial disponível. Nenhum push foi feito no repositório oficial.
 • Pacote ZIP do projeto preparado para estudo da equipe com todos os arquivos versionados, inclusive documentação e diário; dados de ambiente privados excluídos.
-• WCAG AAA não foi certificado. Restam ensaios manuais completos de teclado, leitor de tela, zoom, modos de cor, login e uso em aparelhos reais.
+• WCAG AAA não foi certificado. Restam ensaios manuais completos de teclado, leitor de tela, zoom, modos de cor e uso em aparelhos reais.
 • Relatórios complementares: docs/RELATORIO-REVISAO-FINAL.md e docs/ESTADO-DA-PUBLICACAO.md.
 
 TRANSCRIÇÃO INTEGRAL DAS MENSAGENS VISÍVEIS
@@ -204,5 +204,93 @@ Publiquei a versão revisada em [comunicaa.vercel.app](https://comunicaa.vercel.
 - [Estado da publicação](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/comunicaa/docs/ESTADO-DA-PUBLICACAO.md>).
 
 O [GitHub oficial](https://github.com/Gustavoooooooooooooooo/caa-plataforma) contém outra implementação, em Next.js. Preservei esse repositório: o teste de push recebeu erro 403, então a revisão está na Vercel e nos arquivos locais, mas ainda não no GitHub oficial. Testes com login e em celular real continuam pendentes.
+
+[42] Gustavo — PROMPT | 20/10/2026
+Chat, vamos lá, só vamos. Primeiramente, não tô vendo velibras, velibras, mano. Não sei por que você tem tanta dificuldade em fazer essa coisa. As velibras precisa acertar. Velibras precisa ficar certinho, entende? Precisa ficar top. Atendimento, suporte, botão não funciona, eu clico, não vai acontecer nada. E, bom, o velibras tá errado, tem erros ali de formatação, erros. Por exemplo, eu te mandei aí um modo escuro, cara, sempre fica tudo modo escuro, modo alto contraste. Te mandei aí umas dois prints, cara, mostrando ali erros que acontecem, título texto que não dá pra ver. Esses dois exemplos e outros prints horríveis esse ver, que no, sabe, no taverna não dá pra ver. Outro ponto também, naquele modo treinar, cara, tem palavras que sim afetam muito. Eu queria super aleatório pra pessoa ir realmente ir acertando, sabe? Porque tem... tá muito aleatório, não tá aleatório. Eu queria mais aleatório, packs diferentes. O card ali, top, entende? Tipo um negócio assim, top. O card tá muito grande pra pack também. Outro ponto também, as packs, cara, tem... continua com packs que estão embaçadas, tem packs que continuam pixeladas, cara. Por exemplo, posso ler, a pack de ler, a pack de descansar, a pack você, a pack quero, sabe? A pack TV, a pack pintar, a pack quarto, saíu, música. São packs que são ruins. E eu preciso que tu, cara, aprimora, analisa todo o site, cara. Todo dia que tá fazendo pra fazer isso, sabe? Analisar todo o site. O modo de leitura ou navegar, cara, eu quero ser isso tudo que é e melhora ele, porque de alguma forma, sei lá, eu sei que não tá dando certo, sabe? E é isso, sabe? Só. E cara, quando você pega, mete bala, deixa top, aí você faz o deploy pra Vercel, zipa, faz o arquivo zipado e faz o arquivo zipado e também faz o TXT único. Aí você me manda o arquivo zipado, me confirma o deploy da Vercel, o login tá dando certo, beleza? Só preciso ver aqui CV no telefone, beleza? E o nosso site, aqui o que acontece. E aí depois, então, o arquivo zipado, depois o processo e o TXT falando desse novo prompt, colocando tudo, né? Colocando tudo. Até esse novo prompt, a última resposta do papo.
+
+Anexos de imagem: codex-clipboard-582f3823-2956-4df1-8e97-dc1d3a17d120.png, codex-clipboard-3d8fdc02-fa1b-4b40-8393-5bed3465f5ee.png
+
+[43] Codex — ATUALIZAÇÃO | 20/10/2026
+Vou reproduzir os problemas a partir dos prints e da versão publicada: VLibras, suporte, contraste, treino e figuras. Depois corrijo o código, testo desktop e celular, publico um preview e atualizo a produção. No fim, recrio o ZIP e o diário único com este prompt e a resposta final.
+
+[44] Codex — ATUALIZAÇÃO | 20/10/2026
+Achei a causa principal do VLibras: o script oficial redireciona hoje para `cdn.jsdelivr.net`, mas a política de segurança do site bloqueia scripts desse domínio. Por isso o botão não é criado. Também confirmei que “Escrever mensagem” depende de um aplicativo de e-mail instalado, sem mostrar retorno quando não há um. Vou corrigir esses dois fluxos e os contrastes mostrados nos prints.
+
+[45] Codex — ATUALIZAÇÃO | 20/10/2026
+As figuras que você citou têm o problema no próprio arquivo: são PNGs de 256 px com traços antigos e pixels aparentes. Só aumentar o tamanho no CSS não recupera detalhes. Vou tratar as mais prejudicadas como ativos de imagem, preservando o significado de cada pictograma e conferindo o resultado no tamanho real dos cartões.
+
+[46] Codex — ATUALIZAÇÃO | 20/10/2026
+Já tenho versões em alta resolução de “Ler”, “Descansar”, “Quero”, “Ver TV” e “Pintar”. Estou comparando cada uma com o pictograma original antes de colocá-la no app, para manter a ação reconhecível. Também localizei a causa do texto “30 dias” quase invisível: uma cor clara fixa continuava aplicada ao seletor no modo escuro.
+
+[47] Codex — ATUALIZAÇÃO | 20/10/2026
+As novas figuras de “Quarto”, “Sair” e “Música” ficaram prontas. Vou validar essas três e então ligar as versões aprovadas aos cartões sem mexer nos registros do banco. A correção do VLibras será na política de segurança; as mudanças de treino, suporte e contraste ficam no app.
+
+[48] Codex — ATUALIZAÇÃO | 20/10/2026
+Corrigi a base visual dos controles dos prints e ampliei o treino para percorrer as pastas temáticas do catálogo. Agora vou fechar o suporte e a leitura ao navegar, depois testar o comportamento publicado no navegador.
+
+[49] Codex — ATUALIZAÇÃO | 20/10/2026
+O preview da Vercel já foi gerado com as correções. Os testes de build, fila offline e voz passaram. Estou fazendo a checagem visual e funcional em navegador limpo antes de atualizar `comunicaa.vercel.app`, especialmente para confirmar se o VLibras aparece de fato.
+
+[50] Codex — ATUALIZAÇÃO | 20/10/2026
+O navegador mobile carregou a tela de login sem rolagem horizontal e exibiu o botão oficial do VLibras. A checagem dos temas está em andamento; também vou conferir o site já sob a política de segurança da Vercel, porque o teste local sozinho não garante esse ponto.
+
+[51] Codex — ATUALIZAÇÃO | 20/10/2026
+A produção já aponta para o novo deploy em `comunicaa.vercel.app`. Na conferência visual, o seletor “7 dias / 30 dias” ficou legível nos dois temas; encontrei e ajustei também um detalhe em que o interruptor ligado continuava cinza no modo escuro. Agora verifico o domínio final e os arquivos servidos por ele.
+
+[52] Codex — ATUALIZAÇÃO | 20/10/2026
+Encontrei um segundo bloqueio real no domínio final: o script do VLibras criava o botão, mas os arquivos da imagem do ícone também eram redirecionados para `cdn.jsdelivr.net` e a política os barrava. Ajustei essa permissão específica. Vou republicar e abrir o widget para verificar também o painel, não só a presença do botão.
+
+[53] Gustavo — PROMPT | 20/10/2026
+loguei para vc blz mete bala
+
+[54] Codex — ATUALIZAÇÃO | 20/10/2026
+Perfeito. Vou usar a sessão que você acabou de abrir para testar as telas internas, o suporte e o treino com dados reais da conta, sem alterar seus registros.
+
+[55] Codex — ATUALIZAÇÃO | 20/10/2026
+Com a sua sessão autenticada, confirmei que o login funciona e que as tabelas carregam as 54 pastas. O treino mostrou um problema de conteúdo que o teste estático não pegaria: sorteou “Conceitual”, uma palavra pouco útil para esse exercício. Vou limitar o sorteio a temas práticos do dia a dia, mantendo muitas figuras e pastas diferentes.
+
+[56] Codex — ATUALIZAÇÃO | 20/10/2026
+O VLibras agora mostra o ícone oficial e abre o painel no site publicado. A sessão autenticada confirmou Casa e Tabelas. A automação do navegador interrompeu a interação durante um clique no treino, então fecho essa parte com verificação do catálogo e do código, sem mexer nas frases da sua conta. Depois atualizo o deploy com a seleção pedagógica corrigida e refaço os materiais.
+
+[57] Codex — ATUALIZAÇÃO | 20/10/2026
+O deploy final está no ar. Comparei os arquivos servidos pelo domínio com os locais: treino, CSS, uma figura refeita e service worker são idênticos; o login responde 200 e a política inclui o CDN necessário ao VLibras. Agora estou alinhando o README, o capítulo Word e o ZIP com esta versão exata.
+
+[58] Codex — ATUALIZAÇÃO | 20/10/2026
+Vou usar o fluxo de documentos para regenerar o Word com o código atualizado e conferir que o texto de cada arquivo no capítulo corresponde exatamente ao repositório.
+
+[59] Codex — ATUALIZAÇÃO | 20/10/2026
+O Word foi regenerado e o verificador confirmou os 52 arquivos de código, linha por linha. A renderização padrão encontrou uma limitação do Windows desta máquina (LibreOffice ausente), então estou exportando pelo Word instalado e conferindo as páginas por imagens antes de incluir o documento no ZIP.
+
+[60] Codex — ATUALIZAÇÃO | 20/10/2026
+Antes de fechar o pacote, estou fazendo uma última checagem do VLibras além do ícone: o painel abre, mas quero confirmar que ele sai da tela de carregamento e chega ao tradutor utilizável. Esse é o ponto mais importante do seu pedido.
+
+[61] Codex — ATUALIZAÇÃO | 20/10/2026
+O teste prolongado revelou a causa do carregamento preso: o VLibras tenta buscar arquivos da animação no mesmo CDN, e a política permitia imagens e scripts, mas não essas conexões. Ampliei a permissão apenas para os recursos usados pelo widget e para WebAssembly; vou republicar e verificar se a animação conclui.
+
+[62] Codex — ATUALIZAÇÃO | 20/10/2026
+A revisão automática barrou uma proposta ampla de CSP por aumentar demais as permissões externas. Recuo para a menor mudança possível: liberar só o caminho versionado dos arquivos de animação do VLibras. Vou testar essa política isoladamente antes de tentar publicar; se ela não resolver, deixarei claro o limite em vez de afrouxar a segurança.
+
+[63] Codex — ATUALIZAÇÃO | 20/10/2026
+Confirmado no domínio final: o VLibras passou da tela de carregamento e exibiu o avatar em Libras. A política permaneceu restrita ao diretório versionado do widget. Vou encerrar os processos temporários, atualizar o Word com essa última linha de configuração e montar o ZIP e o diário únicos.
+
+[64] Codex — ATUALIZAÇÃO | 20/10/2026
+O avatar já apareceu no site final. Estou na etapa dos arquivos: o Word está sendo refeito com a configuração definitiva e o diário está recebendo este prompt, a sua confirmação de login e cada resposta visível desta rodada. Depois disso faço uma verificação de integridade do ZIP.
+
+[65] Codex — ATUALIZAÇÃO | 20/10/2026
+A última conferência passou: 1.103 PNGs válidos (dez novos em alta resolução), `git diff --check` sem erro e Word final com 182 páginas sem páginas vazias ou texto fora da folha. Vou gravar a resposta final literalmente no diário e criar o ZIP a partir do estado fechado do projeto.
+
+[66] Codex — RESPOSTA FINAL | 20/10/2026
+Publiquei a revisão em [comunicaa.vercel.app](https://comunicaa.vercel.app) (deploy `dpl_13q7sNobj3gU5qYv2LbAZTcB4kAt`). Com a sessão que você abriu, confirmei o login, a Casa e as Tabelas. O VLibras oficial agora mostra o ícone, abre o painel e exibe o avatar no domínio final.
+
+Corrigi o suporte com cópia do e-mail e aviso, os controles nos temas escuro e alto contraste, a leitura ao navegar e o treino com 19 packs práticos, menos repetição e cartões menores. Refiz dez figuras dos nove conceitos indicados. Build, HTML, fila offline e voz passaram; o Word reúne os 52 arquivos de código e foi conferido em 182 páginas.
+
+- [ZIP completo do projeto](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/drive/COMUNICA-A-CODIGO-E-DOCUMENTACAO-2026-10-20.zip>)
+- [Diário de bordo único](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/comunicaa/docs/DIARIO-DE-BORDO-2026-10-20.txt>)
+- [Capítulo técnico em Word](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/comunicaa/docs/CAPITULO-3-CODIGO-COMPLETO.docx>)
+- [Estado da publicação](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/comunicaa/docs/ESTADO-DA-PUBLICACAO.md>)
+
+O [GitHub oficial](https://github.com/Gustavoooooooooooooooo/caa-plataforma) não recebeu esta revisão: a credencial disponível recebeu erro 403. A tela de login foi verificada em 390 px sem rolagem horizontal; áudio e todos os fluxos ainda precisam de conferência no telefone físico. Não há certificação WCAG AAA.
+
+![VLibras no site publicado](</C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/qa_capitulo/vlibras-final.png>)
 
 FIM DO REGISTRO

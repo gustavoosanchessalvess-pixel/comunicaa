@@ -4,12 +4,12 @@
 
 - **Site público:** <https://comunicaa.vercel.app>
 - **Projeto Vercel:** `play-one-cine-s-projects/comunicaa` (`prj_1xzpxdZrjJM2UCN0qXzkXxMvvU54`).
-- **Deploy de produção:** `dpl_FVrJ4oJ98AJn6GbXhBVuK9GoQ5q1`, concluído e associado ao endereço público em 20/10/2026.
+- **Deploy de produção:** `dpl_13q7sNobj3gU5qYv2LbAZTcB4kAt`, concluído e associado ao endereço público em 20/10/2026.
 - **Código implantado:** a implementação HTML, CSS e JavaScript desta pasta `comunicaa/`. O projeto usa as variáveis `SUPABASE_URL`, `SUPABASE_KEY` (chave pública) e `GOOGLE_CLIENT_ID` já configuradas na Vercel; os valores não aparecem neste documento.
 
-Antes do deploy de produção, foi criado um preview (`dpl_BaQZGBbunjp88N82vQJaLTojtuTM`). O build terminou sem erro. As rotas `/login.html`, `/ajustes.html`, `/assets/js/config.js`, `/service-worker.js` e uma figura PNG do catálogo responderam `200` no preview. Depois da publicação, a página pública de login abriu no navegador.
+Nesta revisão, o preview `dpl_81VdXfD9WX5taQZDNfGuaR6g37tF` e o deploy final concluíram o build. No endereço público, `/login.html` respondeu `200`; os bytes de `treinos.js`, `estilo.css`, `service-worker.js` e da figura refeita de **Ler** coincidiram com os arquivos locais. O cabeçalho CSP permite os arquivos do VLibras no CDN e restringe a conexão de dados ao caminho versionado do widget. O ícone oficial carregou, o painel abriu e o avatar apareceu no navegador limpo após cerca de 30 segundos de inicialização.
 
-Também passaram localmente `npm run build`, `npm run test:offline`, `npm run test:voice` e `python scripts/verificar-html.py`. Esses testes cobrem estrutura e alguns fluxos; login autenticado, uso prolongado sem rede, áudio em aparelhos reais, VLibras e todas as telas móveis ainda precisam de ensaio humano. A tentativa de simular 390 px no navegador disponível manteve uma largura efetiva de 667 px, portanto não serve como prova de um teste em celular.
+Passaram localmente `npm run build`, `npm run test:offline`, `npm run test:voice`, `python scripts/verificar-html.py` e `node --check` nos módulos alterados. Gustavo entrou pelo navegador na conta, e Casa e Tabelas carregaram com o catálogo real. Em navegador limpo com largura efetiva de 390 px, o login não apresentou rolagem horizontal; os controles dos dois prints foram capturados em temas escuro e alto contraste. Não houve teste de voz e animação completa do VLibras em telefone físico nem auditoria manual WCAG AAA.
 
 ## Relação com o GitHub oficial
 
@@ -21,4 +21,4 @@ Nenhum arquivo desta revisão foi enviado ao repositório oficial. Um teste de p
 
 O pacote `COMUNICA-A-CODIGO-E-DOCUMENTACAO-2026-10-20.zip`, na pasta `drive/` do espaço de trabalho, reúne os arquivos versionados deste projeto: código, imagens, migrações, README, `.md`, capítulo técnico em Word e diário de bordo. Ele exclui `.git/`, `.vercel/`, backups, `node_modules/`, configuração gerada e arquivos `.env` com dados locais. Após abrir o ZIP, comece pelo [README](../README.md), pela [documentação do código](DOCUMENTACAO-DO-CODIGO.md) e pelo [capítulo técnico](CAPITULO-3-CODIGO-COMPLETO.docx).
 
-O diário de bordo é um arquivo separado que será atualizado a cada resposta registrada nesta conversa; uma versão nova do ZIP deve ser criada após a atualização final do diário.
+O diário de bordo é um TXT único atualizado com os prompts e as respostas registradas nesta conversa. O ZIP deve ser recriado após cada atualização final do diário para permanecer coerente com a versão entregue.

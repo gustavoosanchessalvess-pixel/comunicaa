@@ -10,11 +10,11 @@
 | Voz | `node scripts/testar-voz.mjs` passou para toques rápidos e parada. A qualidade acústica depende do navegador/aparelho e exige ensaio real. |
 | HTML | `python scripts/verificar-html.py` passou: idioma, títulos, rótulos básicos, IDs e referências locais. |
 | JavaScript | `node --check` passou em todos os módulos, scripts e service worker. `node scripts/gerar-config.mjs` gerou a configuração pública. |
-| VLibras | As 11 páginas usam o script oficial; não há botão local nem emoji de Libras. |
-| Figuras | 1.103 PNG válidos de 256 × 256 px; regra de renderização serrilhada removida. Originais locais têm a mesma resolução. |
-| Git | Revisão e ajuste responsivo registrados em commits locais até `52d19a5`. Backups e arquivos de ambiente não entram no Git. |
-| Mobile | Auditoria estática das 11 páginas; treino reorganizado em uma coluna até 1100 px e modo criança com rolagem em telas abaixo de 540 px de altura. Sem ensaio visual em aparelho real. |
-| Relatório técnico | Word de 181 páginas com os 52 arquivos de código versionados, função e relações; conteúdo textual comparado com o repositório e exportação conferida. |
+| VLibras | Script e imagens oficiais aparecem no domínio publicado. Com a conexão restrita aos dados versionados do widget, o avatar carregou e apareceu em ação no navegador. Ainda cabe ensaio em telefone real. |
+| Figuras | Dez PNG de nove conceitos foram refeitos em 1254 × 1254 px; os demais preservam a resolução original de 256 × 256 px. |
+| Git | Revisão salva localmente. A conta Git atual não possui escrita no repositório oficial Next.js informado pela equipe. |
+| Mobile | Navegador limpo em 390 px: login sem rolagem horizontal, VLibras presente, controles escuro/alto contraste conferidos por captura. Ainda cabe testar em aparelhos reais. |
+| Relatório técnico | Word com o código integral regenerado após as alterações; conferir o resultado de `verificar_capitulo.py` antes de apresentar. |
 
 ## Melhorias aplicadas
 
@@ -28,19 +28,11 @@
 
 ## Limites e pendências
 
-1. **Persistência local:** o armazenamento do navegador pode ser apagado pelo usuário ou pelo sistema. A fila reduz o risco de perda durante falta de rede, mas a confirmação definitiva só acontece quando o banco responde.
-2. **Publicação:** os commits desta revisão ainda não chegaram ao GitHub. O terminal não conseguiu resolver o host do GitHub, o navegador estava sem sessão GitHub e a equipe Vercel aberta não continha o projeto `comunicaa`. O site público ainda serve a versão anterior.
-3. **Teste visual e funcional autenticado:** o navegador de automação não conseguiu abrir o servidor local e bloqueou a URL `file:`. Portanto esta revisão não recebeu validação visual de todas as telas novas em desktop/celular nem teste real de login/voz/VLibras após deploy.
-4. **WCAG AAA:** não foi certificado. É necessário ensaio manual de páginas completas, zoom, contraste nos cinco modos, teclado, leitores de tela e pessoas usuárias.
-5. **Imagens:** não houve substituição por arquivos externos. A versão ARASAAC encontrada usa pictogramas e licença diferentes, exigindo mapeamento e atribuição antes de qualquer troca.
-6. **Advisor Supabase:** permanecem avisos de funções `SECURITY DEFINER` chamáveis por autenticados (acesso intencional e validado no RPC) e de proteção contra senhas vazadas desativada. O último ajuste depende das configurações de Auth no painel.
-7. **Migração de perfis históricos:** a revisão automática rejeitou aplicar `20261001000005_conta_infantil_unica.sql`, pois ela reescreveria marcadores de todas as contas antigas. Foi preservada em `supabase/pending` e o frontend deixou de reescrever esses marcadores sozinho.
+1. **Persistência local:** limpar os dados do navegador pode apagar pedidos ainda não sincronizados; a confirmação definitiva ocorre quando o banco responde.
+2. **Login:** Gustavo entrou na conta pelo navegador e a Casa e as Tabelas carregaram. A verificação não exigiu nem registrou sua senha.
+3. **Teste em aparelho:** a largura de 390 px foi simulada no navegador. Voz, animação completa do VLibras e todos os fluxos precisam de conferência humana no telefone usado na apresentação.
+4. **WCAG AAA:** não foi certificado. A avaliação precisa abranger páginas completas, zoom, teclado, leitor de tela, áudio e pessoas usuárias.
+5. **GitHub oficial:** a credencial atual recebeu 403 no teste de escrita em `Gustavoooooooooooooooo/caa-plataforma`; esse repositório contém outra implementação Next.js. O ZIP e a Vercel trazem a versão estática em uso.
+6. **Supabase:** a proposta `supabase/pending/20261001000005_conta_infantil_unica.sql` não foi aplicada porque reescreveria perfis antigos. As migrações de gravação e ordem já foram aplicadas.
 
-## Sequência para concluir a publicação
-
-1. Conectar a conta GitHub que controla `gustavoosanchessalvess-pixel/comunicaa` e enviar `main` (há commits locais à frente de `origin/main`).
-2. Abrir a equipe Vercel proprietária de `prj_1xzpxdZrjJM2UCN0qXzkXxMvvU54`; validar as variáveis públicas e implantar um preview do commit.
-3. Testar no preview: login, Casa, queda de rede com frase pendente, reabertura, voz, VLibras, Ajustes, Tabelas, Treinos, Perfil e Métricas em desktop/celular.
-4. Promover o preview verificado para `comunicaa.vercel.app` e confirmar o conteúdo e logs do deploy.
-
-Não execute automaticamente o SQL em `supabase/pending`. As migrações de gravação e ordem já estão no banco de produção.
+Veja `ESTADO-DA-PUBLICACAO.md` para o ID do deploy final e `AUDITORIA-FIGURAS-PECS.md` para os arquivos refeitos.

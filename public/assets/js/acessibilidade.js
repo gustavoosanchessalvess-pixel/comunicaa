@@ -36,22 +36,31 @@
     aplicar();
   }
 
-  // O narrador opcional ajuda pessoas com baixa visão que ainda não usam
-  // um leitor de tela completo. Ele lê somente controles focados e evita
-  // repetir o texto enquanto a pessoa digita.
+  // O narrador opcional anuncia controles ao navegar com teclado ou tocar.
+  // Ele lê o nome dos campos, nunca o conteúdo digitado (como uma senha).
   let ultimoTexto = '';
   let ultimaLeitura = 0;
-  document.addEventListener('focusin', (evento) => {
+  function lerControle(alvo) {
     if (!CAA.prefs.ler(CHAVES.narrador, false) || !CAA.voz) return;
-    const alvo = evento.target;
-    if (!alvo || /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)) return;
-    const texto = alvo.getAttribute('aria-label') || alvo.innerText || alvo.textContent || '';
+    if (!(alvo instanceof Element)) return;
+    const controle = alvo.closest('a, button, input, textarea, select, [role="button"], [role="tab"]');
+    if (!controle || controle.disabled) return;
+    const rotulo = controle.getAttribute('aria-label') ||
+      (controle.labels && [...controle.labels].map((label) => label.textContent).join(' ')) ||
+      (controle.id && document.querySelector('label[for="' + CSS.escape(controle.id) + '"]')?.textContent) ||
+      (controle.tagName === 'INPUT' ? controle.placeholder : '') ||
+      controle.innerText || controle.textContent || '';
+    let texto = rotulo;
+    if (controle.hasAttribute('aria-pressed')) texto += controle.getAttribute('aria-pressed') === 'true' ? ', ativado' : ', desativado';
+    if (controle.hasAttribute('aria-selected')) texto += controle.getAttribute('aria-selected') === 'true' ? ', selecionado' : ', não selecionado';
     const limpo = texto.replace(/\s+/g, ' ').trim().slice(0, 180);
     if (!limpo || (limpo === ultimoTexto && Date.now() - ultimaLeitura < 1500)) return;
     ultimoTexto = limpo;
     ultimaLeitura = Date.now();
     CAA.voz.falar(limpo);
-  });
+  }
+  document.addEventListener('focusin', (evento) => lerControle(evento.target));
+  document.addEventListener('click', (evento) => lerControle(evento.target), true);
 
   // O HTML de cada página inclui o script oficial, que inicializa o botão sozinho.
 

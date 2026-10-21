@@ -1,6 +1,6 @@
 // Cache do site para continuar abrindo a prancha quando a conexão cai.
 // Dados pessoais e chamadas ao Supabase não passam por este cache.
-const CACHE = 'caa-estatico-2026-10-20-v1';
+const CACHE = 'caa-estatico-2026-10-20-v2';
 const APP = [
   '/', '/index.html', '/login.html', '/cadastro.html', '/tabelas.html',
   '/treinos.html', '/dicionario.html', '/perfil.html', '/ajustes.html',

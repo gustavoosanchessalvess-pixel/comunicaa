@@ -28,8 +28,8 @@ O cliente usa a **chave pública** do Supabase. Ela aparece no navegador por pro
 | Criar conta | `public/cadastro.html` | `cadastro.js`, `auth.js` | Registro e primeiro perfil. |
 | Casa | `public/index.html` | `prancha.js`, `crianca.js`, `catalogo.js` | Montar, falar e guardar frases. |
 | Tabelas | `public/tabelas.html` | `tabelas.js` | Navegar por assuntos e classes. |
-| Treinos | `public/treinos.html` | `treinos.js` | Reconhecimento opcional de figuras. |
-| Perfil | `public/perfil.html` | `perfil.js` | Nome, nascimento, foto local e acesso às métricas. |
+| Treinos | `public/treinos.html` | `treinos.js` | Reconhecimento opcional com pastas práticas embaralhadas e resposta sem punição. |
+| Perfil | `public/perfil.html` | `perfil.js` | Nome, nascimento, foto local, suporte e acesso às métricas. |
 | Métricas | `public/dicionario.html` | `dicionario.js`, `graficos.js` | Histórico e indicadores da própria conta. |
 | Ajustes | `public/ajustes.html` | `ajustes.js`, `acessibilidade.js`, `voz.js` | Temas, visão de cores, texto, movimento e fala. |
 | Informativas | `creditos.html`, `termos.html`, `privacidade.html` | `base.js` | Autoria, regras e privacidade. |
@@ -63,9 +63,9 @@ As migrações aplicadas no projeto Supabase `comunicaa` são 1 a 4 e as versõe
 
 ## Acessibilidade e imagens
 
-Todas as páginas incluem o [script oficial do VLibras](https://www.vlibras.gov.br/doc/widget/installation/webpageintegration.html). Há foco visível, rótulos, link para pular ao conteúdo, suporte a teclado, texto maior, redução de movimento, alto contraste e voz opcional. Ajustes de visão de cores mudam a paleta e aplicam filtro à página inteira, inclusive logo, fotografias e figuras. Os nomes e contornos continuam visíveis sem depender apenas de cor.
+Todas as páginas incluem o [script oficial do VLibras](https://www.vlibras.gov.br/doc/widget/installation/webpageintegration.html). A política de segurança da Vercel permite o script e os ícones redirecionados para o CDN oficial usado pelo widget. Há foco visível, rótulos, link para pular ao conteúdo, suporte a teclado, texto maior, redução de movimento, alto contraste e voz opcional. A leitura ao navegar anuncia nomes e estados dos controles por foco ou toque, sem pronunciar o que foi digitado. Ajustes de visão de cores mudam a paleta e aplicam filtro à página inteira, inclusive logo, fotografias e figuras. Os nomes e contornos continuam visíveis sem depender apenas de cor.
 
-Os 1.103 PNG do catálogo têm 256 × 256 pixels. O CSS usa interpolação normal para evitar aparência serrilhada. Interpolação ou IA não recria os detalhes originais nem substitui arquivos licenciados de maior resolução. Veja [auditoria das figuras](docs/AUDITORIA-FIGURAS-PECS.md).
+Dez dos 1.103 PNG do catálogo foram refeitos em 1254 × 1254 pixels para nove conceitos citados na revisão. Os demais preservam a fonte de 256 × 256 pixels. A geração reinterpreta os pictogramas e deve ser validada com pessoas usuárias. Veja [auditoria das figuras](docs/AUDITORIA-FIGURAS-PECS.md).
 
 **Não há certificação WCAG AAA.** Ela exige avaliação manual de cada página e fluxo, inclusive teclado, leitor de tela, áudio, zoom e contrastes em todos os modos. A referência é a [WCAG 2.2 do W3C](https://www.w3.org/TR/WCAG22/). O VLibras complementa a acessibilidade, sem substituir legendas, texto acessível ou interpretação humana.
 

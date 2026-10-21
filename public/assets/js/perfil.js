@@ -30,6 +30,7 @@
     ligarFoto();
     ligarPerfil();
     ligarSeguranca();
+    ligarSuporte();
     ligarChave();
     if (window.location.hash === '#metricas') abrirAba('metricas');
   });
@@ -127,6 +128,25 @@
         avisar('aviso-perfil', mensagem, 'erro');
         CAA.toast(mensagem, 'erro');
       } finally { botao.disabled = false; }
+    });
+  }
+
+  function ligarSuporte() {
+    const email = 'suporte.comunica@gmail.com';
+    $('copiar-suporte').addEventListener('click', async () => {
+      let copiado = false;
+      try { await navigator.clipboard.writeText(email); copiado = true; } catch (_) {
+        // Alguns navegadores negam a API. A seleção tradicional ainda pode funcionar.
+        const campo = document.createElement('textarea');
+        campo.value = email; campo.style.position = 'fixed'; campo.style.opacity = '0';
+        document.body.append(campo); campo.select();
+        try { copiado = document.execCommand('copy'); } catch (_) { /* copiar manualmente */ }
+        campo.remove();
+      }
+      avisar('suporte-aviso', copiado ? 'E-mail copiado. Cole no aplicativo de mensagens que preferir.' : 'Selecione o endereço de e-mail acima e copie manualmente.', copiado ? 'ok' : 'info');
+    });
+    $('enviar-suporte').addEventListener('click', () => {
+      avisar('suporte-aviso', 'Se nenhum aplicativo abrir, use Copiar e-mail e envie sua mensagem por onde preferir.', 'info');
     });
   }
 

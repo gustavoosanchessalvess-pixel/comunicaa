@@ -211,7 +211,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .interruptor {
   position: relative; display: inline-block; flex-shrink: 0;
   width: 51px; height: 31px; border-radius: 31px;
-  background: #e9e9eb; transition: background var(--transicao);
+  background: var(--linha); transition: background var(--transicao);
 }
 .interruptor::after {
   content: ''; position: absolute; top: 2px; left: 2px;
@@ -436,12 +436,12 @@ dialog.folha::backdrop { background: rgba(0, 0, 0, .28); backdrop-filter: blur(4
   padding: 14px 16px; border-radius: 16px; background: var(--superficie-2);
   border: 0; width: 100%; text-align: left; font-weight: 800; cursor: pointer;
 }
-.segmentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: #eeeef2; border-radius: 14px; }
+.segmentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--superficie-2); border-radius: 14px; }
 .segmentos button {
   min-height: 42px; border: 0; border-radius: 11px; background: none;
   font-weight: 800; font-size: 14px; cursor: pointer; color: var(--texto-2);
 }
-.segmentos button[aria-pressed="true"] { background: #fff; color: var(--texto); box-shadow: 0 2px 6px rgba(0, 0, 0, .1); }
+.segmentos button[aria-pressed="true"] { background: var(--superficie); color: var(--texto); box-shadow: 0 2px 6px rgba(0, 0, 0, .1); }
 
 
 /* ---------------------------------------------------------------------
@@ -944,7 +944,7 @@ body.visao-profissional .so-responsavel { display: none !important; }
 .selo-perfil.p-responsavel { background: var(--verde); }
 .selo-perfil.p-profissional { background: var(--azul); }
 .selo-perfil.p-autista { background: var(--roxo); }
-.topo-acoes .segmentos { background: #e9e9ee; }
+.topo-acoes .segmentos { background: var(--superficie-2); }
 
 /* Modo Criança em telas grandes: logo grande à esquerda (sem as abas de adulto). */
 @media (min-width: 1024px) {
@@ -1046,6 +1046,9 @@ html[data-tema="escuro"] .palavra-usada, html[data-tema="escuro"] .tabela-capa i
 html[data-tema="escuro"] .frase-painel { background: rgba(28, 31, 38, .94); }
 html[data-tema="escuro"] .entrada-cartao { background: rgba(28, 31, 38, .97); }
 html[data-tema="escuro"] .entrada:focus { background: #252933; }
+html[data-tema="escuro"] .interruptor { background: #596373; }
+html[data-tema="escuro"] [aria-pressed="true"] > .interruptor { background: #34c759; }
+html[data-tema="escuro"] [aria-pressed="true"] > .interruptor { background: #34c759; }
 
 /* Alto contraste: foco amplo, superfícies sólidas e nenhum cinza fraco. */
 html[data-tema="contraste"] {
@@ -1059,6 +1062,10 @@ html[data-tema="contraste"] .lateral, html[data-tema="contraste"] .abas,
 html[data-tema="contraste"] .frase-painel { background: #000; border-color: #fff; backdrop-filter: none; }
 html[data-tema="contraste"] .cartao, html[data-tema="contraste"] .frase-item,
 html[data-tema="contraste"] .palavra-usada, html[data-tema="contraste"] .tabela-capa img { background: #fff; color: #000; }
+html[data-tema="contraste"] .interruptor { background: #000; box-shadow: 0 0 0 2px #fff inset; }
+html[data-tema="contraste"] .interruptor::after { background: #fff; }
+html[data-tema="contraste"] [aria-pressed="true"] > .interruptor { background: #ffeb3b; }
+html[data-tema="contraste"] [aria-pressed="true"] > .interruptor::after { background: #000; }
 
 html.texto-grande { font-size: 19px; }
 html.texto-grande .pequeno, html.texto-grande .ajuda { font-size: 16px; }
@@ -1169,6 +1176,7 @@ dialog.folha::backdrop { background: rgba(10, 12, 16, .52); backdrop-filter: blu
 .perfil-bloco > div { display: grid; gap: 5px; }
 .perfil-bloco .botao { flex-shrink: 0; }
 .suporte-email { width: fit-content; font-weight: 900; overflow-wrap: anywhere; }
+.suporte-acoes { display: flex !important; flex-wrap: wrap; justify-content: flex-end; gap: 10px !important; }
 
 /* Ajustes agora vivem em uma página, não em um modal sobre a prancha. */
 .ajustes-pagina { width: min(100%, 780px); margin-inline: auto; display: grid; gap: 20px; }
@@ -1180,13 +1188,16 @@ dialog.folha::backdrop { background: rgba(10, 12, 16, .52); backdrop-filter: blu
 
 /* Treino opcional: duas figuras grandes, sem vidas nem bloqueio de fases. */
 .treinos-pagina { width: min(100%, 1040px); display: grid; gap: 20px; }
-.treino-painel { width: 100%; min-height: min(62vh, 560px); display: grid; grid-template-columns: minmax(220px, .72fr) minmax(420px, 1.28fr); grid-template-areas: 'intro opcoes' 'feedback opcoes'; align-items: center; gap: 24px 34px; padding: clamp(24px, 4vw, 48px); text-align: center; }
-.treino-intro { grid-area: intro; display: grid; justify-items: center; gap: 24px; }
+.treino-painel { width: 100%; min-height: 0; display: grid; grid-template-columns: minmax(220px, .72fr) minmax(420px, 1.28fr); grid-template-areas: 'intro opcoes' 'feedback opcoes'; align-items: center; gap: 18px 28px; padding: clamp(20px, 3vw, 36px); text-align: center; }
+.treino-intro { grid-area: intro; display: grid; justify-items: center; gap: 14px; }
+.treino-categoria { margin: 0; color: var(--texto-2); font-size: 15px; font-weight: 800; }
 .treino-pergunta { font-size: clamp(40px, 5vw, 64px); font-weight: 900; margin: 0; text-transform: capitalize; line-height: 1.05; }
 .ouvir-pergunta { width: 50px; height: 50px; color: var(--azul); }
-.opcoes-treino { grid-area: opcoes; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.opcao-treino { min-height: 330px; display: grid; place-items: center; align-content: center; gap: 14px; padding: 22px; border: 4px solid var(--cor-classe, var(--linha)); border-radius: 28px; background: var(--superficie); color: var(--texto); box-shadow: 0 6px 0 var(--cor-classe, var(--linha)); cursor: pointer; font-size: 22px; font-weight: 900; transition: transform 140ms ease, box-shadow 140ms ease; }
-.opcao-treino img { width: min(100%, 210px); max-height: 210px; object-fit: contain; }
+.opcoes-treino { grid-area: opcoes; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.opcao-treino { min-height: 250px; display: grid; place-items: center; align-content: center; gap: 10px; padding: 14px; border: 4px solid var(--cor-classe, var(--linha)); border-radius: 24px; background: var(--superficie); color: var(--texto); box-shadow: 0 6px 0 var(--cor-classe, var(--linha)); cursor: pointer; font-size: 18px; font-weight: 900; transition: transform 140ms ease, box-shadow 140ms ease; }
+.opcao-treino img { width: min(100%, 160px); max-height: 160px; object-fit: contain; }
+.opcao-treino strong { display: none; }
+.opcao-treino.revelada strong { display: block; }
 .opcao-treino:active { transform: translateY(5px); box-shadow: none; }
 .opcao-treino.errou { border-color: var(--vermelho); animation: treme 360ms ease; }
 .opcao-treino.acertou { border-color: var(--verde); background: var(--verde-claro); }
@@ -1229,6 +1240,8 @@ html[data-tema="contraste"] .segmentos button[aria-pressed="true"],
 html[data-tema="contraste"] .perfil-abas button[aria-selected="true"],
 html[data-tema="contraste"] .seletor-app-opcao[aria-selected="true"] { background: #ffeb3b; color: #000; }
 html[data-tema="contraste"] .link-botao, html[data-tema="contraste"] a { color: #ffeb3b; }
+html[data-tema="contraste"] a.botao.azul, html[data-tema="contraste"] a.botao.verde,
+html[data-tema="contraste"] a.botao.amarelo { color: #000; }
 html[data-tema="contraste"] .frase-painel { background: #000; box-shadow: 0 0 0 2px #fff, 0 calc(-1 * var(--grudar)) 0 0 #000; }
 html[data-tema="contraste"] .chip[aria-pressed="true"] { background: #ffeb3b; color: #000; box-shadow: 0 0 0 2px #fff inset; }
 html[data-tema="contraste"] .selo { color: #000; box-shadow: inset 0 0 0 2px #000; }
@@ -1273,8 +1286,8 @@ html[data-daltonismo="acromatopsia"] { filter: grayscale(1); }
   .treino-intro { gap: 14px; }
   .treino-pergunta { font-size: clamp(36px, 12vw, 50px); }
   .opcoes-treino { gap: 12px; }
-  .opcao-treino { min-height: 190px; padding: 12px; font-size: 18px; }
-  .opcao-treino img { max-height: 130px; }
+  .opcao-treino { min-height: 158px; padding: 10px; font-size: 17px; }
+  .opcao-treino img { max-height: 112px; }
   .segmentos-daltonismo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

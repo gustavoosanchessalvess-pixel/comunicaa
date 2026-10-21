@@ -90,8 +90,8 @@ A migração `supabase/pending/20261001000005_conta_infantil_unica.sql` não foi
 | `prancha.js` | Montar frase, falar, fila e sincronização | `escolher`, `salvarFrase`, `sincronizarPendentes`. |
 | `crianca.js` | Pastas e paginação de figuras grandes | `montarPastas`, `desenhar`, `ligarCadeado`. |
 | `tabelas.js` | Mostrar categorias e suas cores | `corDaCategoria`, `preencher`. |
-| `treinos.js` | Pergunta com duas figuras e resposta | `montarMissao`, `responder`. |
-| `perfil.js` | Dados, rascunho, foto e chave local das métricas | `ligarPerfil`, `reduzirImagem`, `ligarChave`. |
+| `treinos.js` | Embaralhar 19 pastas práticas, evitar respostas recentes, perguntar com duas figuras e dar retorno sem punição | `proximoGrupo`, `montarMissao`, `responder`. |
+| `perfil.js` | Dados, rascunho, foto, cópia do contato de suporte e chave local das métricas | `ligarPerfil`, `ligarSuporte`, `reduzirImagem`, `ligarChave`. |
 | `dicionario.js` | Indicadores, histórico e exportação | `indicadores`, `desenharTudo`, `apagarFrase`, `exportarCSV`. |
 | `graficos.js` | Gráficos SVG sem biblioteca externa | `quadro`, `topoDaEscala`. |
 | `login.js`, `cadastro.js` | Formulários de entrada | `avisar`, `ocupado`, `iniciar`. |
@@ -104,7 +104,8 @@ A migração `supabase/pending/20261001000005_conta_infantil_unica.sql` não foi
 - O seletor de voz abre com seta, navega com setas/Home/End e fecha com Escape.
 - Botões principais na paleta padrão têm contraste calculado de pelo menos 7:1 para texto branco. Isso não certifica os demais elementos nem os modos com filtro.
 - Toda figura possui legenda; a borda colorida é uma pista adicional. Texto maior e redução de movimento estão disponíveis.
-- O [VLibras oficial](https://www.vlibras.gov.br/doc/widget/installation/webpageintegration.html) é carregado pelo script do governo em todas as páginas. O app não desenha um ícone próprio.
+- O [VLibras oficial](https://www.vlibras.gov.br/doc/widget/installation/webpageintegration.html) é carregado pelo script do governo em todas as páginas. O app não desenha um ícone próprio. `vercel.json` permite também os arquivos que o serviço redireciona para `cdn.jsdelivr.net`.
+- A leitura opcional em `acessibilidade.js` anuncia o nome e o estado dos controles no foco e no toque. Para campos de entrada, anuncia o rótulo, sem ler o valor digitado.
 - Os modos de daltonismo mudam a paleta e filtram a página inteira, incluindo logo, imagens, figuras e gráficos. Isso é uma preferência visual, não uma correção clínica nem uma simulação validada.
 - A [WCAG 2.2](https://www.w3.org/TR/WCAG22/) exige atender A, AA e AAA em páginas completas para declarar AAA. Falta validação manual com leitores de tela, navegação por teclado em todos os fluxos, zoom, áudio e pessoas usuárias. Não declare conformidade AAA na apresentação.
 

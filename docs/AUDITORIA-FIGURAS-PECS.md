@@ -1,25 +1,27 @@
-# Auditoria das figuras PECS
+# Auditoria das figuras de comunicação — 20/10/2026
 
-Data da verificação: 20 de outubro de 2026
+O catálogo contém 1.103 PNG. A maioria permanece com 256 × 256 pixels, resolução da fonte acadêmica fornecida. Dez arquivos ligados a nove conceitos citados por Gustavo foram refeitos em 1254 × 1254 pixels, preservando o nome do arquivo e as referências existentes no banco. Não houve alteração dos dados das pessoas.
 
-## Resultado
+| Conceito | Arquivo em `public/assets/pcs/` |
+|---|---|
+| Ler | `pcs-p19-11.png` |
+| Descansar | `pcs-p11-07.png` |
+| Você | `pcs-p01-11.png`, `pcs-p15-03.png` |
+| Quero | `pcs-p01-12.png` |
+| TV | `pcs-p19-20.png` |
+| Pintar | `pcs-p19-15.png` |
+| Quarto | `pcs-p26-03.png` |
+| Sair | `pcs-p17-21.png` |
+| Música | `pcs-p39-09.png` |
 
-- O catálogo contém 1.103 arquivos PNG.
-- Todos os arquivos têm exatamente 256 por 256 pixels.
-- Não há arquivo abaixo de 256 pixels em qualquer dimensão.
-- A regra que forçava `-webkit-optimize-contrast` foi removida; a interpolação normal do navegador reduz bordas serrilhadas ao redimensionar. A grade não amplia a imagem além de sua fonte de 256 pixels.
-- O atributo `object-fit: contain` preserva toda a figura, sem corte.
+## Como foram feitas
 
-## Limite técnico
+Modo: edição de imagem com ImageGen, usando cada PNG original como referência visual. O pedido para cada geração foi refazer o mesmo conceito e gesto, em pictograma simples, com fundo branco, contorno nítido, sem texto e com aparência compatível com as figuras existentes. As saídas aprovadas foram copiadas para os caminhos da tabela. Os originais anteriores estão em `backups/pcs-original-2026-10-20/`, fora do pacote de distribuição; o histórico Git também permite restaurá-los.
 
-Aumentar um PNG de 256 para 512 pixels por interpolação cria mais pixels, mas não cria detalhes reais. Por isso esta versão preserva a fonte acadêmica e impede ampliação visual indevida. Para uma melhoria real de definição, a equipe precisa obter arquivos originais licenciados em resolução maior junto à fonte das figuras e substituir os PNGs mantendo os mesmos nomes.
+Os arquivos novos foram abertos pelo Pillow e medidos em 1254 × 1254 pixels. A ilustração gerada é uma interpretação do pictograma anterior; cabe à equipe e às pessoas usuárias confirmar se cada figura comunica o conceito esperado. Não se declara equivalência clínica com a fonte original.
 
-## Regra de uma palavra
+As outras 1.093 imagens continuam com a resolução recebida. `object-fit: contain` evita cortes, mas não cria detalhes. Se mais figuras forem substituídas, mantenha os nomes, confira a correspondência com a palavra do banco e documente origem/licença ou geração.
 
-`catalogo.js` cria um campo visual chamado `rotulo`, sempre com uma palavra. O texto original do banco continua disponível para fala, busca e histórico. Exemplo: o cartão mostra `Ajuda`, mas a voz pode dizer `Me ajuda`. Essa separação reduz a carga visual sem perder a naturalidade da comunicação oral.
+## Texto dos cartões
 
-## Verificação desta revisão
-
-Todos os 1.103 PNG abriram no Pillow e mantêm 256 × 256 pixels. Não houve substituição por imagens externas ou criação de detalhes artificiais. A nitidez percebida ainda precisa ser conferida nas telas reais e, quando necessário, com os originais licenciados.
-
-Os originais locais em `backups/pcs-original` e `_original_zip` também têm 256 × 256 pixels; eles não oferecem definição maior. Foi localizada uma [versão do flipbook na ARASAAC](https://arasaac.org/materials/en/4528), mas ela usa pictogramas e [licença próprios](https://arasaac.org/terms-of-use). Misturar automaticamente esses desenhos ao catálogo PCS atual mudaria a identidade visual, exigiria correspondência figura a figura e revisão da atribuição. Por isso nenhum arquivo foi substituído sem essa curadoria.
+`catalogo.js` mostra um `rotulo` curto sem alterar o texto original do banco usado pela fala e pela busca. Exemplo: o cartão mostra **Ajuda**, enquanto a voz pode pronunciar **Me ajuda**.
