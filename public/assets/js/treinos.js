@@ -1,4 +1,11 @@
 // treinos.js · jogo opcional de duas figuras, sem pontuação ou punição.
+// ---------------------------------------------------------------------
+// COMO O JOGO FUNCIONA (parábola das "duas portas")
+// A cada rodada o jogo mostra o NOME de uma figura (e fala em voz alta) e abre duas portas: atrás de uma está a figura
+// certa, atrás da outra uma figura diferente da MESMA pasta. A criança toca numa porta. Se errou, ouve "Tente outra vez";
+// se acertou, ganha confete. Não existe placar, relógio nem castigo: é treino, não prova.
+// Para a criança não decorar a ordem, as pastas são sorteadas como um BARALHO: todas saem uma vez antes de qualquer repetir.
+// ---------------------------------------------------------------------
 'use strict';
 
 (function () {
@@ -12,9 +19,13 @@
     'Entretenimento', 'Animais domésticos', 'Roupas', 'Corpo', 'Transportes',
     'Espaços escolares',
   ]);
+  // MEMÓRIA do jogo: o catálogo inteiro, os grupos (pastas) que servem para treinar, o baralho de pastas ainda não sorteadas,
+  // as últimas figuras usadas (para não repetir) e qual é a figura certa desta rodada.
   let catalogo; let grupos = []; let baralho = []; let recentes = [];
   let ultimaCategoria = ''; let correta; let acertou = false;
 
+  // PORTEIRO: confere o login e monta a moldura. Passamos 'tabelas' para a aba Tabelas continuar acesa no menu, já que o treino é um
+  // "quarto anexo" dessa sala. Depois separamos as pastas válidas e abrimos a primeira rodada.
   CAA.iniciarPaginaInterna('tabelas', async () => {
     catalogo = await CAA.catalogo.carregar();
     // Cada grupo é uma pasta temática. O baralho percorre todas antes de repetir.
@@ -31,6 +42,8 @@
     montarMissao();
   });
 
+  // EMBARALHAR (método Fisher-Yates): é como sacudir um baralho de verdade. Do fim para o começo, troca cada carta com outra
+  // sorteada entre as que ainda não foram fixadas. Trabalha numa CÓPIA, então a lista original fica intacta.
   function embaralhar(itens) {
     const copia = [...itens];
     for (let i = copia.length - 1; i > 0; i -= 1) {
@@ -40,6 +53,8 @@
     return copia;
   }
 
+  // Tira a próxima pasta do baralho. Quando o baralho acaba, embaralha de novo, mas cuida para a mesma pasta não aparecer duas vezes seguidas
+  // (como não tirar a mesma carta duas vezes na jogada de virada).
   function proximoGrupo() {
     if (!baralho.length) {
       baralho = embaralhar(grupos);
@@ -52,6 +67,8 @@
     return grupo;
   }
 
+  // MONTA UMA RODADA: escolhe a pasta, sorteia a figura certa (fora das 12 últimas), sorteia UMA errada diferente (nem a imagem nem o nome podem ser iguais)
+  // e desenha as duas opções embaralhadas. Se não houver figuras suficientes, mostra um convite em vez de travar.
   function montarMissao() {
     acertou = false;
     $('treino-feedback').textContent = '';
@@ -84,18 +101,23 @@
       const botao = CAA.el('button', 'opcao-treino cl-' + palavra.classe);
       botao.type = 'button'; botao.setAttribute('aria-label', 'Figura ' + palavra.rotulo);
       const imagem = document.createElement('img');
-      imagem.src = palavra.imagem; imagem.alt = ''; imagem.width = 256; imagem.height = 256;
+      CAA.catalogo.aplicarImagem(imagem, palavra); imagem.alt = ''; imagem.width = 256; imagem.height = 256;
       botao.append(imagem, CAA.el('strong', '', palavra.rotulo));
       botao.addEventListener('click', () => responder(palavra, botao)); lista.append(botao);
     });
   }
+  // Botão do alto-falante: lê o nome da figura certa em voz alta.
   function falarPergunta() { if (correta) CAA.voz.falar(correta.rotulo); }
+  // A CRIANÇA TOCOU numa porta. Errou: a figura balança (classe 'errou'), aparece o texto de incentivo e a voz diz "Tente outra vez".
+  // Acertou: marca em verde, comemora e, 1,5 s depois, começa outra rodada. 'acertou' trava novos toques durante a comemoração.
   function responder(palavra, botao) {
     if (acertou) return;
     botao.classList.add('revelada');
     if (palavra.id !== correta.id) { botao.classList.remove('errou'); void botao.offsetWidth; botao.classList.add('errou'); $('treino-feedback').textContent = 'Esta figura é ' + palavra.rotulo + '. Tente outra vez.'; CAA.voz.falar('Tente outra vez.'); return; }
     acertou = true; botao.classList.add('acertou'); $('treino-feedback').textContent = 'Muito bem! Você encontrou ' + correta.rotulo + '.'; CAA.voz.falar('Muito bem!'); comemorar(); setTimeout(montarMissao, 1550);
   }
+  // CHUVA DE CONFETE: cria um cartão "Você acertou!" e 24 pedacinhos coloridos que saem do centro em círculo
+  // (seno e cosseno espalham cada pedaço no seu ângulo). Em 1,6 s tudo se apaga sozinho, como fogos de artifício.
   function comemorar() {
     const festa = CAA.el('div', 'festa'); festa.setAttribute('role', 'status');
     const cartao = CAA.el('div', 'festa-cartao'); cartao.append(CAA.el('i', 'bi bi-star-fill estrela'), CAA.el('strong', '', 'Você acertou!'), CAA.el('span', '', 'Muito bem!'));

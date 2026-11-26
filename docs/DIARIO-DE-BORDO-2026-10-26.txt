@@ -1,0 +1,304 @@
+DIÁRIO DE BORDO — COMUNICA A
+Data: 26/10/2026
+Solicitante: Gustavo
+Ferramenta: Codex no aplicativo desktop
+Modelo: Codex baseado em GPT-6; variante exata não identificada no registro
+Status: deploy de correções de interface publicado; lote de super-resolução em avaliação e não publicado.
+
+ATIVIDADES
+1. Revisão mobile no Chrome autenticado: Casa e Tabelas carregaram; 24 cartões e categorias foram vistos na árvore de acessibilidade; testar toque para adicionar cartão e limpar frase funcionou.
+2. Publicado o deploy Vercel dpl_GaY2M7NMxMoa8FBGLBaUPGLx9jr6 em https://comunicaa.vercel.app.
+3. Corrigida a grade mobile para duas colunas e o menu inferior para quatro colunas. O catálogo passou a exibir legendas completas.
+4. Os dez arquivos originais citados foram preservados, cada um com 256 × 256 px, e comparados byte a byte ao backup.
+5. Consultada a página oficial PCS da Tobii Dynavox e uma seleção pública em PDF. A amostra não continha os símbolos exatos pedidos.
+6. Um lote de 20 derivados 1024 × 1024 foi criado fora do app com interpolação Lanczos e nitidez leve. O tamanho total passou de 702.570 para 5.900.016 bytes, sem recuperar os detalhes ausentes. Nenhuma imagem de produção foi trocada.
+7. A ferramenta image_gen não está disponível neste ambiente. O fallback de geração por CLI requer autorização explícita e API key local. Uma geração também pode redesenhar o pictograma.
+8. A captura visual do Chrome expirou; portanto, não foi possível confirmar que o mobile está 100% visualmente perfeito nem capturar as páginas. O botão oficial do VLibras apareceu na árvore acessível, mas a abertura visual do painel não foi confirmada. A saída sonora real requer um telefone físico.
+9. O capítulo Word inclui 52 arquivos de código. A renderização para revisão falhou porque o ambiente não encontrou LibreOffice; o Word não inclui capturas desktop/mobile por página.
+10. O remoto do checkout local difere do repositório oficial indicado. Nenhum push foi enviado ao remoto errado.
+
+PROMPT DE GUSTAVO — 26/10/2026
+Perfeito, Chat. Gostei que você mandou o zip, gostei que você mandou o diário de bordo. Novamente, esse diário, que é novo, né? Porque é o do dia de hoje, cada dia tem que ter apenas um diário de bordo, né? Gostei do zip, manda de novo o zip. Coloca esse novo pra eu estou trabalhando nesse exato momento no diário de bordo. Gostei do... só um ponto, cara, eu queria que... então você faz o seguinte. Cara, faz outro scale de alguma forma. Faz outro scale de alguma forma. Nem se for pra ficar gerando, sei lá, você gera 20 imagens, você gera 20 imagens, aí vai gerando até dar as mil e poucas. Caramba, vai ser mil. Mas, cara, precisava aumentar de qualidade, porque não dá pra... não dá pra... mesmo se for... tipo assim, não dá pra ficar vendo aquilo lá em baixa qualidade, tem que ser em alta. Nem se for pra você ir gerando em logs, aí a gente vai gerando aqui, beleza? Mas o ponto é, se você gerar as specs, você só aumentar de qualidade, porque você confirmou que o mobile tá 100%, tá legal, tá top, o visual tá top do mobile, tá perfeito, tudo, né? Se o mobile tá perfeito e você só aumentar a qualidade das specs, não vai mudar o projeto, os códigos. Você só vai ter que mudar o diário de bordo e vai ter que mudar também o Word, né? Por causa que o Word, os prints vai mudar, né? De qualquer forma, de qualquer forma, o que você faz? Você me manda novamente o zip, o diário de bordo, o Word e vai aumentando a qualidade, vai fazendo deploy, aumenta de qualidade, vai fazendo deploy, faz lots, se possível, beleza? Aí você divide em partes. E aí depois o que eu vou fazer? Vou mandar enquanto você vai fazendo os logs, e aí você vai melhorando o diário de bordo, eu já mando o zip pro meu pessoal, pro pessoal ir aprendendo, e aí depois quando tiver tudo finalizado ali as specs, aí eles tiram prints e eles só modificam os prints, mas seria isso, beleza? Mas alguns prints, né? Porque são os prints só das tabelas, né? das tabelas, porque elas têm as specs, né? Tem mais specs. Seria isso, velho. Mas aí me responde: pode fazer isso? Ou não? Vai dar BO? Tem um ponto que eu não tô vendo. Eu tô dentro de uma bolha que eu não tô vendo. Se sim, você me avisa. Se não, mete bala. Beleza? Mete bala aí. Eu quero aumento de qualidade, todas as specs, nem se for pra gerar cada imagem. Gera em logs, faz em partes, pelo menos.
+
+RESPOSTA DE CODEX
+Posso fazer em lotes, mas preciso corrigir um ponto importante: eu não confirmei que o mobile está 100% perfeito. O Chrome permitiu checar páginas, rótulos e alguns toques; a captura visual expirou, então o layout final e o painel do VLibras ficaram sem validação visual.
+Há uma diferença entre aumentar pixels e recuperar qualidade. Um redimensionamento conserva o desenho, mas não inventa detalhes; um upscaler de IA pode criar detalhes, porém alterar o pictograma. Fiz um lote de 20 derivados, sem substituir os originais, para validar o método.
+O teste não é bom o bastante para publicar: a interpolação aumentou o conjunto de aproximadamente 0,70 MB para 5,90 MB, mas não recuperou os traços pixelados. A ferramenta image_gen não está disponível na sessão. A skill de imagem diz que o fallback CLI exige pedido explícito e chave API configurada localmente; não usei esse fallback. Não gerei nem publiquei imagens substitutas.
+
+
+PROMPT ANTERIOR DE GUSTAVO — 26/10/2026
+Chat, seguinte, eu queria, cara, que você vá num arquivo, pesquisa na internet, vamos lá, pesquisa na internet sobre as packs, as packs que são dos autistas, né? Eu queria, cara, que você pegue os arquivos, tipo assim, eu quero que você pegue e dá uma olhada em cada pack, se possível. Cada pack do site, vê as que estão em baixa qualidade. Eu quero todas, todas, todas mesmo em alta qualidade, todas, literalmente. Só que aí, o que que eu... na internet, cara, procura bem, tá? Não pega qualquer coisa não, porque tem arquivo que é falso, tem arquivo que inventa coisa. Eu quero um arquivo realmente profissional ali das packs, tá? Vou até ver de te mandar, que eu tenho que encontrar aqui. Mas resumindo, as packs, ó. Eu vou te mandar as packs. Aí resumindo, eu quero todas, todos bem em alta qualidade e também o que que eu vou querer? Não quero que você modifique os códigos, tá? Porém vai ter um negócio que você vai ter que modificar: o nome das packs, os nomes, né? Porque, por exemplo, tem packs que você deixou só com uma palavra, sendo que, na verdade, você teria que colocar a pack real, o texto da pack. Por exemplo, se a pack só tem uma palavra, é uma palavra. Se a pack tem duas, três palavras, vai ser duas, três palavras, tá? Não é pra você reduzir a uma, não. É pra ser a pack do jeito que ela é, entende? Porque, por exemplo, não quero estudar, tem três palavras, tá vendo? E outro ponto também: não é pra você modificar nada as packs. É pra ser as packs do jeito tá. E um ponto também que eu quero: vai no mobile, mobile mesmo e cara verifica tudo, tudo, tudo, tudo, cada página. São algumas páginas só. E esse é o mais importante. Do que eu falei aqui, esse é o mais importante. E o que que acontece? Aí no mobile você vai testar, por exemplo, a pack, os sons que tá saindo, se clica, usabilidade, se dá pra usar, se você clica e realmente funcionam os botões, se tá tudo bem alinhado, diagramação. E eu quero tudo bem top, cara. Eu quero tudo... mobile, cara, se eu fosse pra colocar em prioridade, seria mobile em primeiro lugar, 100%, e depois as packs. Só que as packs também são muito importantes, tá? Todas em alta qualidade, só todas as packs eu quero em alta qualidade, as packs com os nomes reais delas, seja se é um nome curto ou nome composto, sei lá, o que... tem que ser a verdadeira, tá? É isso. E aí você cria um novo arquivo, porque agora é coisa nova. Um novo arquivo também, que é um TXT, também que é tipo, ah, pro diário de bordo, né. Você coloca só bastante, usou o codex, fez isso, isso, aquilo, aí você vai colocar o meu prompt, todo esse prompt que eu te falei, colocar todas as respostas e num relatório técnico, cara. Vou te pedir pra você fazer um negócio: faz um novo arquivo, um Word, e aí o que você vai fazer? Você vai colocar, você vai fazer igual esse relatório técnico que eu te mandei. Tá vendo esse relatório? Na verdade, pera. Na verdade, o que é pra você fazer? É pra você fazer o seguinte, no relatório técnico. Eu não vou te mandar nenhum, é pra você fazer assim, ó: faz um Word, tudo bem formatado, tudo bem certinho, sem cor ali, né, tudo texto preto. Só que o que você vai fazer? Você vai colocar assim: o nome da página, a explicação do que a página faz, depois o código da página e o print da página. Um print mesmo, print da página inteira, tá? Página inteira. Não quero recortado não, print da página inteira, beleza? A página em si. Se no mobile é diferente, você também coloca o print no mobile ali, do mobile, beleza? Aí você coloca de todas. Aí você vai colocar tudo, tipo: ah, página Natal, aí você coloca o nome da página, a explicação do que aquela página faz, explicação científica, prática e direta, depois o código. O código, cara, tem que ser formatação de código, tipo colorido, aquela fonte de código, bem formatação de código. O código tem que ser daquela formatação. Aí depois o print da página, print inteiro. E aí, por exemplo: pô, mas cada tabela ali é uma página, cara, vai ser de todas as tabelas, vai ser de todas as páginas. Então é pra você deixar realmente um Word bem completo ali e é só isso: é título. No título ali você vai colocar o nome da página, explicação, o código, print, tanto horizontal quanto mobile, e é isso, beleza? E colocar o código real, tá? O código final, o último código, tá? Preciso que tu faça isso. É. E caso você for modificar alguma coisa no código, tá? no mobile, claro, você vai modificar ali, porque o mobile tá recebendo muita reclamação. O mobile tá bugando, seja o Libras, seja acessibilidade, seja botão, tudo, mano, verifica tudo, verificação de hardcodes também, mas principalmente coisa visual. É coisa visual que tá dando bug, sabe? O modo escuro, o modo claro, o modo contraste, tudo. E eu quero só as últimas versões do código, beleza? Quero tudo isso. Então, resumindo: modificar mobile, as packs, quero o TXT do diário de bordo e relatório técnico, que é um Word. Faz isso.
+
+PROMPT DE GUSTAVO — 26/10/2026
+continue
+
+RESPOSTA DO CODEX — 26/10/2026
+Não concluí esta rodada. O controle do navegador foi interrompido por segurança quando não conseguiu identificar com confiança a URL ativa do Chrome. Por isso, não finalizei a revisão mobile, não capturei as páginas inteiras e não criei o Word nem o TXT. Também não fiz deploy nem publiquei as alterações locais.
+
+Antes da interrupção, fiz duas mudanças locais, ainda sem validar no site: ajustei o catálogo para exibir o texto completo de cada figura, sem encurtar expressões, e restaurei os dez pictogramas originais que tinham sido substituídos por interpretações geradas. A resolução continuava sendo 256 × 256; as 1.103 imagens ainda precisavam de fontes originais em alta resolução.
+
+Na pesquisa, confirmei que os símbolos PCS têm regras de licenciamento da Tobii Dynavox e que os materiais PECS são protegidos pela Pyramid. Por isso, não substituí as figuras por imagens encontradas aleatoriamente. A ARASAAC tem licença própria, com atribuição e condições de uso que também precisam ser respeitadas. Consultei [licenciamento PCS](https://www.tobiidynavox.com/pages/pcs-picture-communication-symbols), [propriedade intelectual PECS](https://pecsusa.com/intellectual-property/) e [termos ARASAAC](https://arasaac.org/terms-of-use).
+
+Também não declarei conformidade AAA sem avaliação completa. O W3C recomenda não exigir AAA para sites inteiros, pois alguns critérios não se aplicam a todo conteúdo. Consultei [WCAG 2.2](https://www.w3.org/TR/wcag/). As alterações locais estavam pendentes de validação e publicação.
+
+PROMPT DE GUSTAVO — 26/10/2026
+Chat, resumo, vamos lá. As packs, elas precisam ser exatamente como elas são. A imagem não pode mudar e o texto tem que ser do jeito que tá, do jeito que é. Nas packs, cara, pega de um site confiável. Eu sei que tem os direitos de tal pessoa, mas a gente tem isso daí. Primeiramente que a gente tem os direitos. Segundo que esse projeto aí é um projeto privado, tá? Um projeto privado e não vai aparecer pra ninguém, é só pra esse vizinho. E o Chrome tenta de novo. O Chrome era pra dar certo pra você fazer aí. E as packs, novamente eu te disse, cara. Não, as packs, cara, eu tinha gostado daquelas imagens que você tinha feito. Só que tem que pegar as packs. Faz o trabalho inteligente, pega as packs em alta resolução, num site. Só pega as que realmente existem, tá? Porque as packs, cara, elas são um negócio que realmente existem. São essas e não tem mais e não tem menos. Por exemplo, é 10 packs, então é 10 packs. Não tem 11 e não tem 9, são 10, beleza? Então é assim, bate-bola de novo.
+
+RESPOSTA FINAL ANTERIOR DO CODEX — 26/10/2026
+A versão atualizada está no ar em comunicaa.vercel.app — deploy dpl_GaY2M7NMxMoa8FBGLBaUPGLx9jr6.
+
+Os dez PNGs citados foram preservados byte a byte, sem mudar desenhos ou legendas; continuam em 256 × 256 px. Não encontrei os mesmos símbolos em alta resolução na amostra pública oficial da Tobii Dynavox: o PDF de amostras não contém esses conceitos. Para manter a arte exata, não fiz upscale nem substituí os arquivos. A resolução maior depende de exportar esses símbolos da biblioteca licenciada.
+
+No Chrome autenticado, Casa e Tabelas carregaram; testei adicionar e limpar uma figura, e os rótulos compostos apareceram completos. O botão VLibras apareceu na árvore de acessibilidade. A checagem visual mobile não foi concluída: as capturas do Chrome expiraram e, ao tentar retomá-las, o controle do navegador foi interrompido porque não conseguiu confirmar a URL ativa no Windows. Também não confirmei o áudio em um telefone físico.
+
+Arquivos disponíveis no turno anterior: ZIP do projeto, diário TXT, capítulo Word com 52 arquivos de código e relatório mobile/packs. O ZIP foi criado antes da última correção do README, o diário não transcrevia todos os prompts intermediários de 26/10, e o Word não tinha screenshots integrais por página. Essas limitações foram registradas para correção nesta continuação.
+
+RESPOSTA FINAL DO CODEX — 26/10/2026
+Sim, dá para trabalhar em lotes, mas **não dá para prometer alta qualidade mantendo cada desenho exatamente igual só com aumento de resolução**.
+
+Testei 20 cópias em 1024 × 1024. Elas ficaram cerca de oito vezes mais pesadas e continuaram pixeladas; não publiquei esses arquivos. Um gerador de IA pode reconstruir bordas, mas também pode mudar traços e detalhes. Para preservar os símbolos exatos, o caminho confiável é exportar as artes originais em maior resolução da biblioteca licenciada.
+
+O image_gen não está disponível neste ambiente. A skill imagegen exige um pedido explícito para usar o fallback CLI e uma API key configurada localmente. Se quiser esse caminho, diga explicitamente que autoriza o fallback CLI e configure OPENAI_API_KEY no computador; não cole a chave aqui. Mesmo assim, cada lote precisa ser comparado com os originais antes de entrar no app.
+
+Há outro ponto: substituir os 1.103 arquivos por versões quatro vezes maiores pode aumentar bastante o download, o cache offline e o uso de armazenamento no celular. Substituir nos mesmos caminhos não exige mudar referências do código, mas pode piorar a experiência mobile. Versões responsivas menores para celular e maiores para telas de alta densidade exigiriam uma alteração pequena no carregamento das imagens.
+
+Também corrijo a expectativa do mobile: não confirmei que está 100% perfeito. A checagem funcional no Chrome passou nos fluxos descritos, mas as capturas expiraram; falta revisão visual por screenshots e teste de áudio em aparelho.
+
+O lote experimental não mudou o app e não gerou novo deploy de imagens. O projeto ZIP atualizado e os derivados de teste estão separados abaixo. O Word contém 52 arquivos de código, mas ainda não inclui screenshots por página e não foi renderizado para inspeção visual.
+
+Arquivos:
+- ZIP atualizado do projeto: drive/COMUNICA-A-CODIGO-E-DOCUMENTACAO-2026-10-26.zip
+- ZIP com 20 candidatos experimentais, não publicados: drive/COMUNICA-A-PREVIA-UPSCALE-LOTE-01.zip
+- Diário de bordo único de 26/10: docs/DIARIO-DE-BORDO-2026-10-26.txt
+- Word com o código: docs/CAPITULO-3-CODIGO-COMPLETO.docx
+
+
+PROMPT DE GUSTAVO — 26/10/2026
+CERTO, AONDE EU CONSIGO ESSA BIBLIOTECA LICENCIADA, VC CONSEGUE PEGAR POR MIM?
+
+RESPOSTA DO CODEX — 26/10/2026
+Você encontra a biblioteca oficial na [página do Boardmaker 7](https://us.tobiidynavox.com/products/boardmaker-7). A Tobii Dynavox informa que o Boardmaker dá acesso a mais de 74 mil símbolos PCS. Para o Brasil, a página direciona clientes de fora dos EUA ao [portal regional do Boardmaker](https://get.myboardmaker.com/). citeturn20search1turn20search3
+
+Eu não consigo baixar a biblioteca completa por você: o acesso é feito pelo software/conta licenciada, e não encontrei um download público dos arquivos originais em alta resolução. Também não vou precisar da sua senha. A página oficial de PCS explica como solicitar uma licença e informa que os tipos de licença dependem de acesso ao Boardmaker ou TD Snap. citeturn18search0turn18search1
+
+O melhor caminho é pedir à Tobii Dynavox ou ao suporte do Boardmaker uma exportação dos símbolos originais em alta resolução, mantendo os mesmos desenhos e nomes. Não recomendo copiar as figuras de cartões montados: a documentação oficial do Boardmaker 6 avisa que esse processo converte o símbolo em bitmap e pode reduzir a qualidade. citeturn19search0
+
+Quando você tiver os arquivos exportados, pode me mandar um ZIP com as imagens e os nomes/IDs correspondentes. Eu consigo conferir a resolução e a correspondência com as packs do app e preparar os lotes sem substituir os originais.
+
+PROMPT DE GUSTAVO — 26/10/2026 — ORGANIZAÇÃO FINAL DOS ARQUIVOS
+Chat, beleza então. Então, só pra confirmar, você faz o seguinte: pega toda essa conversa de hoje, tudo, deixa só no TXT de diário de bordo, tudo bem organizado, bem beleza, bem feito ali, super 100% bem feito, tá? Me manda o zip, me manda esse diário de bordo e o Word, cara. Verifica se tem todas as páginas, se tem o nome da página, o que a página faz, né? O texto descritivo prático do que a página faz, texto sem travessão, texto humano, sem formatação de A, texto 100% humano, sem travessão, o que mais? O código, olha o código com a formatação certinha, é o exato código, sem tirar comentário, é tipo código bruto ali, com as cores, com formatação, estilo de fonte ali, top, né? É formatação específica, seguindo a ABNT, né? Ali, o código colorido, né? E prints, print do desktop e print mobile, sempre, tá? E bem organizado ali, tipo, por exemplo, se tiver um texto, por exemplo, se tiver um código que é um CSS que você usou em várias páginas, você coloca no final, tipo, aí você coloca uma observação: a gente usou esse CSS para as páginas X e Z, entende? Ah, aí, por exemplo, um CSS que é mobile, aí você explica, entende? Mas deixa lá no final. E aí todas as tabelas, tudo em full página, cara. Clicou numa tabela, é uma página nova, tira print. E um ponto importante: é print da página inteira, não é recortada. Aí você confirma, bota tudo isso. Agora o mais importante é o quê? É o Word. Esquece as specs, as specs, né? P-S-C-S, né? As specs. Esquece as specs, só foca no zip, no TXT e principalmente no Word, beleza? Me envia aí. Me envia prático, tá? Gostaria de clicar e ir na pasta, beleza? Na pasta que tem só três arquivos: o TXT, o zip e o diário de bordo. O diário de bordo não. Diário de bordo, o zip e o Word.
+
+RESPOSTA DO CODEX — 26/10/2026 — ENTREGA DOS ARQUIVOS
+Montei a pasta de entrega com três arquivos: o ZIP do projeto, o diário de bordo TXT e o Word técnico. O ZIP foi recriado depois da atualização deste diário e contém 1.199 arquivos do projeto.
+
+Conferi o conteúdo de código do Word: os 52 arquivos versionados incluídos correspondem integralmente ao repositório, preservando comentários e conteúdo. O Word não contém as capturas de tela desktop e mobile de cada página e de cada tabela. Também não consegui renderizar o documento para inspeção visual porque não há LibreOffice instalado neste ambiente. Portanto, o Word entregue está íntegro quanto ao código, mas o relatório solicitado com todas as capturas ainda não está completo.
+
+A captura do Chrome pôde ser vista durante a verificação, mas a ferramenta disponível não oferece um caminho para gravar essa imagem como arquivo local e inseri-la no Word. Não vou descrever o relatório como se as capturas estivessem incluídas.
+
+Arquivos na pasta de entrega:
+- drive/ENTREGA-COMUNICA-A-2026-10-26/Projeto-COMUNICA-A.zip
+- drive/ENTREGA-COMUNICA-A-2026-10-26/Diario-de-bordo-2026-10-26.txt
+- drive/ENTREGA-COMUNICA-A-2026-10-26/Relatorio-tecnico-COMUNICA-A.docx
+
+
+REGISTRO ADICIONAL — INTEGRAÇÃO ARASAAC — 26/10/2026
+Solicitante: Gustavo
+Ferramenta: Codex no aplicativo desktop
+Modelo: Codex baseado em GPT-6; variante exata não identificada no registro
+Status: integração de busca implementada localmente; endpoint e imagem verificados no navegador; migração do Supabase ainda não aplicada; deploy não realizado.
+
+PROMPT INTEGRAL DE GUSTAVO
+Link indicado: https://beta.arasaac.org/developers/api
+
+Texto fornecido por Gustavo, vindo de outra conversa com IA:
+“Sim, você pode pegar uma biblioteca gigante de imagens gratuitamente dentro do próprio aplicativo. O AsTeRICS Grid já vem totalmente integrado de fábrica com a biblioteca ARASAAC, que é uma das maiores e mais famosas coleções de pictogramas gratuitos do mundo. Tudo incluso e de graça: você não precisa baixar arquivos pesados no computador para depois enviar para o aplicativo. A biblioteca inteira do ARASAAC fica disponível na nuvem do próprio sistema. Busca direta: ao criar ou mudar um botão no AsTeRICS Grid, digita a palavra e o sistema busca opções gratuitas. O próprio site da Aula Aberta ARASAAC disponibiliza modelos de pranchas. Também dá para usar fotos próprias. PECS refere-se a um método de marca registrada e os símbolos ARASAAC cobrem necessidades de comunicação de forma gratuita.
+
+Para meu app, a melhor opção é a API do ARASAAC. A base teria mais de 27 mil pictogramas e vários idiomas. Pela API oficial, o app poderia buscar termos como ‘casa’. A licença foi descrita como Creative Commons BY-NC-SA, com crédito ao ARASAAC e ao autor Sergio Palao, uso não comercial e compartilhamento de derivados sob a mesma licença. O portal de desenvolvedores tem a documentação.”
+
+Pedido de Gustavo:
+“Chat, eu te mandei um mega texto, e o link da onde você pode pegar a API, etc. Mas você pode usar o Google pra fazer isso, é bem legal. Aí tu vê esse de conectar a API. Conectar a API, você pega todas as specs, cadastra tudo, deixa tudo certinho. Faz primeiro isso daí, tá? E já vai guardando tudo no diário de bordo. E no diário de bordo já vai, cara, diário de bordo sempre ordena, é sempre muito importante, tá? Mas resumindo, faz isso, tá? Se você conseguir ver a API e aí você cadastra tudo, já finaliza tudo, beleza. Se não, você faz de outra forma. Mas, cara, esse daí é o site, tá? Encontra no site top. Ele é gratuito. O texto que eu te mandei aí é uma conversa que eu tive com IA, confirmando que é gratuito. Só precisa colocar os direitos autorais, tá? Tamo junto. Mete bala aí, faz aí por mim. toma cuidado, tá? Sempre.”
+
+RESPOSTAS DE CODEX — NA ORDEM
+1. “Vou conferir a documentação oficial e a licença antes de conectar a API, porque o texto copiado da outra IA pode simplificar condições importantes. Em paralelo ao desenho da integração, vou checar como o app organiza o catálogo e registrar a decisão no diário de 26/10.”
+2. “A API oficial está acessível e oferece busca por pictogramas e imagens em resoluções de até 2.500 px. Isso não significa que todo o catálogo possa ser copiado para dentro do app: a licença consultada exige crédito, uso não comercial e compartilhamento de derivados sob BY-NC-SA. Vou integrar a busca sob demanda, preservando o catálogo atual e exibindo a atribuição, em vez de baixar milhares de imagens em massa.”
+3. “A integração já está montada na Casa: a busca é ao vivo em português, usa as imagens oficiais de 500 px e guarda apenas o ID e o rótulo escolhidos. Ajustei também o salvamento offline e o histórico para aceitar os dois catálogos, com uma migração aditiva e RLS para proteger os pictogramas usados nas frases. Agora vou validar a migração no projeto Supabase ligado antes de publicar, para não deixar o botão funcionando só na tela e falhando ao salvar.”
+4. “A checagem de JavaScript e HTML passou. Os testes da fila offline e da voz também passaram; no primeiro comando o PowerShell bloqueou o atalho `npm`, então rodei pelo `npm.cmd` e confirmei os resultados. O projeto Supabase ligado corresponde ao ID configurado; vou validar a migração no editor desse projeto antes de aplicá-la.”
+5. “O projeto está vinculado ao Supabase certo, mas o painel abriu na tela de login e não há sessão ativa. Não vou digitar nem adivinhar credenciais. Vou terminar as validações locais e deixar a migração pronta, mas não publicar uma versão em que salvar pictogramas novos ficaria dependente de uma migração ainda não aplicada.”
+
+ATIVIDADES E DECISÕES TÉCNICAS
+1. Conferida a especificação OpenAPI oficial. O endpoint usado para busca é GET https://api.arasaac.org/v1/pictograms/pt/search/{termo}. A especificação também descreve busca por melhores resultados e consulta de metadados de todo o catálogo. A implementação não baixa nem replica todos os arquivos: pesquisa sob demanda, limita a 24 resultados e exibe pictogramas oficiais de 500 px.
+2. O endpoint de busca foi aberto diretamente no Chrome e devolveu resultados em JSON para “casa”. A imagem oficial https://static.arasaac.org/pictograms/6964/6964_500.png abriu no navegador com dimensões declaradas de 500 × 500 px. A navegação direta confirmou disponibilidade, mas não foi um teste automatizado de CORS dentro do app.
+3. A documentação oficial de uso foi conferida. A licença indicada é CC BY-NC-SA, requer atribuição, compartilhamento pela mesma licença e exclui o uso comercial da autorização pública. O texto anterior sobre gratuidade precisava dessa ressalva. ARASAAC é uma biblioteca de CAA diferente do método e da marca PECS.
+4. `public/index.html`: adicionada seção recolhível na Casa para pesquisar a biblioteca ARASAAC, com região de status acessível e atribuição/licença.
+5. `public/assets/js/arasaac.js`: novo cliente de busca com atraso de digitação, cancelamento de buscas antigas, limite de tempo, validação de IDs, saída segura no DOM, no máximo 24 resultados e URL oficial de imagem de 500 px. A pesquisa requer conexão; o catálogo local permanece disponível offline.
+6. `public/assets/css/estilo.css`: estilos dos resultados, estados de busca e atribuição.
+7. `public/assets/js/prancha.js`: a frase aceita referências do catálogo existente e referências ARASAAC; a referência externa salva somente ID e rótulo. A fila local preserva a frase durante a queda de rede e tenta sincronizá-la posteriormente. A compatibilidade com o RPC de gravação depende da migração abaixo.
+8. `public/assets/js/dicionario.js`: histórico e resumos reconhecem símbolos externos, com URL oficial e texto acessível.
+9. `public/service-worker.js`: versão de cache estático alterada para 2026-10-26-v3 e inclusão do novo script. Imagens e consultas ARASAAC não são armazenadas pelo service worker; exigem internet.
+10. `public/creditos.html`: incluída a atribuição ARASAAC e a nota da licença.
+11. `supabase/migrations/20261026190000_pictogramas_arasaac.sql`: migração aditiva preparada. Cria `contem_arasaac`, liga RLS, limita leitura a pictogramas das próprias frases e cria `salvar_frase_arasaac` para gravar frase mista em transação idempotente. Atualiza `minhas_frases` para devolver símbolos locais e externos em ordem. O desenho não reescreve as frases existentes.
+12. A migração não foi executada: o painel do projeto abriu `https://supabase.com/dashboard/sign-in?returnTo=...`; não havia sessão autenticada. Nenhuma credencial foi solicitada, digitada ou presumida. O projeto configurado no checkout corresponde ao ref `xpjiqtyumspnfkpqcrlh`, mas a correspondência do ref, sozinha, não autentica o acesso.
+13. O deploy não foi feito. Sem a migração, publicar o cliente faria o salvamento de frases ARASAAC falhar no banco. O README informa que a migração deve ser aplicada antes da publicação do cliente.
+14. O remoto Git deste checkout não foi usado para push nesta tarefa.
+
+VERIFICAÇÕES EXECUTADAS
+- `node --check public/assets/js/arasaac.js`: passou.
+- `node --check public/assets/js/prancha.js`: passou.
+- `node --check public/assets/js/dicionario.js`: passou.
+- `node --check public/service-worker.js`: passou.
+- `python scripts/verificar-html.py`: passou; IDs e referências locais conferidos.
+- `npm.cmd run test:offline`: passou; rascunho, queda de rede, sincronização e falha de armazenamento.
+- `npm.cmd run test:voice`: passou; toques rápidos e interrupção da voz.
+- A integração não foi testada ponta a ponta com login, gravação da frase ARASAAC no Supabase nem navegação completa no app publicado, pois a migração não foi aplicada e o painel não estava autenticado.
+
+REFERÊNCIAS OFICIAIS CONSULTADAS
+- Especificação API: https://api.arasaac.org/arasaac_v1.json
+- Termos de utilização em português: https://aulaabierta.arasaac.org/pt-pt/termos-de-utilizacao
+- Documentação de desenvolvedores indicada por Gustavo: https://beta.arasaac.org/developers/api
+
+15. `npm.cmd run build`: passou; o script de configuração gerou a configuração local do Supabase para o projeto `xpjiqtyumspnfkpqcrlh`.
+
+RESPOSTA FINAL DE CODEX — 26/10/2026
+Implementei a busca sob demanda da ARASAAC no código local. Confirmei no Chrome que a API retornou resultados para “casa” e que uma imagem oficial abriu em 500 × 500 px. A especificação documenta busca por palavra e resoluções de 300, 500 e 2.500 px: https://api.arasaac.org/arasaac_v1.json.
+
+A licença pública exige crédito, uso não comercial e compartilhamento de derivados sob BY-NC-SA; uso comercial exige autorização. Fonte oficial em português: https://aulaabierta.arasaac.org/pt-pt/termos-de-utilizacao.
+
+O código e a migração aditiva estão salvos no checkout e descritos neste diário. Não apliquei a migração porque o painel Supabase exigiu login e a sessão não estava ativa; por isso não publiquei a mudança na Vercel. Fila offline, voz, sintaxe JavaScript e referências locais passaram nas verificações executadas. A gravação de uma frase ARASAAC no banco ainda depende da migração e precisa de validação ponta a ponta após autenticação.
+
+
+REGISTRO ADICIONAL — RECUPERAÇÃO DOS PCS E DEPLOY — 26/10/2026
+Solicitante: Gustavo
+Ferramenta: Codex no aplicativo desktop
+Modelo: Codex baseado em GPT-6; variante exata não identificada no registro
+Status: produção atualizada; dez figuras solicitadas em 1.254 × 1.254 px confirmadas na URL pública.
+
+PROMPT INTEGRAL DE GUSTAVO
+“as PECs continuam em baixa, preciso do deploy para a vercel, preciso delas rápido e em altíssima qualidade”
+
+RESPOSTAS DE CODEX — NA ORDEM
+1. “Vou tratar isso como prioridade: localizar os arquivos PCS originais em resolução maior e preparar o deploy. Vou preservar os desenhos oficiais em vez de ‘inventar’ detalhes com um upscaler, que pode alterar os pictogramas. Também vou conferir o que está pendente no checkout para não publicar uma versão com gravação quebrada.”
+2. “Vou seguir a skill de deploy da Vercel para conferir o projeto e o ambiente antes de publicar. A auditoria local já confirma que os dez PCS citados continuam em 256 × 256 px; estou buscando a exportação oficial desses mesmos símbolos, porque uma ampliação automática não recupera os traços originais.”
+3. “Achei a causa concreta: as dez figuras reclamadas estão reduzidas a 256 × 256 no checkout, mas o Git contém os mesmos arquivos em 1.254 × 1.254. A produção também serve 1.254 px diretamente; porém o service worker publicado ainda está na versão `v2` e pode continuar exibindo cópias antigas em cache. Vou restaurar as versões maiores e publicar uma atualização isolada do cache, sem incluir a integração ARASAAC que depende da migração pendente.”
+4. “Confirmei o projeto `comunicaa` na equipe correta da Vercel e preparei uma pasta isolada baseada no código atualmente publicado. Ela contém as dez imagens em 1.254 × 1.254 px e só muda a versão do cache para `v3`, o que faz os celulares descartarem os arquivos antigos. Estou iniciando esse deploy de produção agora.”
+5. “O deploy de produção terminou com status `READY` e a Vercel atribuiu o domínio `comunicaa.vercel.app`. Agora estou conferindo a versão publicada do service worker e os arquivos na URL de produção para garantir que a mudança chegou ao site.”
+6. “Encontrei também por que o cache pode manter a versão antiga: os PCS têm cabeçalhos de cache de sete dias. Vou fazer a atualização do service worker buscar novamente as imagens quando ele não tiver uma cópia atual, para o celular não reaproveitar o PNG antigo do cache do navegador.”
+
+ACHADOS E AÇÕES
+1. O checkout estava com cópias de 256 × 256 px, mas as dez versões de 1.254 × 1.254 px já estavam no commit `c758a9e` e eram as figuras entregues na produção. As cópias de baixa resolução vieram do backup `backups/comunicaa-antes-dos-treinos-2026-10-01.zip` e foram substituídas pelas versões do Git, sem redesenhar o pictograma.
+2. Os dez arquivos são nove conceitos, porque “Você” tem duas variantes: Ler (`pcs-p19-11.png`), Descansar (`pcs-p11-07.png`), Você (`pcs-p01-11.png` e `pcs-p15-03.png`), Quero (`pcs-p01-12.png`), TV (`pcs-p19-20.png`), Pintar (`pcs-p19-15.png`), Quarto (`pcs-p26-03.png`), Sair (`pcs-p17-21.png`) e Música (`pcs-p39-09.png`).
+3. O catálogo contém 1.103 imagens. Dez foram recuperadas em 1.254 × 1.254 px nesta entrega. As outras 1.093 continuam nas dimensões já versionadas e não foram artificialmente ampliadas.
+4. A versão publicada do service worker estava em `caa-estatico-2026-10-20-v2`, e o Vercel configurava cache público de sete dias para PCS. O primeiro deploy direto mudou o cache para `v3`. Para também impedir que o cache HTTP antigo do navegador reaproveite o PNG de 256 px, foi feito um segundo deploy isolado: cache `caa-estatico-2026-10-26-v4` e `fetch(..., {cache: 'reload'})` quando a figura ainda não está no cache offline.
+5. Os dois deploys foram feitos a partir do código do commit publicado, em pasta isolada, sem incluir a nova integração ARASAAC com migração pendente. O deploy final é `dpl_7BqMczcb2zJJVzm4oZT9Kbp11iPG`, estado READY, produção, alias `https://comunicaa.vercel.app`.
+6. Após o deploy final, a URL pública `https://comunicaa.vercel.app/assets/pcs/pcs-p19-11.png` foi aberta no Chrome e mostrou título `pcs-p19-11.png (1254×1254)`. O service worker público também foi conferido e respondeu com `caa-estatico-2026-10-26-v4` e a recarga de imagens no primeiro acesso.
+7. O diretório temporário de staging foi removido após a validação. Não foi enviado push ao GitHub nesta tarefa.
+8. README e auditoria PCS foram corrigidos para descrever as resoluções atuais, o cache v4 e o limite das 1.093 imagens restantes.
+
+ENTREGA
+- Produção: https://comunicaa.vercel.app
+- Deploy final: https://vercel.com/play-one-cine-s-projects/comunicaa/7BqMczcb2zJJVzm4oZT9Kbp11iPG
+- Imagem confirmada: https://comunicaa.vercel.app/assets/pcs/pcs-p19-11.png
+- Documentação de auditoria: `docs/AUDITORIA-FIGURAS-PECS.md`
+- README atualizado: `README.md`
+
+
+REGISTRO ADICIONAL — ARASAAC EM ALTA RESOLUÇÃO E DEPLOY — 26/10/2026
+Solicitante: Gustavo
+Ferramenta: Codex no aplicativo desktop
+Modelo: Codex baseado em GPT-6; variante exata não identificada no registro
+Status: concluído parcialmente com correspondência semântica exata; deploy final de produção READY. O seletor de busca livre permanece pendente da migração autenticada no Supabase.
+
+PROMPT INTEGRAL DE GUSTAVO
+“Chat, eu entendo que precisa pra exportar em alta resolução todas as outras 1.093 packs precisa do catálogo licenciado da equipe, como o PCS, da Dobby, da Dynavox, sim? Eu te mandei a Saraak, Saraak, sei lá, uma coisa aí, que é um site, cara, só de packs, cara. E você tinha que pegar dela, porque ela é 1. gratuito, 2. ela é top, 3. ela, você não coloca os direitos, entende? Pega dela, cara, seja inteligente, pega dela todos os packs, pega, coloca no site, faz o deploy, deixa os packs tudinho em alta resolução usando ela. E essa biblioteca que eu já te mandei. Deixa perfeito, velho, porque assim, e aí você faz o deploy, coloca os direitos autorais de lá embaixo no site, os direitos autorais das packs. Mano, deixa tudo perfeito, tudo, cara.”
+
+RESPOSTAS DE CODEX — NA ORDEM
+1. “Vou assumir que ‘Saraak’ é a ARASAAC que você já indicou e conferir a licença e a integração atual antes de mexer no catálogo inteiro. A busca oficial pode oferecer muitos pictogramas em alta resolução, mas vou manter a correspondência com cada palavra correta e registrar os créditos; não vou trocar um símbolo por outro só porque o termo parece parecido.”
+2. “A API oficial tem 13.891 pictogramas em português e imagens de até 2.500 px. Conferi os nomes do catálogo do app contra os metadados: só 255 correspondem a um único pictograma por nome; 534 têm várias opções e 317 não têm correspondência exata. Vou disponibilizar a biblioteca completa por busca, sem substituir às cegas cartões com frases ou símbolos ambíguos.”
+3. “A revisão confirma que o app ainda usa PCS nos cartões; a busca ARASAAC existente é uma função separada. Vou integrar os arquivos locais em alta resolução onde o texto do cartão bate exatamente com uma palavra-chave da ARASAAC, e manter os demais como estão até haver um pictograma confiável. Assim a biblioteca fica rápida e funciona offline, sem depender da API a cada abertura.”
+4. “A ARASAAC serve imagens oficiais de até 2.500 px, enquanto a versão de 500 px fica bem mais leve para uso offline no celular. Vou usar a imagem de 2.500 px quando houver conexão e deixar uma cópia local nítida de 500 px como reserva. O Vercel Hobby limita os arquivos enviados a 100 MB; baixar todas em 2.500 px junto com o catálogo atual ultrapassaria esse limite.”
+5. “A integração está sendo feita no catálogo compartilhado, então prancha, treino, tabelas, perfil infantil e dicionário usam a mesma imagem e o mesmo fallback offline. As frases e os rótulos originais continuam preservados. Estou conferindo cada arquivo e o tamanho total antes de publicar.”
+6. “A validação dos arquivos fechou: encontrei 741 rótulos com correspondência exata e segura na ARASAAC, cobrindo 772 dos 1.106 cartões. Há 326 rótulos sem correspondência exata, então não vou associar frases a desenhos de sentido diferente. Agora estou preparando a publicação com as 734 imagens locais verificadas e a resolução oficial ampliada quando online.”
+7. “O pacote de produção está sendo montado numa pasta isolada, sem incluir a tela de busca de símbolos que dependeria de uma migração Supabase ainda não aplicada. Isso evita publicar um botão que pareça funcionar e depois falhe ao salvar; a atualização de imagens e créditos não depende dessa migração.”
+8. “Achei um detalhe de formatação na verificação da página publicada: a remoção da busca de teste deixou uma sequência literal de quebra de linha no HTML. Vou corrigir isso no pacote de produção e publicar uma revisão, depois conferir o trecho da página novamente.”
+9. “Fiz mais uma checagem de funcionamento offline: a cópia local só era chamada depois de uma falha da imagem remota, então não ficaria necessariamente no cache se a versão 2.500 px carregasse normalmente. Vou ajustar a ordem para carregar primeiro a reserva local e, em seguida, trocar para a imagem grande; assim o pictograma já fica disponível localmente quando a conexão cair.”
+
+ACHADOS E AÇÕES
+1. A API oficial retornou 13.891 pictogramas em português. A comparação foi feita em palavras-chave normalizadas; para rótulos com mais de um resultado, foi consultado o endpoint oficial de melhor correspondência e mantidos somente resultados com a palavra-chave exata.
+2. O app contém 1.106 cartões e 1.067 rótulos distintos após normalizar caixa e acentos. O mapa cobre 741 rótulos e 772 cartões; 326 rótulos (334 cartões) não têm correspondência textual exata e continuam com a imagem anterior para não alterar o significado da comunicação.
+3. Foram baixados 734 PNGs ARASAAC de reserva, todos em 500 × 500 px, com 14.890.714 bytes no total. Com rede, o app usa a imagem oficial de 2.500 px; se o CDN falhar, o navegador tenta a cópia local. O carregamento é preguiçoso e o service worker mantém a reserva local depois do primeiro acesso.
+4. O total de arquivos públicos ficou em aproximadamente 64 MB, abaixo do limite documentado de 100 MB por envio estático Hobby. Por isso não foram baixadas localmente todas as versões de 2.500 px.
+5. O crédito publicado identifica Sergio Palao, Governo de Aragão, ARASAAC e licença CC BY-NC-SA. A licença permite uso com atribuição e compartilhamento sob a mesma licença, proíbe uso comercial e exige autorização para outros usos.
+6. A migração `supabase/migrations/20261026190000_pictogramas_arasaac.sql` não foi aplicada ao banco remoto, pois a sessão Supabase não estava autenticada e o CLI Supabase não está instalado. A busca livre da API não foi incluída no HTML de produção para evitar permitir adicionar símbolos cuja persistência depende dessa migração. A atualização visual do catálogo não altera o schema nem os dados do banco.
+7. O primeiro deploy `dpl_5ZjAAF6xYEB6D7khnRHmFwrUDBBh` ficou READY e recebeu o alias de produção. A verificação encontrou uma sequência literal de quebra de linha no HTML; ela foi removida no segundo deploy `dpl_HAMnrPw1BeLcnrFmQnWBPjmFQG9V`.
+8. A revisão de cache demonstrou que a reserva precisava ser carregada antes da versão remota. O catálogo passou a exibir primeiro o arquivo local de 500 px e tentar a substituição pela imagem oficial de 2.500 px depois do carregamento local. O deploy final `dpl_D7isojaZtczR45rcQEBzC1iYmTD1` ficou READY.
+9. A produção foi consultada após o deploy final: `index.html`, `catalogo.js`, `service-worker.js`, `creditos.html` e `assets/arasaac/9853_500.png` retornaram HTTP 200. O HTML não contém a sequência literal; a imagem local é carregada primeiro e a CDN oficial está permitida pela política CSP.
+10. JavaScript das páginas e o gerador foram verificados com `node --check`; os 734 PNGs locais têm dimensões de 500 × 500 px e não há referências de reserva sem arquivo. A pasta temporária de deploy foi removida após a publicação final.
+
+ENTREGA
+- Produção: https://comunicaa.vercel.app
+- Deploy final: https://vercel.com/play-one-cine-s-projects/comunicaa/D7isojaZtczR45rcQEBzC1iYmTD1
+- Relatório: `docs/ARASAAC-IMPLEMENTACAO-2026-10-26.md`
+- Gerador do mapa e das cópias locais: `scripts/gerar-arasaac.mjs`
+- Migration pendente para o seletor de busca livre: `supabase/migrations/20261026190000_pictogramas_arasaac.sql`
+
+RESPOSTA FINAL DE CODEX
+“O deploy final está READY: [Comunicaa](https://comunicaa.vercel.app) · [detalhes do deploy](https://vercel.com/play-one-cine-s-projects/comunicaa/D7isojaZtczR45rcQEBzC1iYmTD1).
+
+Para cartões com correspondência exata, o app carrega primeiro o pictograma ARASAAC local de 500 × 500 px e depois tenta substituir pela imagem oficial de até 2.500 px. A versão local é armazenada pelo service worker ao ser visualizada; a CDN fornece a versão maior. Mantive as imagens de 2.500 px na CDN para respeitar o limite de envio de arquivos estáticos da Vercel Hobby ([limites da Vercel](https://vercel.com/docs/limits)).
+
+A cobertura não chegou a todos os cartões: 741 rótulos exatos cobrem 772 dos 1.106 cartões; 326 rótulos, equivalentes a 334 cartões, mantêm a imagem anterior porque não há palavra-chave exata na ARASAAC. Não associei imagens aproximadas para evitar mudar o que a pessoa pode comunicar. A busca livre da biblioteca não foi publicada porque depende da migração Supabase ainda não aplicada, e o salvamento falharia sem ela.
+
+Validei os 734 PNGs locais em 500 × 500 px, a sintaxe JavaScript e as respostas HTTP 200 dos arquivos publicados, créditos e service worker. A licença ARASAAC exige atribuição, uso não comercial e compartilhamento sob a mesma licença ([termos oficiais](https://aulaabierta.arasaac.org/pt-pt/termos-de-utilizacao)).
+
+Relatórios: [implementação ARASAAC](<C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/comunicaa/docs/ARASAAC-IMPLEMENTACAO-2026-10-26.md>) · [diário de bordo](<C:/Users/Felipe Alvez/Desktop/GS COMPANY/CLAUDE CODE/TCC CAA/comunicaa/docs/DIARIO-DE-BORDO-2026-10-26.txt>).”
+
+
+REGISTRO ADICIONAL — REFINAMENTO DE CONTRASTE E PESQUISA DE BIBLIOTECAS — 26/10/2026
+Solicitante: Gustavo
+Ferramenta: Codex no aplicativo desktop
+Modelo: Codex baseado em GPT-6; variante exata não identificada no registro
+Status: correção do contraste publicada no deploy `dpl_BReNWaqAKY5W4jZLFHnVXHRq7XhG` (READY); conferência desktop/mobile feita; cobertura dos 326 rótulos ainda em andamento.
+
+PROMPT INTEGRAL DE GUSTAVO
+“Mano, então, gostei demais das novas packs. Porém, vamos lá, só um ponto aí que eu percebi: toma cuidado, cara, com o contraste. Você colocou um azul escuro e a letra escura. Eu também vi um marrom escuro, verde escuro e a letra escura. Isso daí é horrível pra contraste, tá? Modifica isso, tá? Modifica, tipo, modifica, mano. Tem que modificar. Sobre as outras packs que sobraram, mano, o que eu gostaria? O melhor de tudo seria você pegar outras packs, são tops ali, outras packs ali de biblioteca, seja dessa daí ou seja de outra. Porque, por exemplo, essa daí é 100% gratuita. Com certeza tem outras que são 100% gratuitas e, por exemplo, cara, precisaria de mais 334, né? 326, melhor dizendo, né? 326 rótulos, né? Que ali, pra finalizar, né? Pra colocar finalmente todas as packs em alta qualidade. Por favor, faça isso, faça uma pesquisa aprofundada ou, se não, sabe? Dá um jeito, cara. Não quero desculpa, ou você propor uma biblioteca grátis, aí você encontra, já cadastra, beleza? E aprimora isso daí. E outro ponto também, cara: todas as packs estão exatamente do jeito que estão. Por exemplo, pô, a pack tá na cor que realmente deve ser, porque não é qualquer cor que pode ser. O desenho da pack tá top e é o mesmo desenho que fala no texto e o texto ele tá top também. O texto da pack, se a pack tem duas palavras, é pra ter duas, se é pra ter uma, é pra ter uma, não é pra ter duas. Se tem três, não é pra ter duas nem uma, é pra ter três, entende? Tá perfeito nesse nível. Outro ponto também: vai sempre refinando e colocando ali no diário de bordo, beleza? E vamos refinando, up, até que chega o momento que aí depois eu vou te pedir pra você me mandar um zip, o diário de bordo e um Word, beleza? Mas, por favor, eu quero todas as packs perfeitas. Finalizando as packs, aí ficou show, beleza?”
+
+IMAGEM DE REFERÊNCIA
+O print mostra o selo “18 figuras” com letras escuras sobre um preenchimento azul escuro. A solicitação é melhorar a legibilidade sem alterar o pictograma ou o rótulo da prancha.
+
+RESPOSTAS DE CODEX — NA ORDEM
+1. “Vou começar pela correção visível de contraste e conferir o estado real do app e do catálogo antes de ampliar as figuras. Vou preservar os rótulos e só associar pictogramas quando o significado bater; também vou registrar esta etapa no diário de bordo e validar o deploy.”
+2. “O selo do print usa o tom saturado da categoria como fundo e texto escuro, por isso falha justamente nas cores azul, verde e marrom. Vou manter a identidade da categoria na borda e no tom suave do selo, que melhora a leitura sem recolorir os pictogramas nem alterar seus rótulos.”
+3. “A pesquisa confirmou duas bibliotecas abertas úteis. Mulberry oferece SVG vetorial e permite distribuição com atribuição sob CC BY-SA 4.0; Sclera disponibiliza ZIPs gratuitos, mas exige crédito e restringe uso comercial. Nenhuma delas anuncia pacote em português, então estou cruzando nomes e categorias antes de reaproveitar qualquer desenho. A API nova do agregador Global Symbols exige chave e a versão pública antiga está perto de ser descontinuada; não vou amarrar o app a essa API antiga.”
+4. RESPOSTA FINAL DE CODEX: registrada ao final desta tarefa, após a validação do deploy e dos arquivos alterados.
+
+ACHADOS E AÇÕES
+1. O fundo saturado do selo foi trocado por uma mistura clara de 16% da cor da categoria com branco; a categoria permanece identificável pela borda colorida.
+2. O fundo claro tem fallback sólido para navegadores sem suporte a `color-mix()`.
+3. O modo de alto contraste substitui a paleta do selo por amarelo e preto, com contorno branco.
+4. A verificação numérica dos tons base e das paletas CSS mostrou contraste mínimo calculado de 12,23:1 para o selo regular e aproximadamente 17:1 para texto preto no amarelo do alto contraste. A meta AAA para texto normal é 7:1 conforme WCAG 2.2.
+5. O service worker mudou de `caa-estatico-2026-10-26-v5` para `caa-estatico-2026-10-26-v6`, para limpar o CSS estático antigo cacheado após a atualização.
+6. Mulberry Symbols v3.6.1 disponibiliza símbolos em SVG e CC BY-SA 4.0, com atribuição e compartilhamento de derivações pela mesma licença. Fonte oficial: https://mulberrysymbols.org/.
+7. Sclera oferece downloads de graça em diversos idiomas, com obrigação de atribuição e condição não comercial sem autorização explícita. Não indica pacote em português. Fontes oficiais: https://www.sclera.be/en/picto/downloads e https://www.sclera.be/en/picto/copyright.
+8. Global Symbols v2 exige chave de API e a documentação informa limite de 100 pedidos por minuto. A v1 legada está para ser descontinuada; não será adicionada como dependência de produção. Fonte oficial: https://globalsymbols.com/developer?locale=en.
+9. Os 326 rótulos (334 cartões) sem correspondência literal continuam sem troca de imagem nesta etapa. A validação semântica dos candidatos em outros idiomas deve ser feita individualmente, preservando cada frase e o conceito que o símbolo precisa comunicar.
+10. Fontes do código: `public/assets/css/estilo.css`, `public/service-worker.js`, `docs/ARASAAC-IMPLEMENTACAO-2026-10-26.md`. O deploy e a validação no domínio público serão registrados depois da conclusão.
+
+
+
+VALIDAÇÃO FINAL E PUBLICAÇÃO — 26/10/2026
+1. Deploy final de produção: `dpl_BReNWaqAKY5W4jZLFHnVXHRq7XhG`; estado READY; URL https://comunicaa.vercel.app.
+2. CSS publicado e service worker publicados retornaram HTTP 200. O service worker usa cache `caa-estatico-2026-10-26-v8`.
+3. A página de Tabelas foi conferida em desktop e com largura mobile. O selo de quantidade usa fundo claro e borda colorida, e o modo de contraste usa fundo amarelo com letra preta. Não houve rolagem horizontal na largura testada.
+4. O botão VLibras continua centralizado verticalmente pelo estilo interno do widget. A configuração CSS do host não altera a posição interna; a tentativa foi retirada. A documentação de integração permite escolher lado esquerdo ou direito e não expõe posição vertical no parâmetro oficial.
+5. Nenhuma figura nem texto dos 326 rótulos sem correspondência foi trocado. A seleção semântica de outra biblioteca permanece pendente.
+6. Fontes de implementação: `public/assets/css/estilo.css`, `public/service-worker.js`; documentação de pesquisa e implantação em `docs/ARASAAC-IMPLEMENTACAO-2026-10-26.md`.
+
+RESPOSTA FINAL DE CODEX
+“A correção de contraste foi publicada em [Comunicaa](https://comunicaa.vercel.app), deploy `dpl_BReNWaqAKY5W4jZLFHnVXHRq7XhG` (READY). Os selos agora usam fundo claro com borda da categoria; o texto ficou com contraste calculado mínimo de 12,23:1 nas paletas normais e de daltonismo, acima da referência AAA de 7:1. No alto contraste, o selo fica amarelo com texto preto. Não mudei nenhuma figura nem rótulo.
+
+Conferi a tela Tabelas no desktop e no mobile. Na viewport mobile de 434 px, não houve rolagem horizontal e o grid permaneceu em duas colunas. O cache do navegador foi atualizado para v8.
+
+A pesquisa encontrou bibliotecas com licenças abertas: [Mulberry Symbols](https://mulberrysymbols.org/) oferece SVGs vetoriais sob CC BY-SA 4.0, com atribuição; [Sclera](https://www.sclera.be/en/picto/downloads) permite downloads grátis, com atribuição e restrição comercial. Nenhuma apresenta catálogo em português que cubra automaticamente os 326 rótulos; por isso, ainda não substituí esses símbolos por traduções ou figuras aproximadas.
+
+No teste mobile, o botão oficial do VLibras ainda flutua no centro vertical e pode cobrir parte dos cartões. Ele fica dentro de Shadow DOM, e a documentação de integração só permite escolher o lado inicial, esquerdo ou direito ([documentação oficial](https://www.vlibras.gov.br/doc/widget/installation/webpageintegration.html)). Registrei o limite no relatório para não afirmar que a posição foi corrigida.
+
+Arquivos atualizados: `docs/DIARIO-DE-BORDO-2026-10-26.txt` e `docs/ARASAAC-IMPLEMENTACAO-2026-10-26.md`. Os 326 rótulos restantes continuam abertos para curadoria semântica e aplicação em lote.”

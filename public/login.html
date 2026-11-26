@@ -8,6 +8,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <!--
+    VIEWPORT = a "janela de vidro" do celular. Sem esta linha o navegador do telefone fingiria ser um computador e encolheria tudo.
+    viewport-fit=cover deixa o app usar a tela inteira, inclusive em aparelhos com "notch" (o recorte da câmera).
+  -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Entre no CAA: comunicação com figuras PECS para pessoas autistas.">
   <meta name="theme-color" content="#f5f5f7">
@@ -15,7 +19,12 @@
   <link rel="icon" href="assets/logo-caa.png">
   <link rel="apple-touch-icon" href="assets/logo-caa.png">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <!-- estilo.css é o GUARDA-ROUPA do site: cores, tamanhos, temas claro/escuro e o jeito do celular ficam todos nele. -->
   <link rel="stylesheet" href="assets/css/estilo.css">
+  <!--
+    VLIBRAS: o intérprete de bolso. É o tradutor oficial do Governo Federal (texto -> Libras). O botão azul flutuante abre um
+    avatar que sinaliza o conteúdo da página. A posição do botão é ajustada por acessibilidade.js.
+  -->
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
   <script src="assets/js/config.js" defer></script>
   <script src="assets/vendor/supabase.js" defer></script>
@@ -25,7 +34,9 @@
   <script src="assets/js/login.js" defer></script>
 </head>
 <body>
+  <!-- <main> = o PALCO principal. Só existe um por página; os leitores de tela pulam direto para cá. -->
   <main id="conteudo" class="pagina-entrada">
+    <!-- O CARTÃO de entrada: um único bloco no centro da tela, como a recepção de um prédio. -->
     <section class="entrada-cartao" aria-labelledby="titulo">
       <img class="entrada-logo" src="assets/logo-caa.png" alt="" width="104" height="104">
       <h1 id="titulo">Bem-vindo ao CAA</h1>
@@ -46,6 +57,7 @@
 
         <div class="divisor">ou entre com e-mail</div>
 
+        <!-- Entrar com e-mail e senha. A senha é conferida pelo Supabase Auth (guardada criptografada), nunca por este código. -->
         <form id="form-entrar" class="formulario" novalidate>
           <div class="campo">
             <label for="email">E-mail</label>

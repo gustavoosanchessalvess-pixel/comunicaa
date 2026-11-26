@@ -11,6 +11,8 @@
   const $ = (id) => document.getElementById(id);
   const CHAVE_HASH = 'chave-metricas-hash';
   let usuarioAtual;
+  // CADA CONTA TEM SUAS PRÓPRIAS GAVETAS no aparelho: o identificador da conta é colado no nome da chave.
+  // Assim duas pessoas no mesmo celular nunca misturam foto, telefone, rascunho ou chave das métricas.
   const chaveDaConta = (nome) => nome + ':' + CAA.sessaoAtual.user.id;
   const metricasLiberadas = () => 'caa-metricas-liberadas:' + CAA.sessaoAtual.user.id;
   const chaveRascunho = () => chaveDaConta('perfil-rascunho');
@@ -35,12 +37,15 @@
     if (window.location.hash === '#metricas') abrirAba('metricas');
   });
 
+  // Mensagem pequena embaixo do formulário (verde = deu certo, vermelho = erro). Passar texto vazio limpa o aviso.
   function avisar(id, texto, tipo) {
     const aviso = $(id);
     aviso.textContent = texto || '';
     aviso.className = 'aviso' + (tipo ? ' ' + tipo : '');
   }
 
+  // Preenche o formulário com os dados do banco. Se existir um RASCUNHO não enviado (a pessoa digitou e a aba fechou), ele tem prioridade:
+  // ninguém perde o que escreveu. O e-mail aparece só para leitura.
   function preencherPerfil(usuario) {
     $('nome-perfil').value = usuario.nome_completo || '';
     $('email-perfil').value = usuario.email || '';
@@ -60,16 +65,19 @@
   // A função compartilhada usa tanto o ID do Auth quanto o e-mail da conta.
   // Assim, a prévia do Perfil e o avatar lateral leem exatamente a mesma foto.
   function fotoSalva() { return CAA.fotoPerfil.ler(usuarioAtual); }
+  // Foto reserva: se a conta veio do Google, usamos o retrato que ele já enviou na identificação.
   function fotoDoGoogle() {
     const meta = (CAA.sessaoAtual && CAA.sessaoAtual.user && CAA.sessaoAtual.user.user_metadata) || {};
     return meta.avatar_url || meta.picture || '';
   }
 
+  // Liga as duas abas (Dados e Métricas), como as orelhas de uma pasta de arquivo.
   function ligarAbas() {
     $('aba-dados').addEventListener('click', () => abrirAba('dados'));
     $('aba-metricas').addEventListener('click', () => abrirAba('metricas'));
   }
 
+  // Mostra um painel e esconde o outro. Ao abrir Métricas, decide se mostra o cofre (pedir a chave) ou o acesso liberado.
   function abrirAba(nome) {
     const metricas = nome === 'metricas';
     $('painel-dados').hidden = metricas;
@@ -79,6 +87,8 @@
     if (metricas) atualizarTelaChave();
   }
 
+  // SALVAR PERFIL: valida o nome e a data (não pode ser futura), grava nome e nascimento no BANCO e o telefone só NESTE APARELHO
+  // (o DER não tem coluna de telefone). A cada tecla guarda um rascunho. Também liga o botão Sair (pede confirmação).
   function ligarPerfil() {
     // Rascunho automático: uma queda de rede ou recarga não apaga a edição.
     ['nome-perfil', 'nascimento-perfil', 'telefone-perfil'].forEach((id) => {
@@ -111,6 +121,8 @@
     });
   }
 
+  // REDEFINIR SENHA: não pedimos senha aqui. Pedimos ao Supabase que mande um link seguro ao e-mail da conta;
+  // quem cria a senha nova é a tela de login, e a senha nunca passa por este arquivo.
   function ligarSeguranca() {
     $('redefinir-senha').addEventListener('click', async (evento) => {
       const botao = evento.currentTarget;
@@ -131,6 +143,8 @@
     });
   }
 
+  // COPIAR O E-MAIL DE SUPORTE: tenta a técnica moderna (área de transferência). Se o navegador negar, usa a antiga:
+  // cria um campo invisível, seleciona e manda copiar. O aviso diz o que aconteceu em linguagem simples.
   function ligarSuporte() {
     const email = 'suporte.comunica@gmail.com';
     $('copiar-suporte').addEventListener('click', async () => {
@@ -150,6 +164,7 @@
     });
   }
 
+  // FOTO DO PERFIL: aceita até 8 MB, reduz para 256 px e guarda só neste aparelho (a foto de uma criança não precisa ir para a nuvem).
   function ligarFoto() {
     $('foto').addEventListener('change', async (evento) => {
       const arquivo = evento.target.files && evento.target.files[0];
@@ -168,6 +183,7 @@
     });
   }
 
+  // Mostra a foto dentro do círculo; sem foto, aparece o ícone de pessoa.
   function desenharFoto(fonte) {
     const caixa = $('foto-preview');
     caixa.replaceChildren();
@@ -180,6 +196,8 @@
     } else caixa.append(CAA.icone('person-fill'));
   }
 
+  // "Foto 3x4": desenha a imagem numa tela invisível (canvas) no tamanho pedido e exporta um JPEG leve.
+  // Isso economiza espaço do aparelho e evita guardar fotos enormes.
   function reduzirImagem(arquivo, tamanho) {
     return new Promise((resolver, rejeitar) => {
       const imagem = new Image();
@@ -197,6 +215,8 @@
     });
   }
 
+  // CHAVE DAS MÉTRICAS: a primeira vez cria a chave; nas seguintes, confere. A chave NUNCA é guardada: só o hash dela.
+  // Acertando, libera as métricas só por esta sessão (sessionStorage some ao fechar a aba).
   function ligarChave() {
     $('form-chave').addEventListener('submit', async (evento) => {
       evento.preventDefault();
@@ -224,6 +244,7 @@
     });
   }
 
+  // Decide o que mostrar: o formulário (criar ou digitar a chave) ou o aviso "Acesso liberado" com o botão para abrir as métricas.
   function atualizarTelaChave() {
     const liberada = sessionStorage.getItem(metricasLiberadas()) === '1';
     const existe = Boolean(CAA.prefs.ler(chaveDaConta(CHAVE_HASH), ''));
@@ -234,6 +255,8 @@
     avisar('aviso-chave', '');
   }
 
+  // HASH SHA-256: é como MOER a chave num moedor. Chaves iguais viram sempre o mesmo "pó", então dá para conferir,
+  // mas ninguém consegue remontar a chave a partir do pó. Usa a criptografia do próprio navegador (crypto.subtle).
   async function hashDa(texto) {
     const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto.normalize('NFC')));
     return Array.from(new Uint8Array(bytes), (byte) => byte.toString(16).padStart(2, '0')).join('');

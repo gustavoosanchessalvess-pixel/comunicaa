@@ -28,32 +28,61 @@
     'Classe: Outros símbolos':                  { classe: 'diverso',     rotulo: 'Outros símbolos', cor: 'branco' },
   };
   const NOME_MAIS_USADOS = 'Mais usados no dia a dia';
-  const CHAVE_CACHE = 'caa-catalogo-v4'; // troque o número quando o catálogo do banco mudar
+  const CHAVE_CACHE = 'caa-catalogo-v5'; // troque o número quando o catálogo do banco mudar
   const TAMANHO_LOTE = 1000; // o Supabase entrega no máximo 1000 linhas por pedido
 
-  // A prancha mostra UMA palavra por figura para reduzir a carga visual.
-  // O texto original é preservado para a voz, busca e histórico: assim
-  // "Me ajuda" aparece como "Ajuda", mas continua sendo falado de modo
-  // natural. Para expressões longas escolhemos a palavra mais informativa.
-  const ROTULOS_DIRETOS = {
-    'o que': 'Quê', 'por que': 'Porquê', 'ir no banheiro': 'Banheiro',
-    'me ajuda': 'Ajuda', 'ver tv': 'TV', 'televisao': 'TV',
-    'nao quero estudar': 'Estudar', 'nao entendo': 'Entendo',
-    'minha vez': 'Vez', 'por favor': 'Favor', 'com licenca': 'Licença',
-    'bom dia': 'Dia', 'boa tarde': 'Tarde', 'boa noite': 'Noite',
-  };
-  const PALAVRAS_FRACAS = new Set(['a', 'ao', 'as', 'com', 'da', 'das', 'de', 'do', 'dos', 'e', 'em', 'eu', 'me', 'meu', 'minha', 'na', 'nas', 'no', 'nos', 'o', 'os', 'para', 'por', 'que', 'se', 'te', 'um', 'uma', 'este', 'esta']);
+  // TEXTO IGUAL AO DA BIBLIOTECA: a figura 37 mostra uma pessoa indo ao banheiro e, na biblioteca PCS, o texto dela é
+  // "Ir no banheiro". Uma migração antiga (nº 4) encurtou o texto do banco para "Banheiro", e isso mudava a frase que a
+  // criança monta. Enquanto o banco não é corrigido (supabase/migrations/20261028000001_restaurar_ir_no_banheiro.sql),
+  // este "corretor de placa" devolve o texto original SÓ para essa figura. Depois da migração ele não faz mais nada.
+  const TEXTO_DA_BIBLIOTECA = { 37: { de: 'Banheiro', para: 'Ir no banheiro' } };
+  function textoFiel(p) {
+    const ajuste = TEXTO_DA_BIBLIOTECA[p.id_palavra];
+    return ajuste && p.txt_palavra === ajuste.de ? ajuste.para : p.txt_palavra;
+  }
 
-  function rotuloUmaPalavra(texto) {
-    const chave = CAA.normalizar(texto).replace(/[^a-z0-9\s/]/g, '').trim();
-    if (ROTULOS_DIRETOS[chave]) return ROTULOS_DIRETOS[chave];
-    const primeiraOpcao = String(texto).split('/')[0].trim();
-    const palavras = primeiraOpcao.match(/[\p{L}\p{N}]+/gu) || [];
-    if (palavras.length <= 1) return palavras[0] || texto;
-    const fortes = palavras.filter((palavra) => !PALAVRAS_FRACAS.has(CAA.normalizar(palavra)));
-    const escolhida = (fortes.length ? fortes : palavras)
-      .sort((a, b) => b.length - a.length)[0];
-    return escolhida || palavras[0];
+  // O rótulo visível repete o texto aprovado no catálogo. Não resumimos
+  // expressões como "Não quero estudar" para preservar o significado.
+  function rotuloCompleto(texto) {
+    return String(texto || '').trim();
+  }
+
+  // Mostra o pictograma ARASAAC em 2.500 px e conserva uma cópia local
+  // de 500 px para a tela funcionar mesmo se a conexão cair.
+  function imagemPara(texto, original) {
+    // 1º as figuras extras (criadas no Flow, 1024 px); 2º a ARASAAC; 3º a figura original.
+    const extra = window.CAA_FIGURAS_EXTRAS && window.CAA_FIGURAS_EXTRAS[CAA.normalizar(texto)];
+    if (extra) return { imagem: extra, imagemAlta: extra, imagemOriginal: original };
+    const id = window.CAA_ARASAAC_MAP && window.CAA_ARASAAC_MAP[CAA.normalizar(texto)];
+    if (!id) return { imagem: original, imagemAlta: original, imagemOriginal: original };
+    return {
+      imagem: 'assets/arasaac/' + id + '_500.png',
+      imagemAlta: 'https://static.arasaac.org/pictograms/' + id + '/' + id + '_2500.png',
+      imagemOriginal: original,
+    };
+  }
+
+  function aplicarImagem(elemento, palavra) {
+    const reserva = palavra.imagem || '';
+    const principal = palavra.imagemAlta || reserva;
+    if (principal === reserva) {
+      elemento.src = reserva;
+      return;
+    }
+
+    let pediuAlta = false;
+    elemento.onload = () => {
+      if (pediuAlta) return;
+      pediuAlta = true;
+      elemento.src = principal;
+    };
+    elemento.onerror = () => {
+      elemento.onload = null;
+      elemento.onerror = null;
+      // Se a CDN falhou, conserva a reserva que já foi carregada e cacheada.
+      elemento.src = pediuAlta ? reserva : (palavra.imagemOriginal || reserva);
+    };
+    elemento.src = reserva;
   }
 
   // Busca TODAS as linhas de uma tabela, de 1000 em 1000 (paginação).
@@ -78,11 +107,11 @@
     palavrasBanco.forEach((p) => {
       palavras.set(p.id_palavra, {
         id: p.id_palavra,
-        texto: p.txt_palavra,
-        rotulo: rotuloUmaPalavra(p.txt_palavra),
-        imagem: p.imagem_pecs,
+        texto: textoFiel(p),
+        rotulo: rotuloCompleto(textoFiel(p)),
+        ...imagemPara(textoFiel(p), p.imagem_pecs),
         classe: 'diverso', // cor padrão; trocada abaixo se a figura tiver classe
-        busca: CAA.normalizar(p.txt_palavra + ' ' + rotuloUmaPalavra(p.txt_palavra)),
+        busca: CAA.normalizar(textoFiel(p)),
       });
     });
 
@@ -168,18 +197,21 @@
       return null;
     },
 
+    imagemPara,
+    aplicarImagem,
+
     // Cria o botão de uma figura PECS (imagem + texto + borda colorida).
     criarCartao(palavra, aoTocar) {
       const botao = CAA.el('button', 'cartao cl-' + palavra.classe);
       botao.type = 'button';
       botao.dataset.id = palavra.id;
       const imagem = document.createElement('img');
-      imagem.src = palavra.imagem;
       imagem.alt = ''; // o texto logo abaixo já descreve a figura
       imagem.width = 256;
       imagem.height = 256;
       imagem.loading = 'lazy';   // só baixa a imagem quando ela aparece na tela
       imagem.decoding = 'async';
+      aplicarImagem(imagem, palavra);
       botao.append(imagem, CAA.el('strong', '', palavra.rotulo));
       botao.draggable = true;
       botao.setAttribute('aria-label', palavra.rotulo + '. Toque ou arraste para a frase.');

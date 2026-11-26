@@ -8,13 +8,22 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <!--
+    VIEWPORT = a "janela de vidro" do celular. Sem esta linha o navegador do telefone fingiria ser um computador e encolheria tudo.
+    viewport-fit=cover deixa o app usar a tela inteira, inclusive em aparelhos com "notch" (o recorte da câmera).
+  -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f5f7">
   <title>Tabelas · CAA</title>
   <link rel="icon" href="assets/logo-caa.png">
   <link rel="apple-touch-icon" href="assets/logo-caa.png">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <!-- estilo.css é o GUARDA-ROUPA do site: cores, tamanhos, temas claro/escuro e o jeito do celular ficam todos nele. -->
   <link rel="stylesheet" href="assets/css/estilo.css">
+  <!--
+    VLIBRAS: o intérprete de bolso. É o tradutor oficial do Governo Federal (texto -> Libras). O botão azul flutuante abre um
+    avatar que sinaliza o conteúdo da página. A posição do botão é ajustada por acessibilidade.js.
+  -->
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
   <script src="assets/js/config.js" defer></script>
   <script src="assets/vendor/supabase.js" defer></script>
@@ -22,14 +31,22 @@
   <script src="assets/js/acessibilidade.js" defer></script>
   <script src="assets/js/auth.js" defer></script>
   <script src="assets/js/interface.js" defer></script>
+  <script src="assets/js/arasaac-mapa.js" defer></script>
+  <script src="assets/js/figuras-extras.js" defer></script>
   <script src="assets/js/catalogo.js" defer></script>
   <script src="assets/js/tabelas.js" defer></script>
 </head>
 <body>
+  <!--
+    Link "pular para o conteúdo": a PORTA DE SERVIÇO do prédio. Fica invisível até receber foco do teclado e evita que quem usa
+    leitor de tela passe pelo menu inteiro toda vez.
+  -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <!-- Tela de espera: as três bolinhas aparecem enquanto o site confere o login e busca as figuras, e somem sozinhas no final. -->
   <div id="carregando" class="carregando-tela" aria-label="Carregando"><div class="bolinhas"><i></i><i></i><i></i></div></div>
 
   <div class="principal">
+    <!-- Cabeçalho: a PLACA NA PORTA que diz em qual sala da casa você está. -->
     <header class="topo">
       <div>
         <h1 class="saudacao">Tabelas</h1>
@@ -40,7 +57,9 @@
       </div>
     </header>
 
+    <!-- <main> = o PALCO principal. Só existe um por página; os leitores de tela pulam direto para cá. -->
     <main id="conteudo">
+      <!-- Busca de tabelas: filtra a estante enquanto a pessoa digita (tabelas.js). -->
       <label class="busca ferramentas" for="busca-tabela">
         <span class="so-leitor">Buscar uma tabela</span>
         <i class="bi bi-search" aria-hidden="true"></i>
@@ -52,9 +71,11 @@
           <span class="icone i-tabelas" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
           <h2 id="titulo-assuntos">Assuntos</h2>
         </div>
+        <!-- A ESTANTE de assuntos: tabelas.js cria um "livro" para cada categoria do banco (com capa de 3 figuras e o total). -->
         <div id="lista-assuntos" class="grade-tabelas"></div>
       </section>
 
+      <!-- Segunda estante: as 9 cores da chave de Fitzgerald, que agrupam as palavras por tipo (verbo, substantivo...). -->
       <section id="secao-cores" aria-labelledby="titulo-cores">
         <div class="titulo-secao">
           <span class="icone i-dicionario" aria-hidden="true"><i class="bi bi-palette-fill"></i></span>
@@ -69,6 +90,7 @@
       <p id="sem-resultado" class="estado-vazio" hidden><i class="bi bi-search" aria-hidden="true"></i>Nenhuma tabela com esse nome.</p>
     </main>
 
+    <!-- Rodapé comum a todas as telas: mensagem do projeto e atalho para os Créditos (autoria e licenças das figuras). -->
     <footer class="rodape">Comunicar é conectar. <i class="bi bi-heart-fill" aria-hidden="true"></i> · <a href="creditos.html">Créditos</a></footer>
   </div>
 </body>

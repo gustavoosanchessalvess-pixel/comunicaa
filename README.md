@@ -4,7 +4,7 @@ Aplicativo web de comunicação por figuras, frases e voz para pessoas autistas.
 
 **Equipe:** Giovanna Caroline Ferreira Vieira, Gustavo Henrique Zamparo Vieira, Gustavo Sanches Alves, Isadora Luana Fornarolli e Maria Clara Aquino. **Orientador:** Prof. Dr. Carlos Alberto Diniz.
 
-Site publicado: [comunicaa.vercel.app](https://comunicaa.vercel.app) (revisão HTML/JS implantada em 20/10/2026). O [repositório oficial informado pela equipe](https://github.com/Gustavoooooooooooooooo/caa-plataforma) contém outra implementação, em Next.js/TypeScript. Esta pasta contém a implementação HTML/CSS/JavaScript que já estava no endereço público; os códigos das duas implementações não foram mesclados. Veja o [estado da publicação](docs/ESTADO-DA-PUBLICACAO.md) antes de editar ou enviar arquivos ao GitHub.
+Site publicado: [comunicaa.vercel.app](https://comunicaa.vercel.app) (deploy atualizado em 26/10/2026). O [repositório oficial informado pela equipe](https://github.com/Gustavoooooooooooooooo/caa-plataforma) contém outra implementação, em Next.js/TypeScript. Esta pasta contém a implementação HTML/CSS/JavaScript que já estava no endereço público; os códigos das duas implementações não foram mesclados. Veja o [estado da publicação](docs/ESTADO-DA-PUBLICACAO.md) antes de editar ou enviar arquivos ao GitHub.
 
 ## Por que essas tecnologias?
 
@@ -61,11 +61,21 @@ O modelo mantém as sete tabelas do DER: `usuario`, `frase`, `categoria`, `palav
 
 As migrações aplicadas no projeto Supabase `comunicaa` são 1 a 4 e as versões `20261020170447` e `20261020171051`. A pasta `supabase/migrations/` deve espelhar esse histórico.
 
+### Biblioteca ARASAAC
+
+Em produção, o catálogo troca a imagem por um pictograma ARASAAC somente quando o rótulo completo da palavra corresponde a uma palavra-chave oficial ou consta na curadoria revisada. A versão oficial de até 2.500 px é servida pela CDN ARASAAC; uma cópia local de 500 × 500 px serve de reserva caso a conexão falhe. A busca usa o ranking oficial para escolher entre resultados exatos. O mapa reproduzível e o gerador estão em `public/assets/js/arasaac-mapa.js` e `scripts/gerar-arasaac.mjs`.
+
+O banco tem 1.103 cartões (1.106 no arquivo-fonte, que inclui 3 bebidas alcoólicas fora da prancha infantil). Em 28/10/2026 o mapa passou a cobrir 1.020 rótulos, ou **1.057 cartões em ARASAAC**: 741 rótulos por palavra-chave exata da API e 279 pela curadoria revisada (`scripts/curadoria-arasaac.json`), na qual cada par cartão → pictograma foi comparado visualmente com a figura original (sinônimos em português de Portugal, inglês e espanhol; pictogramas marcados como sexo ou violência são excluídos). Para outros **29 cartões** sem equivalente (frases como "Não quero estudar" e "Como foi teu dia?", Polenta, Peso, Terapia...) foram criadas ilustrações no **Google Flow** (IA), 1024 px, aprovadas uma a uma contra a figura original (`public/assets/figuras-hd/`, mapa em `public/assets/js/figuras-extras.js`). Os **17 cartões restantes** mantêm a figura original de propósito: cores simples (a cor exata é o conteúdo da figura), formas (Quadrado, Linhas, Parênteses), cartões só de texto (TÃO, QUASE, BASTANTE, 20___, Português, Por/pelo), a seta "Já vou" e os logotipos Usar insta e Ver vídeos. O texto do cartão e a cor da borda nunca são alterados. Para regerar o mapa: `node scripts/gerar-arasaac.mjs`. Detalhes: `docs/REVISAO-MOBILE-VLIBRAS-FIGURAS-2026-10-28.md` e `docs/ARASAAC-IMPLEMENTACAO-2026-10-26.md`.
+
+O seletor de busca livre da biblioteca requer aplicar a migração `supabase/migrations/20261026190000_pictogramas_arasaac.sql` antes de publicá-lo: ela cria a tabela de referências com RLS e a função transacional de gravação. Essa migração ainda não foi aplicada ao projeto remoto. O deploy atual cobre as imagens correspondentes sem alterar dados ou schema do Supabase.
+
+Os pictogramas ARASAAC são de Sergio Palao, propriedade do Governo de Aragão, e estão sob licença Creative Commons BY-NC-SA. Atribuição e compartilhamento pela mesma licença são obrigatórios, e a autorização pública exclui o uso comercial. O app mostra esses créditos junto à busca e na página Créditos. Se o projeto tiver uso comercial, é necessário obter autorização antes de usar esse catálogo. ARASAAC é uma biblioteca de CAA diferente do método e da marca PECS.
+
 ## Acessibilidade e imagens
 
 Todas as páginas incluem o [script oficial do VLibras](https://www.vlibras.gov.br/doc/widget/installation/webpageintegration.html). A política de segurança da Vercel permite o script e os ícones redirecionados para o CDN oficial usado pelo widget. Há foco visível, rótulos, link para pular ao conteúdo, suporte a teclado, texto maior, redução de movimento, alto contraste e voz opcional. A leitura ao navegar anuncia nomes e estados dos controles por foco ou toque, sem pronunciar o que foi digitado. Ajustes de visão de cores mudam a paleta e aplicam filtro à página inteira, inclusive logo, fotografias e figuras. Os nomes e contornos continuam visíveis sem depender apenas de cor.
 
-Dez dos 1.103 PNG do catálogo foram refeitos em 1254 × 1254 pixels para nove conceitos citados na revisão. Os demais preservam a fonte de 256 × 256 pixels. A geração reinterpreta os pictogramas e deve ser validada com pessoas usuárias. Veja [auditoria das figuras](docs/AUDITORIA-FIGURAS-PECS.md).
+Dez PNGs de nove conceitos agora usam as versões de 1.254 × 1.254 px que já estavam no commit publicado do repositório; duas figuras representam “Você”. A troca removeu cópias locais menores de 256 × 256 px. A integração ARASAAC agora fornece imagens oficiais de 2.500 px para os rótulos exatos; os demais mantêm a figura existente. Veja a [auditoria das figuras](docs/AUDITORIA-FIGURAS-PECS.md) e o [relatório de cobertura ARASAAC](docs/ARASAAC-IMPLEMENTACAO-2026-10-26.md).
 
 **Não há certificação WCAG AAA.** Ela exige avaliação manual de cada página e fluxo, inclusive teclado, leitor de tela, áudio, zoom e contrastes em todos os modos. A referência é a [WCAG 2.2 do W3C](https://www.w3.org/TR/WCAG22/). O VLibras complementa a acessibilidade, sem substituir legendas, texto acessível ou interpretação humana.
 
@@ -86,12 +96,14 @@ python scripts/verificar-html.py
 
 ## Materiais de apoio
 
-- [Capítulo 3 com o código integral em Word](docs/CAPITULO-3-CODIGO-COMPLETO.docx)
+- [Capítulo 3 com 52 arquivos de código em Word](docs/CAPITULO-3-CODIGO-COMPLETO.docx)
+- [Diário de bordo de 26/10/2026](docs/DIARIO-DE-BORDO-2026-10-26.txt)
 - [Relatório da revisão final](docs/RELATORIO-REVISAO-FINAL.md)
 - [Estado da publicação e relação com o GitHub oficial](docs/ESTADO-DA-PUBLICACAO.md)
 - [Documentação do código e perguntas da banca](docs/DOCUMENTACAO-DO-CODIGO.md)
 - [Proposta pedagógica](docs/PROPOSTA-PEDAGOGICA-CAA.md)
 - [Auditoria das figuras](docs/AUDITORIA-FIGURAS-PECS.md)
+- [Revisão mobile e packs de 26/10/2026](docs/REVISAO-MOBILE-PACKS-2026-10-26.md)
 - [Login Google](docs/GUIA-LOGIN-GOOGLE.md)
 - [E-mail no Supabase](docs/GUIA-EMAIL-SUPABASE.md)
 

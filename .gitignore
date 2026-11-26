@@ -22,3 +22,7 @@ desktop.ini
 .vscode/
 .idea/
 *.log
+
+# Arquivos temporários de pesquisa e ferramentas de teste locais (não fazem parte do site)
+.tmp-*
+_sessao-claude/

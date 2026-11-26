@@ -6,13 +6,22 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <!--
+    VIEWPORT = a "janela de vidro" do celular. Sem esta linha o navegador do telefone fingiria ser um computador e encolheria tudo.
+    viewport-fit=cover deixa o app usar a tela inteira, inclusive em aparelhos com "notch" (o recorte da câmera).
+  -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f5f7">
   <title>Treinos · CAA</title>
   <link rel="icon" href="assets/logo-caa.png">
   <link rel="apple-touch-icon" href="assets/logo-caa.png">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <!-- estilo.css é o GUARDA-ROUPA do site: cores, tamanhos, temas claro/escuro e o jeito do celular ficam todos nele. -->
   <link rel="stylesheet" href="assets/css/estilo.css">
+  <!--
+    VLIBRAS: o intérprete de bolso. É o tradutor oficial do Governo Federal (texto -> Libras). O botão azul flutuante abre um
+    avatar que sinaliza o conteúdo da página. A posição do botão é ajustada por acessibilidade.js.
+  -->
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
   <script src="assets/js/config.js" defer></script>
   <script src="assets/vendor/supabase.js" defer></script>
@@ -21,24 +30,40 @@
   <script src="assets/js/auth.js" defer></script>
   <script src="assets/js/interface.js" defer></script>
   <script src="assets/js/voz.js" defer></script>
+  <script src="assets/js/arasaac-mapa.js" defer></script>
+  <script src="assets/js/figuras-extras.js" defer></script>
   <script src="assets/js/catalogo.js" defer></script>
   <script src="assets/js/treinos.js" defer></script>
 </head>
 <body>
+  <!--
+    Link "pular para o conteúdo": a PORTA DE SERVIÇO do prédio. Fica invisível até receber foco do teclado e evita que quem usa
+    leitor de tela passe pelo menu inteiro toda vez.
+  -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <!-- Tela de espera: as três bolinhas aparecem enquanto o site confere o login e busca as figuras, e somem sozinhas no final. -->
   <div id="carregando" class="carregando-tela" aria-label="Carregando"><div class="bolinhas"><i></i><i></i><i></i></div></div>
   <div class="principal">
+    <!-- Cabeçalho: a PLACA NA PORTA que diz em qual sala da casa você está. -->
     <header class="topo">
       <div><h1 class="saudacao">Treinar</h1></div>
       <a class="botao neutro pequeno" href="tabelas.html"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i> Ver tabelas</a>
     </header>
+    <!-- <main> = o PALCO principal. Só existe um por página; os leitores de tela pulam direto para cá. -->
     <main id="conteudo" class="treinos-pagina">
+      <!--
+        Cartão do jogo: aparece a pergunta ("Onde está ...?") e, abaixo, duas figuras. Não há pontos nem castigo:
+        errar apenas convida a tentar de novo. É o "jogo da memória sem perdedor". treinos.js preenche tudo.
+      -->
       <section class="painel treino-painel" aria-labelledby="treino-titulo">
         <div class="treino-intro"><h2 id="treino-titulo" class="so-leitor">Escolha a figura certa</h2><p id="treino-categoria" class="treino-categoria"></p><p id="treino-pergunta" class="treino-pergunta" aria-live="polite">Preparando…</p><button id="ouvir-pergunta" class="botao-icone ouvir-pergunta" type="button" aria-label="Ouvir a palavra"><i class="bi bi-volume-up-fill" aria-hidden="true"></i></button></div>
+        <!-- Aqui entram as duas figuras-resposta, montadas por treinos.js. -->
         <div id="opcoes-treino" class="opcoes-treino" aria-label="Escolha uma figura"></div>
+        <!-- Mensagem de incentivo. role="status" faz o leitor de tela anunciar sem interromper quem está ouvindo. -->
         <p id="treino-feedback" class="treino-feedback" role="status" aria-live="polite"></p>
       </section>
     </main>
+    <!-- Rodapé comum a todas as telas: mensagem do projeto e atalho para os Créditos (autoria e licenças das figuras). -->
     <footer class="rodape">Comunicar é conectar. <i class="bi bi-heart-fill" aria-hidden="true"></i> · <a href="creditos.html">Créditos</a></footer>
   </div>
 </body>

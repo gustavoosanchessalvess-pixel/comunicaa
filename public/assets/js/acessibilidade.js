@@ -64,6 +64,44 @@
 
   // O HTML de cada página inclui o script oficial, que inicializa o botão sozinho.
 
+  // -------------------------------------------------------------------
+  // POSIÇÃO DO BOTÃO DO VLIBRAS
+  // O botão oficial nasce no meio da lateral direita e, no celular, cobre
+  // a busca e as figuras. Ele mora dentro de um "quarto trancado só por
+  // fora" (Shadow DOM aberto): o CSS da nossa página não entra lá. A saída
+  // é deixar um bilhete DENTRO do quarto: uma folha de estilo própria que
+  // ancora o botão no canto de baixo, acima do menu das abas do celular.
+  // Se um dia o governo fechar esse quarto, o try/catch evita erro na tela
+  // e o botão simplesmente volta ao lugar de fábrica.
+  // -------------------------------------------------------------------
+  const ESTILO_VLIBRAS = [
+    // A distância do chão vem de --vlibras-baixo, definida em estilo.css. Variáveis CSS atravessam a parede do
+    // Shadow DOM (como um "interfone" entre a página e o quarto trancado), então a página decide: 24 px do chão,
+    // ou ~92 px quando existem as abas do celular (cerca de 72 px + área segura do aparelho).
+    '#vlibras-access { top: auto !important; bottom: var(--vlibras-baixo, 24px) !important; right: 14px !important; }',
+  ].join('\n');
+
+  function posicionarVLibras() {
+    const anfitriao = document.getElementById('vlibras-access-wrapper');
+    if (!anfitriao || !anfitriao.shadowRoot || anfitriao.shadowRoot.querySelector('style[data-caa]')) return Boolean(anfitriao);
+    try {
+      const estilo = document.createElement('style');
+      estilo.dataset.caa = 'posicao';
+      estilo.textContent = ESTILO_VLIBRAS;
+      anfitriao.shadowRoot.append(estilo);
+    } catch (erro) { /* quarto fechado: mantém a posição original */ }
+    return true;
+  }
+
+  // O widget chega depois da página (é baixado do governo): ficamos de
+  // olho no <body> até ele aparecer e, então, paramos de observar.
+  document.addEventListener('DOMContentLoaded', () => {
+    if (posicionarVLibras()) return;
+    const vigia = new MutationObserver(() => { if (posicionarVLibras()) vigia.disconnect(); });
+    vigia.observe(document.body, { childList: true });
+    setTimeout(() => vigia.disconnect(), 30000); // desiste depois de 30 s sem widget
+  });
+
   // Transição entre arquivos HTML: a navegação continua segura e simples,
   // mas o recarregamento visual é encoberto por um fade com leve desfoque.
   function iniciarTransicoes() {

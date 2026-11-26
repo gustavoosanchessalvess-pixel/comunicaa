@@ -1,4 +1,6 @@
 // Exercita a fila local sem acessar contas reais ou alterar o banco.
+// TESTE DA FILA OFFLINE: simula uma frase salva sem internet, a volta da conexão e uma falha de armazenamento,
+// para provar que nenhuma frase se perde nem é duplicada. É o "simulado" antes da prova real.
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { webcrypto } from 'node:crypto';
@@ -38,7 +40,8 @@ const contexto = {
     toast(texto) { falas.push(texto); },
     voz: { falar() { return Promise.resolve(true); }, textoParaFala: (x) => x },
     db: { rpc() { return { abortSignal() { return Promise.resolve({ error: null }); } }; } },
-    catalogo: { minhasFiguras: async () => [] },
+    // aplicarImagem é o "porteiro das figuras" (catalogo.js): aqui basta um ator de mentira que não faz nada.
+    catalogo: { minhasFiguras: async () => [], aplicarImagem() {} },
   },
   document: {
     getElementById: obter, createElement: elemento, createTextNode: elemento,

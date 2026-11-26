@@ -76,7 +76,7 @@
       categoria.palavras.slice(0, 3).forEach((id) => {
         const palavra = catalogo.palavras.get(id);
         const imagem = document.createElement('img');
-        imagem.src = palavra.imagem;
+        CAA.catalogo.aplicarImagem(imagem, palavra);
         imagem.alt = '';
         imagem.loading = 'lazy';
         capa.append(imagem);

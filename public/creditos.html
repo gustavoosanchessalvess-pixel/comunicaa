@@ -7,12 +7,21 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <!--
+    VIEWPORT = a "janela de vidro" do celular. Sem esta linha o navegador do telefone fingiria ser um computador e encolheria tudo.
+    viewport-fit=cover deixa o app usar a tela inteira, inclusive em aparelhos com "notch" (o recorte da câmera).
+  -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f5f7">
   <title>Créditos · CAA</title>
   <link rel="icon" href="assets/logo-caa.png">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <!-- estilo.css é o GUARDA-ROUPA do site: cores, tamanhos, temas claro/escuro e o jeito do celular ficam todos nele. -->
   <link rel="stylesheet" href="assets/css/estilo.css">
+  <!--
+    VLIBRAS: o intérprete de bolso. É o tradutor oficial do Governo Federal (texto -> Libras). O botão azul flutuante abre um
+    avatar que sinaliza o conteúdo da página. A posição do botão é ajustada por acessibilidade.js.
+  -->
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
   <script src="assets/js/config.js" defer></script>
   <script src="assets/vendor/supabase.js" defer></script>
@@ -20,7 +29,9 @@
   <script src="assets/js/acessibilidade.js" defer></script>
 </head>
 <body>
+  <!-- <main> = o PALCO principal. Só existe um por página; os leitores de tela pulam direto para cá. -->
   <main id="conteudo" class="pagina-entrada">
+    <!-- Página de texto: não precisa de login nem de JavaScript próprio. É o "expediente" da revista: quem fez, de onde vêm as figuras e os avisos importantes. -->
     <article class="entrada-cartao largo documento">
       <img class="entrada-logo" src="assets/logo-caa.png" alt="" width="104" height="104">
       <h1>Créditos e informações</h1>
@@ -32,6 +43,8 @@
       <h2>Figuras</h2>
       <p>Figuras recortadas do arquivo “Flipbook PCS – ORIGINAL.pdf” fornecido pelo grupo. Autoras: Fabiani M. Eggers e Renata Bonotto; adaptação: Associação Comunicatea. PCS / Boardmaker: Tobii Dynavox.</p>
       <p>O PDF informa “VENDA PROIBIDA” e uma permissão específica à Associação Comunicatea. O uso neste projeto é acadêmico e sem fins lucrativos; para qualquer uso além do TCC, confirme a autorização dos detentores dos direitos.</p>
+      <p>Os pictogramas ARASAAC usados neste aplicativo são de Sergio Palao e propriedade do Governo de Aragão. O app exibe a versão oficial em até 2.500 px quando há conexão e mantém cópias locais de 500 px para carregar mais rápido e servir como reserva offline. As imagens são distribuídas sob Creative Commons BY-NC-SA: uso não comercial, atribuição da fonte e compartilhamento sob a mesma licença. <a href="https://arasaac.org/terms-of-use" target="_blank" rel="noopener noreferrer">Leia os termos oficiais da ARASAAC</a>.</p>
+      <p>Alguns cartões (por exemplo, Polenta, Peso e Terapia) não tinham pictograma equivalente na ARASAAC; para eles o grupo criou ilustrações com a ferramenta de IA Google Flow (modelo Nano Banana), no mesmo significado do cartão. O texto e a cor da borda do cartão nunca mudam.</p>
 
       <h2>Cores das bordas</h2>
       <p>As bordas seguem a chave de cores de Fitzgerald: rosa para expressões sociais e preposições, amarelo para pessoas, verde para ações, laranja para substantivos, azul para qualidades, roxo para perguntas, marrom para advérbios, vermelho para recusa, ajuda e desconforto, e cinza para outros símbolos.</p>

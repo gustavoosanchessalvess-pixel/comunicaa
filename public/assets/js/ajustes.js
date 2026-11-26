@@ -5,12 +5,16 @@
 (function () {
   const $ = (id) => document.getElementById(id);
 
+  // PORTEIRO da tela Ajustes: confere o login e, em seguida, liga cada grupo de controles (aparência, voz e leitura).
   CAA.iniciarPaginaInterna('ajustes', () => {
     ligarAparencia();
     ligarVoz();
     ligarLeitura();
   });
 
+  // APARÊNCIA: marca na tela o que já está salvo e, a cada toque, guarda a nova escolha NO APARELHO (acessibilidade.js aplica na hora).
+  // Aqui moram o tema (claro, escuro, contraste), os interruptores de texto maior e menos animação, e o modo de daltonismo.
+  // aria-pressed é o que faz o leitor de tela dizer "ativado" ou "desativado".
   function ligarAparencia() {
     const atual = CAA.prefs.ler('aparencia', 'claro');
     document.querySelectorAll('#aparencia button').forEach((botao) => {
@@ -32,11 +36,16 @@
     });
   }
 
+  // VOZ: um "menu suspenso" feito à mão (o padrão do navegador é difícil de usar com toque grande e leitor de tela).
+  // Funciona também só com o teclado: setas, Home, End e Esc. Também guarda a velocidade da fala e liga os interruptores da voz.
   function ligarVoz() {
     const seletor = $('voz-escolha');
     const texto = $('voz-escolha-texto');
     const opcoes = $('voz-opcoes');
+    // Fechar o menu de vozes: esconde a lista e avisa o leitor de tela (aria-expanded = falso).
     const fechar = () => { opcoes.hidden = true; seletor.setAttribute('aria-expanded', 'false'); };
+    // Monta a lista de vozes: a opção "Automática" (o app escolhe a melhor) e todas as vozes em português do aparelho.
+    // A escolhida recebe um "✓" e, ao tocar numa voz, ela já fala uma frase de exemplo, como um teste de elenco.
     const preencher = () => {
       const atual = CAA.prefs.ler('voz-nome', '');
       const itens = [{ nome: 'Automática (melhor voz do aparelho)', valor: '' }].concat(CAA.voz.lista().map((voz) => ({ nome: voz.name.replace(/\s*-\s*Portuguese.*$/i, ''), valor: voz.voiceURI })));
@@ -86,12 +95,14 @@
     ligarAlternador('narrador-foco', 'narrador-foco');
   }
 
+  // INTERRUPTOR: transforma um botão em liga/desliga. O estado fica em aria-pressed (para o leitor de tela) e a escolha é salva no aparelho.
   function ligarAlternador(id, chave, padrao) {
     const botao = $(id); const ligado = CAA.prefs.ler(chave, Boolean(padrao));
     botao.setAttribute('aria-pressed', String(ligado));
     botao.addEventListener('click', () => { const novo = botao.getAttribute('aria-pressed') !== 'true'; botao.setAttribute('aria-pressed', String(novo)); CAA.acessibilidade.salvar(chave, novo); });
   }
 
+  // Botões de teste da voz: "Ouvir exemplo" fala uma frase curta e "Parar voz" interrompe a fala na hora.
   function ligarLeitura() {
     $('testar-voz').addEventListener('click', () => CAA.voz.falar('Oi! Eu sou a voz do CAA. Vamos conversar?'));
     $('parar-voz').addEventListener('click', () => CAA.voz.parar());

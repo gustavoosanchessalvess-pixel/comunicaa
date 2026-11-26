@@ -111,7 +111,8 @@
     const capaId = pasta.palavras.find((id) => (palavras.get(id) || {}).classe === 'substantivo') || pasta.palavras[0];
     const palavra = palavras.get(capaId);
     const imagem = document.createElement('img');
-    imagem.src = palavra ? palavra.imagem : 'assets/logo-caa.png';
+    if (palavra) CAA.catalogo.aplicarImagem(imagem, palavra);
+    else imagem.src = 'assets/logo-caa.png';
     imagem.alt = '';
     caixa.append(imagem);
     botao.append(caixa, CAA.el('span', '', pasta.nome));

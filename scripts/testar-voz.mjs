@@ -1,4 +1,5 @@
 // Testa toques rápidos sem depender das vozes instaladas no computador.
+// TESTE DA VOZ: confere que os pedidos de fala saem na ordem certa e que "parar" interrompe a fala anterior. É um ensaio sem plateia.
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';

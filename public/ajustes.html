@@ -7,13 +7,22 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <!--
+    VIEWPORT = a "janela de vidro" do celular. Sem esta linha o navegador do telefone fingiria ser um computador e encolheria tudo.
+    viewport-fit=cover deixa o app usar a tela inteira, inclusive em aparelhos com "notch" (o recorte da câmera).
+  -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f5f7">
   <title>Ajustes · CAA</title>
   <link rel="icon" href="assets/logo-caa.png">
   <link rel="apple-touch-icon" href="assets/logo-caa.png">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <!-- estilo.css é o GUARDA-ROUPA do site: cores, tamanhos, temas claro/escuro e o jeito do celular ficam todos nele. -->
   <link rel="stylesheet" href="assets/css/estilo.css">
+  <!--
+    VLIBRAS: o intérprete de bolso. É o tradutor oficial do Governo Federal (texto -> Libras). O botão azul flutuante abre um
+    avatar que sinaliza o conteúdo da página. A posição do botão é ajustada por acessibilidade.js.
+  -->
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
   <script src="assets/js/config.js" defer></script>
   <script src="assets/vendor/supabase.js" defer></script>
@@ -25,9 +34,15 @@
   <script src="assets/js/ajustes.js" defer></script>
 </head>
 <body class="pagina-ajustes">
+  <!--
+    Link "pular para o conteúdo": a PORTA DE SERVIÇO do prédio. Fica invisível até receber foco do teclado e evita que quem usa
+    leitor de tela passe pelo menu inteiro toda vez.
+  -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <!-- Tela de espera: as três bolinhas aparecem enquanto o site confere o login e busca as figuras, e somem sozinhas no final. -->
   <div id="carregando" class="carregando-tela" aria-label="Carregando"><div class="bolinhas"><i></i><i></i><i></i></div></div>
   <div class="principal">
+    <!-- Cabeçalho: a PLACA NA PORTA que diz em qual sala da casa você está. -->
     <header class="topo">
       <div>
         <h1 class="saudacao">Ajustes</h1>
@@ -35,7 +50,9 @@
       </div>
     </header>
 
+    <!-- <main> = o PALCO principal. Só existe um por página; os leitores de tela pulam direto para cá. -->
     <main id="conteudo" class="ajustes-pagina">
+      <!-- APARÊNCIA: três "roupas" para a tela. Claro (dia), Escuro (noite, menos brilho) e Contraste (preto e amarelo, para baixa visão). -->
       <section class="painel ajustes-bloco" aria-labelledby="titulo-aparencia">
         <div class="painel-cabecalho"><div><h2 id="titulo-aparencia">Aparência</h2><p class="texto-2 pequeno">Escolha o visual que fica mais fácil de enxergar.</p></div></div>
         <div id="aparencia" class="segmentos" role="group" aria-label="Escolher aparência">
@@ -47,6 +64,7 @@
         <button id="reduzir-movimento" class="linha-ajuste" type="button"><span><strong>Reduzir animações</strong><small>Diminui movimentos para uma experiência mais calma.</small></span><span class="interruptor" aria-hidden="true"></span></button>
       </section>
 
+      <!-- DALTONISMO: troca a paleta para cada tipo de visão de cores. Textos e ícones continuam, então ninguém depende só da cor. -->
       <section class="painel ajustes-bloco" aria-labelledby="titulo-daltonismo">
         <div class="painel-cabecalho"><div><h2 id="titulo-daltonismo">Cores e daltonismo</h2><p class="texto-2 pequeno">Troque a paleta para o tipo de visão de cores. Textos e ícones continuam sendo usados junto das cores.</p></div></div>
         <div id="daltonismo" class="segmentos segmentos-daltonismo" role="group" aria-label="Escolher modo de daltonismo">
@@ -54,6 +72,7 @@
         </div>
       </section>
 
+      <!-- VOZ: escolhe quem "fala" (uma voz do próprio aparelho) e a velocidade. Roda no navegador (Web Speech API): nada é enviado a empresas. -->
       <section class="painel ajustes-bloco" aria-labelledby="titulo-voz">
         <div class="painel-cabecalho"><div><h2 id="titulo-voz">Voz</h2><p class="texto-2 pequeno">Escolha como o CAA fala as figuras.</p></div></div>
         <div class="campo">
@@ -69,11 +88,13 @@
         <div class="acoes-acessibilidade"><button id="testar-voz" class="botao verde pequeno" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i> Ouvir exemplo</button><button id="parar-voz" class="botao neutro pequeno" type="button"><i class="bi bi-stop-fill" aria-hidden="true"></i> Parar voz</button></div>
       </section>
 
+      <!-- NARRADOR: opcional. Lê em voz alta o nome do botão em foco, útil para quem navega por teclado ou toque exploratório. -->
       <section class="painel ajustes-bloco" aria-labelledby="titulo-narrador">
         <div class="painel-cabecalho"><div><h2 id="titulo-narrador">Leitura ao navegar</h2><p class="texto-2 pequeno">Opcional: lê nomes e estados dos controles ao tocar ou navegar com teclado.</p></div></div>
         <button id="narrador-foco" class="linha-ajuste" type="button"><span><strong>Ativar narrador</strong><small>Lê botões, links e nomes de campos sem falar o que você digita.</small></span><span class="interruptor" aria-hidden="true"></span></button>
       </section>
     </main>
+    <!-- Rodapé comum a todas as telas: mensagem do projeto e atalho para os Créditos (autoria e licenças das figuras). -->
     <footer class="rodape">Comunicar é conectar. <i class="bi bi-heart-fill" aria-hidden="true"></i> · <a href="creditos.html">Créditos</a></footer>
   </div>
 </body>

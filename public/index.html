@@ -11,6 +11,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <!--
+    VIEWPORT = a "janela de vidro" do celular. Sem esta linha o navegador do telefone fingiria ser um computador e encolheria tudo.
+    viewport-fit=cover deixa o app usar a tela inteira, inclusive em aparelhos com "notch" (o recorte da câmera).
+  -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="CAA: Comunicação Aumentativa e Alternativa com figuras PECS para pessoas autistas.">
   <meta name="theme-color" content="#f5f5f7">
@@ -18,7 +22,12 @@
   <link rel="icon" href="assets/logo-caa.png">
   <link rel="apple-touch-icon" href="assets/logo-caa.png">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <!-- estilo.css é o GUARDA-ROUPA do site: cores, tamanhos, temas claro/escuro e o jeito do celular ficam todos nele. -->
   <link rel="stylesheet" href="assets/css/estilo.css">
+  <!--
+    VLIBRAS: o intérprete de bolso. É o tradutor oficial do Governo Federal (texto -> Libras). O botão azul flutuante abre um
+    avatar que sinaliza o conteúdo da página. A posição do botão é ajustada por acessibilidade.js.
+  -->
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
   <!-- "defer" = baixa agora, mas só executa depois que a página inteira foi lida, na ordem abaixo. -->
   <script src="assets/js/config.js" defer></script>
@@ -28,17 +37,24 @@
   <script src="assets/js/auth.js" defer></script>
   <script src="assets/js/interface.js" defer></script>
   <script src="assets/js/voz.js" defer></script>
+  <script src="assets/js/arasaac-mapa.js" defer></script>
+  <script src="assets/js/figuras-extras.js" defer></script>
   <script src="assets/js/catalogo.js" defer></script>
   <script src="assets/js/prancha.js" defer></script>
   <script src="assets/js/crianca.js" defer></script>
 </head>
 <body>
+  <!--
+    Link "pular para o conteúdo": a PORTA DE SERVIÇO do prédio. Fica invisível até receber foco do teclado e evita que quem usa
+    leitor de tela passe pelo menu inteiro toda vez.
+  -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- Três bolinhas enquanto conferimos o login e carregamos as figuras. -->
   <div id="carregando" class="carregando-tela" aria-label="Carregando"><div class="bolinhas"><i></i><i></i><i></i></div></div>
 
   <div class="principal">
+    <!-- Cabeçalho: a PLACA NA PORTA que diz em qual sala da casa você está. -->
     <header class="topo">
       <div>
         <p class="saudacao" id="saudacao">Olá!</p>
@@ -46,6 +62,7 @@
       </div>
     </header>
 
+    <!-- <main> = o PALCO principal. Só existe um por página; os leitores de tela pulam direto para cá. -->
     <main id="conteudo">
       <!-- FAIXA DA FRASE (fica grudada no topo ao rolar) -->
       <section class="frase-painel" aria-labelledby="titulo-frase">
@@ -57,6 +74,10 @@
           <button id="limpar" class="botao vermelho" type="button" disabled aria-label="Limpar a frase inteira"><i class="bi bi-trash3-fill" aria-hidden="true"></i><span>Limpar</span></button>
           <button id="salvar" class="botao azul salvar so-adulto" type="button" disabled><i class="bi bi-check-lg" aria-hidden="true"></i><span>Salvar</span></button>
         </div>
+        <!--
+          A frase também aparece ESCRITA (para o adulto conferir) e há um aviso de sincronização com o banco.
+          Os dois têm aria-live: o leitor de tela anuncia cada mudança sem o usuário precisar procurar.
+        -->
         <p id="frase-texto" class="frase-texto" aria-live="polite"></p>
         <p id="sincronizacao" class="sincronizacao" role="status" aria-live="polite"></p>
       </section>
@@ -94,16 +115,19 @@
       <!-- GRADE DE FIGURAS PECS -->
       <section class="so-adulto" aria-label="Figuras de comunicação">
         <p id="contador" class="texto-2 pequeno" aria-live="polite"></p>
+        <!-- A grade onde prancha.js desenha os cartões. É o "álbum de figurinhas" da página atual. -->
         <div id="grade" class="grade"></div>
         <div class="mais"><button id="mostrar-mais" class="botao neutro" type="button" hidden>Mostrar mais figuras</button></div>
       </section>
 
+      <!-- LEGENDA DO MAPA: explica a chave de cores de Fitzgerald (cada cor de borda = um tipo de palavra). -->
       <details class="legenda so-adulto">
         <summary>O que significam as cores das bordas?</summary>
         <div id="legenda-lista" class="legenda-lista"></div>
       </details>
     </main>
 
+    <!-- Rodapé comum a todas as telas: mensagem do projeto e atalho para os Créditos (autoria e licenças das figuras). -->
     <footer class="rodape">Comunicar é conectar. <i class="bi bi-heart-fill" aria-hidden="true"></i> · <a href="creditos.html">Créditos</a></footer>
   </div>
 

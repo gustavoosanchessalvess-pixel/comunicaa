@@ -16,7 +16,7 @@
 (function () {
   const LIMITE_FIGURAS = 40;   // mesmo limite verificado no banco
   const POR_LOTE = 36;         // quantas figuras aparecem antes do "Mostrar mais"
-  const ATALHOS = ['Não', 'Me ajuda', 'Pausa', 'Banheiro'];
+  const ATALHOS = ['Não', 'Me ajuda', 'Pausa', 'Ir no banheiro'];
   const CATEGORIAS_ESSENCIAIS = ['Núcleo de comunicação', 'Necessidades e desconfortos', 'Sentimentos e sensações', 'Comidas'];
   const CHAVE_RASCUNHO = 'caa-mensagem-atual';
   const PREFIXO_PENDENTE = 'caa-frase-pendente:';
@@ -48,7 +48,7 @@
     // Recupera a mensagem que estava sendo montada (se a pessoa trocou de tela).
     try {
       const salvo = localStorage.getItem(CHAVE_RASCUNHO + ':' + identidade) || sessionStorage.getItem(CHAVE_RASCUNHO);
-      mensagem = (JSON.parse(salvo) || []).filter((id) => catalogo.palavras.has(id));
+      mensagem = (JSON.parse(salvo) || []).filter((referencia) => Boolean(resolverReferencia(referencia)));
     } catch (erro) { mensagem = []; }
 
     montarAtalhos();
@@ -85,13 +85,19 @@
       CAA.toast('A frase já tem ' + LIMITE_FIGURAS + ' figuras. Salve ou apague algumas.', 'erro');
       return;
     }
-    mensagem.push(palavra.id);
+    const referencia = palavra.tipo === 'arasaac'
+      ? { tipo: 'arasaac', id: Number(palavra.id), texto: String(palavra.texto || '').slice(0, 80) }
+      : palavra.id;
+    if (referencia.tipo === 'arasaac' && (!Number.isSafeInteger(referencia.id) || referencia.id <= 0 || !referencia.texto.trim())) return;
+    mensagem.push(referencia);
     mudouMensagem();
     const faixa = $('frase-faixa');
     faixa.scrollLeft = faixa.scrollWidth; // rola até o último vagão
     if (CAA.prefs.ler('falar-ao-tocar', true)) CAA.voz.falar(CAA.voz.textoParaFala(palavra.texto));
   }
 
+  // Toda vez que a frase muda, guarda um RASCUNHO no aparelho (um "post-it"). Se a aba fechar ou a internet cair, a frase continua lá.
+  // Se o navegador recusar o armazenamento durável, usa o da aba e avisa uma única vez.
   function mudouMensagem() {
     try {
       localStorage.setItem(CHAVE_RASCUNHO + ':' + identidade, JSON.stringify(mensagem));
@@ -120,11 +126,12 @@
       faixa.append(vazia);
     }
 
-    mensagem.forEach((id, posicao) => {
-      const palavra = catalogo.palavras.get(id);
+    mensagem.forEach((referencia, posicao) => {
+      const palavra = resolverReferencia(referencia);
+      if (!palavra) return;
       const item = CAA.el('div', 'frase-item cl-' + palavra.classe);
       const imagem = document.createElement('img');
-      imagem.src = palavra.imagem;
+      CAA.catalogo.aplicarImagem(imagem, palavra);
       imagem.alt = '';
       const tirar = CAA.el('button', 'tirar', '×');
       tirar.type = 'button';
@@ -147,8 +154,36 @@
     $('salvar').setAttribute('aria-busy', String(salvando));
   }
 
+  // Junta os nomes das figuras num texto único, usado para falar e para mostrar a frase escrita.
   function textoDaFrase() {
-    return mensagem.map((id) => catalogo.palavras.get(id).texto).join(' ');
+    return mensagem.map((referencia) => resolverReferencia(referencia).texto).join(' ');
+  }
+
+  // Referências numéricas antigas continuam funcionando. Os novos símbolos
+  // ARASAAC guardam só o ID e o rótulo; a URL vem sempre do domínio oficial.
+  function resolverReferencia(referencia) {
+    if (Number.isInteger(referencia)) return catalogo.palavras.get(referencia) || null;
+    if (!referencia || referencia.tipo !== 'arasaac') return null;
+    const id = Number(referencia.id);
+    const texto = String(referencia.texto || '').trim().slice(0, 80);
+    if (!Number.isSafeInteger(id) || id <= 0 || !texto) return null;
+    return {
+      id: 'arasaac:' + id,
+      idArasaac: id,
+      tipo: 'arasaac',
+      texto,
+      rotulo: texto,
+      classe: 'diverso',
+      busca: CAA.normalizar(texto),
+      imagem: CAA.arasaac.imagem(id),
+    };
+  }
+
+  // Traduz uma figura da frase para o formato do banco: do catálogo (só o número) ou da busca ARASAAC (número + texto).
+  function itemParaSalvar(referencia) {
+    if (Number.isInteger(referencia)) return { fonte: 'catalogo', id: referencia };
+    const item = resolverReferencia(referencia);
+    return item ? { fonte: 'arasaac', id: item.idArasaac, texto: item.texto } : null;
   }
 
   // ------------------------------------------------------------------
@@ -179,7 +214,7 @@
   function falarFrase() {
     if (!mensagem.length) return;
     const itens = [...document.querySelectorAll('#frase-faixa .frase-item')];
-    const pedacos = mensagem.map((id) => CAA.voz.textoParaFala(catalogo.palavras.get(id).texto));
+    const pedacos = mensagem.map((referencia) => CAA.voz.textoParaFala(resolverReferencia(referencia).texto));
 
     // Descobre em qual letra começa cada figura dentro do texto falado.
     const inicios = [];
@@ -207,12 +242,14 @@
   // CONTEM de uma vez só (ou nada, se der erro).
   // ------------------------------------------------------------------
   let ultimaSalva = '';          // evita salvar a mesma frase duas vezes seguidas
+  // Lista os "envelopes" guardados NESTE aparelho que ainda não chegaram ao banco (cada um tem o número da conta no nome).
   function chavesPendentes() {
     const prefixo = PREFIXO_PENDENTE + identidade + ':';
     try { return Object.keys(localStorage).filter((chave) => chave.startsWith(prefixo)).sort(); }
     catch (erro) { return []; }
   }
 
+  // Escreve o aviso "1 frase aguardando sincronização" conforme a quantidade de envelopes pendentes.
   function atualizarPendencias() {
     const aviso = $('sincronizacao');
     if (!aviso) return;
@@ -229,13 +266,18 @@
       for (const chave of chavesPendentes()) {
         let pedido;
         try { pedido = JSON.parse(localStorage.getItem(chave)); } catch (erro) { continue; }
-        if (!pedido || !pedido.id || !Array.isArray(pedido.palavras)) continue;
+        if (!pedido || !pedido.id || (!Array.isArray(pedido.palavras) && !Array.isArray(pedido.itens))) continue;
         const controle = new AbortController();
         const prazo = setTimeout(() => controle.abort(), 15000);
         try {
-          const { error } = await CAA.db.rpc('salvar_frase_confiavel', {
-            p_tipo_frase: pedido.tipo, p_palavras: pedido.palavras, p_chave: pedido.id,
-          }).abortSignal(controle.signal);
+          const gravacao = Array.isArray(pedido.itens)
+            ? CAA.db.rpc('salvar_frase_arasaac', {
+              p_tipo_frase: pedido.tipo, p_itens: pedido.itens, p_chave: pedido.id,
+            })
+            : CAA.db.rpc('salvar_frase_confiavel', {
+              p_tipo_frase: pedido.tipo, p_palavras: pedido.palavras, p_chave: pedido.id,
+            });
+          const { error } = await gravacao.abortSignal(controle.signal);
           if (error) throw error;
           localStorage.removeItem(chave);
         } catch (erro) {
@@ -250,12 +292,24 @@
     try { await sincronizando; } finally { sincronizando = null; }
   }
 
+  // SALVAR = CARTA REGISTRADA, em 3 passos:
+  //   1) escreve a frase num envelope com número único (UUID) e guarda no aparelho;
+  //   2) tenta entregar ao banco;
+  //   3) entregou? rasga o envelope. Não conseguiu? guarda para tentar depois, como o carteiro que volta no dia seguinte.
+  // O número único garante que a mesma carta nunca é entregue duas vezes, mesmo se a internet cair no meio do caminho.
   async function salvarFrase(opcoes) {
     const silencioso = Boolean(opcoes && opcoes.silencioso);
     if (salvando || !mensagem.length) return;
-    if (silencioso && mensagem.join(',') === ultimaSalva) return;
+    if (silencioso && JSON.stringify(mensagem) === ultimaSalva) return;
     const copia = [...mensagem];
-    const pedido = { id: crypto.randomUUID(), tipo: classificarFrase(), palavras: copia, criadoEm: new Date().toISOString() };
+    const externos = copia.some((referencia) => !Number.isInteger(referencia));
+    const pedido = externos
+      ? { id: crypto.randomUUID(), tipo: classificarFrase(), itens: copia.map(itemParaSalvar), criadoEm: new Date().toISOString() }
+      : { id: crypto.randomUUID(), tipo: classificarFrase(), palavras: copia, criadoEm: new Date().toISOString() };
+    if (externos && pedido.itens.some((item) => !item)) {
+      CAA.toast('Não consegui validar um dos pictogramas. Remova e adicione a figura novamente.', 'erro');
+      return;
+    }
     // Primeiro grava no aparelho. Se isso falhar, a frase continua na tela.
     try {
       localStorage.setItem(PREFIXO_PENDENTE + identidade + ':' + pedido.id, JSON.stringify(pedido));
@@ -263,7 +317,7 @@
       CAA.toast('Sem espaço para salvar neste aparelho. Libere espaço e tente de novo.', 'erro');
       return;
     }
-    ultimaSalva = copia.join(',');
+    ultimaSalva = JSON.stringify(copia);
     atualizarPendencias();
     salvando = true;
     if (!silencioso) { mensagem = []; mudouMensagem(); }
@@ -297,7 +351,7 @@
   //   tem "quero", "posso", "preciso" ............ pedido
   //   qualquer outra ............................. expressao
   function classificarFrase() {
-    const palavras = mensagem.map((id) => catalogo.palavras.get(id));
+    const palavras = mensagem.map((referencia) => resolverReferencia(referencia));
     if (palavras.some((p) => p.classe === 'importante')) return 'necessidade';
     if (palavras.some((p) => p.classe === 'pergunta' || p.texto.includes('?'))) return 'pergunta';
     if (palavras.some((p) => /^(quero|posso|preciso|me da|pode)/.test(p.busca))) return 'pedido';
@@ -345,7 +399,7 @@
       const botao = CAA.el('button', 'atalho');
       botao.type = 'button';
       const imagem = document.createElement('img');
-      imagem.src = palavra.imagem;
+      CAA.catalogo.aplicarImagem(imagem, palavra);
       imagem.alt = '';
       botao.append(imagem, CAA.el('span', '', palavra.rotulo));
       botao.addEventListener('click', () => escolher(palavra));
@@ -429,6 +483,7 @@
     return categoria ? categoria.palavras : [];
   }
 
+  // Desenha os cartões da página atual (respeitando o botão "Mostrar mais") ou uma mensagem amigável quando nada combina com a busca.
   function desenharGrade() {
     const grade = $('grade');
     const ids = idsVisiveis();

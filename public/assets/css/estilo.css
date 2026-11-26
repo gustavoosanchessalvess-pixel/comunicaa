@@ -521,6 +521,13 @@ dialog.folha::backdrop { background: rgba(0, 0, 0, .28); backdrop-filter: blur(4
 .busca .bi { position: absolute; left: 16px; color: var(--texto-3); font-size: 18px; pointer-events: none; }
 .busca input { padding-left: 46px; background: var(--superficie); }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; scrollbar-width: thin; }
+.arasaac-painel { margin: 12px 0 18px; }
+.arasaac-painel > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; }
+.arasaac-painel[open] > summary { margin-bottom: 12px; }
+.arasaac-painel > .busca { margin: 12px 0; }
+.arasaac-grade { margin-top: 10px; }
+.arasaac-creditos { margin: 16px 0 0; color: var(--texto-2); font-size: 13px; line-height: 1.55; }
+.arasaac-creditos a { color: var(--azul-sombra); text-decoration: underline; text-underline-offset: 2px; }
 .chip {
   flex-shrink: 0; min-height: 42px; padding: 8px 16px;
   border: 0; border-radius: 30px; background: var(--superficie); color: var(--texto);
@@ -628,15 +635,19 @@ dialog.folha::backdrop { background: rgba(0, 0, 0, .28); backdrop-filter: blur(4
 .tabela small { color: var(--texto-2); font-weight: 700; }
 .selo {
   display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
-  padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 900; color: #17202a;
-  background: var(--cor-tabela, var(--azul)); box-shadow: inset 0 0 0 1px rgba(23, 32, 42, .22);
+  padding: 4px 10px; border: 1px solid var(--cor-tabela, var(--azul)); border-radius: 20px;
+  font-size: 12px; font-weight: 900; color: #17202a;
+  background: #eef2f6;
+  background: color-mix(in srgb, var(--cor-tabela, var(--azul)) 16%, #fff);
 }
 .titulo-secao { display: flex; align-items: center; gap: 12px; margin: 38px 0 18px; }
 .titulo-secao:first-child { margin-top: 0; }
 .titulo-secao .icone { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #fff; font-size: 18px; }
 #secao-cores { margin-top: 38px; }
 
-/* O avatar oficial do VLibras fica fixo na lateral, como em sites comuns. */
+/* O avatar oficial do VLibras fica fixo na lateral, como em sites comuns.
+   Estas regras valem para o painel clássico (atributos vw-*). O botão novo
+   (v7.12) mora num Shadow DOM e é posicionado por acessibilidade.js. */
 [vw-access-button] { position: fixed !important; right: 22px !important; bottom: 24px !important; z-index: 80 !important; }
 [vw-plugin-wrapper] { z-index: 81 !important; }
 
@@ -752,6 +763,11 @@ dialog.folha::backdrop { background: rgba(0, 0, 0, .28); backdrop-filter: blur(4
 /* Celular. */
 @media (max-width: 640px) {
   :root { --cartao-min: 140px; }  /* 2 figuras grandes por linha no celular */
+  /* A grade anterior mantinha cada cartão em 256 px e criava uma coluna.
+     Duas colunas fluidas respeitam a largura real do telefone. */
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Quatro destinos cabem em uma única fileira e liberam a área de conteúdo. */
+  .abas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .principal { padding-top: 18px; }
   .frase-painel { --grudar: 8px; grid-template-columns: 1fr; padding: 12px; }
   .frase-faixa { min-height: 100px; }
@@ -1236,15 +1252,25 @@ html[data-tema="escuro"] .frase-painel { background: rgba(28, 31, 38, .985); }
 html[data-tema="escuro"] .seletor-app-opcao:hover,
 html[data-tema="escuro"] .seletor-app-opcao[aria-selected="true"] { background: #263d55; color: #eef7ff; }
 html[data-tema="escuro"] .sair-perfil { color: #ff7d8f; }
+
+/* CORREÇÕES DE CONTRASTE (teste mobile de 28/10/2026, medido com a fórmula WCAG):
+   - Tema escuro: o azul padrão (#0b559b) quase some no fundo escuro das abas (2,5:1).
+     É como escrever com caneta azul-marinho num quadro negro: trocamos por um azul claro (7,8:1).
+   - Tema contraste: botão verde/azul com letra branca ficava com 1,9:1, porque nesse tema as cores base
+     são CLARAS (servem para texto sobre preto). Aqui o botão usa uma versão ESCURA da mesma cor,
+     mantendo a letra branca (regra da equipe) e uma borda branca para reforçar o contorno. */
+html[data-tema="escuro"] .abas a[aria-current="page"] { color: #7ab8ff; }
+html[data-tema="contraste"] .botao.verde { --cor: #0b6e2e; --cor-sombra: #fff; }
+html[data-tema="contraste"] .botao.azul  { --cor: #0a52b0; --cor-sombra: #fff; }
+html[data-tema="contraste"] .botao.verde, html[data-tema="contraste"] .botao.azul { color: #fff; outline: 2px solid #fff; outline-offset: 0; }
 html[data-tema="contraste"] .segmentos button[aria-pressed="true"],
 html[data-tema="contraste"] .perfil-abas button[aria-selected="true"],
 html[data-tema="contraste"] .seletor-app-opcao[aria-selected="true"] { background: #ffeb3b; color: #000; }
 html[data-tema="contraste"] .link-botao, html[data-tema="contraste"] a { color: #ffeb3b; }
-html[data-tema="contraste"] a.botao.azul, html[data-tema="contraste"] a.botao.verde,
 html[data-tema="contraste"] a.botao.amarelo { color: #000; }
 html[data-tema="contraste"] .frase-painel { background: #000; box-shadow: 0 0 0 2px #fff, 0 calc(-1 * var(--grudar)) 0 0 #000; }
 html[data-tema="contraste"] .chip[aria-pressed="true"] { background: #ffeb3b; color: #000; box-shadow: 0 0 0 2px #fff inset; }
-html[data-tema="contraste"] .selo { color: #000; box-shadow: inset 0 0 0 2px #000; }
+html[data-tema="contraste"] .selo { color: #000; background: #ffeb3b; border: 2px solid #000; box-shadow: 0 0 0 1px #fff; }
 
 /* Paletas de alto afastamento tonal para os quatro grupos mais comuns de
    daltonismo. A palavra, borda e ícone seguem visíveis além da cor. */
@@ -1294,3 +1320,30 @@ html[data-daltonismo="acromatopsia"] { filter: grayscale(1); }
 /* Estado de sincronização sempre legível, sem depender apenas de cor. */
 .sincronizacao:empty { display: none; }
 .sincronizacao { margin: 4px 0 0; color: var(--texto-2); font-size: 14px; font-weight: 800; }
+
+/* ---------------------------------------------------------------------
+   ALVOS DE TOQUE (teste mobile de 28/10/2026)
+   Um dedo adulto cobre uns 44 px. Botão menor que isso é como uma porta estreita:
+   dá para passar, mas a pessoa esbarra. Elevamos os controles que mediram entre 18 e 42 px
+   para 44 px de altura (padrão WCAG 2.5.5), sem mudar cor nem texto.
+   --------------------------------------------------------------------- */
+.chip, .botao.pequeno, .link-botao { min-height: 44px; }
+.link-botao { padding-inline: 10px; }
+.legenda summary { min-height: 44px; display: flex; align-items: center; }
+.suporte-email { display: inline-flex; align-items: center; min-height: 44px; }
+.rodape a { display: inline-block; padding: 13px 8px; }
+
+/* ---------------------------------------------------------------------
+   VLIBRAS E GRADE NO COMPUTADOR (revisão visual de 28/10/2026)
+   --------------------------------------------------------------------- */
+/* Distância do botão do VLibras até o chão. Páginas com abas no celular (menu inferior) pedem mais espaço. */
+:root { --vlibras-baixo: 24px; }
+@media (max-width: 767px) {
+  :root { --vlibras-baixo: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.abas) { --vlibras-baixo: calc(92px + env(safe-area-inset-bottom, 0px)); }
+}
+/* Em telas largas a grade de figuras enchia só 3 colunas e deixava um vazio à direita. Agora os cartões
+   crescem um pouco (220 a 280 px) e preenchem a linha, como prateleiras que ocupam a parede inteira. */
+@media (min-width: 1100px) {
+  .grade { grid-template-columns: repeat(auto-fill, minmax(220px, 280px)); justify-content: center; }
+}

@@ -8,3 +8,7 @@ supabase/config.toml
 node_modules
 docs
 *.md
+_sessao-claude
+backups
+.tmp-arasaac*
+.git

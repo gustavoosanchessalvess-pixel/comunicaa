@@ -9,13 +9,22 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <!--
+    VIEWPORT = a "janela de vidro" do celular. Sem esta linha o navegador do telefone fingiria ser um computador e encolheria tudo.
+    viewport-fit=cover deixa o app usar a tela inteira, inclusive em aparelhos com "notch" (o recorte da câmera).
+  -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f5f7">
   <title>Métricas · CAA</title>
   <link rel="icon" href="assets/logo-caa.png">
   <link rel="apple-touch-icon" href="assets/logo-caa.png">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <!-- estilo.css é o GUARDA-ROUPA do site: cores, tamanhos, temas claro/escuro e o jeito do celular ficam todos nele. -->
   <link rel="stylesheet" href="assets/css/estilo.css">
+  <!--
+    VLIBRAS: o intérprete de bolso. É o tradutor oficial do Governo Federal (texto -> Libras). O botão azul flutuante abre um
+    avatar que sinaliza o conteúdo da página. A posição do botão é ajustada por acessibilidade.js.
+  -->
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer data-vlibras="oficial"></script>
   <script src="assets/js/config.js" defer></script>
   <script src="assets/vendor/supabase.js" defer></script>
@@ -24,15 +33,23 @@
   <script src="assets/js/auth.js" defer></script>
   <script src="assets/js/interface.js" defer></script>
   <script src="assets/js/voz.js" defer></script>
+  <script src="assets/js/arasaac-mapa.js" defer></script>
+  <script src="assets/js/figuras-extras.js" defer></script>
   <script src="assets/js/catalogo.js" defer></script>
   <script src="assets/js/graficos.js" defer></script>
   <script src="assets/js/dicionario.js" defer></script>
 </head>
 <body>
+  <!--
+    Link "pular para o conteúdo": a PORTA DE SERVIÇO do prédio. Fica invisível até receber foco do teclado e evita que quem usa
+    leitor de tela passe pelo menu inteiro toda vez.
+  -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <!-- Tela de espera: as três bolinhas aparecem enquanto o site confere o login e busca as figuras, e somem sozinhas no final. -->
   <div id="carregando" class="carregando-tela" aria-label="Carregando"><div class="bolinhas"><i></i><i></i><i></i></div></div>
 
   <div class="principal">
+    <!-- Cabeçalho: a PLACA NA PORTA que diz em qual sala da casa você está. -->
     <header class="topo">
       <div>
         <h1 class="saudacao" id="titulo-pagina">Métricas</h1>
@@ -49,6 +66,7 @@
       </div>
     </header>
 
+    <!-- <main> = o PALCO principal. Só existe um por página; os leitores de tela pulam direto para cá. -->
     <main id="conteudo">
       <!-- RESUMO EM LINGUAGEM SIMPLES -->
       <section class="painel resumo-painel" aria-labelledby="titulo-resumo">
@@ -60,6 +78,7 @@
       <section id="numeros" class="numeros" aria-label="Indicadores do período"></section>
 
       <div class="colunas">
+        <!-- GRÁFICOS: cada painel é uma "janela" com um gráfico em SVG (graficos.js), sem biblioteca externa. -->
         <section class="painel" aria-labelledby="titulo-frequencia">
           <h2 id="titulo-frequencia">Frases por dia</h2>
           <p class="texto-2 pequeno">Com que frequência a prancha foi usada.</p>
@@ -115,6 +134,7 @@
         </ul>
       </section>
 
+      <!-- HISTÓRICO: o "caderno de recados". Cada frase salva aparece com a hora, as figuras e um botão para ouvir de novo. -->
       <section class="painel" aria-labelledby="titulo-historico">
         <h2 id="titulo-historico">Histórico de frases</h2>
         <div id="historico" class="historico"></div>
@@ -124,6 +144,7 @@
       <p class="nota-metodo">Registro de uso da plataforma: não é avaliação nem diagnóstico. Indicadores inspirados nas práticas de acompanhamento de CAA (frequência de uso, vocabulário, tamanho da frase e funções comunicativas).</p>
     </main>
 
+    <!-- Rodapé comum a todas as telas: mensagem do projeto e atalho para os Créditos (autoria e licenças das figuras). -->
     <footer class="rodape">Comunicar é conectar. <i class="bi bi-heart-fill" aria-hidden="true"></i> · <a href="creditos.html">Créditos</a></footer>
   </div>
 </body>
