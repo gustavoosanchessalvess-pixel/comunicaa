@@ -1,6 +1,6 @@
 // Cache do site para continuar abrindo a prancha quando a conexão cai.
 // Dados pessoais e chamadas ao Supabase não passam por este cache.
-const CACHE = 'caa-estatico-2026-10-28-v10';
+const CACHE = 'caa-estatico-2026-11-27-v11';
 // LISTA DE COMPRAS do zelador: tudo o que é guardado na primeira visita para o app abrir mesmo sem internet.
 const APP = [
   '/', '/index.html', '/login.html', '/cadastro.html', '/tabelas.html',

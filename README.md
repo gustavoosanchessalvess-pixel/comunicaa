@@ -2,7 +2,7 @@
 
 Aplicativo web de comunicação por figuras, frases e voz para pessoas autistas. TCC da Etec, 2026. A interface oferece uma conta infantil acompanhada pelo responsável; o banco preserva marcadores históricos de contas antigas.
 
-**Equipe:** Giovanna Caroline Ferreira Vieira, Gustavo Henrique Zamparo Vieira, Gustavo Sanches Alves, Isadora Luana Fornarolli e Maria Clara Aquino. **Orientador:** Prof. Dr. Carlos Alberto Diniz.
+**Equipe:** Giovanna Caroline Ferreira Vieira, Gustavo Henrique Zamparo Vieira, Gustavo Sanches Alves, Isadora Luana Fornarolli e Maria Clara Aquino Bezerra. **Orientador:** Prof. Dr. Carlos Alberto Diniz.
 
 Site publicado: [comunicaa.vercel.app](https://comunicaa.vercel.app) (deploy atualizado em 26/10/2026). O [repositório oficial informado pela equipe](https://github.com/Gustavoooooooooooooooo/caa-plataforma) contém outra implementação, em Next.js/TypeScript. Esta pasta contém a implementação HTML/CSS/JavaScript que já estava no endereço público; os códigos das duas implementações não foram mesclados. Veja o [estado da publicação](docs/ESTADO-DA-PUBLICACAO.md) antes de editar ou enviar arquivos ao GitHub.
 
